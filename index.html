@@ -210,6 +210,7 @@ button.obj:focus-visible{ outline:3px solid var(--sol); outline-offset:2px; }
 .mur-car .bc{ font-size:17px; margin-right:4px; }
 .mur-car svg{ width:48px; height:48px; display:block; }
 .mur-car .ico{ display:block; }
+.seg{ padding:0; border:2px solid transparent; border-radius:var(--raio-md); background:none; cursor:pointer; min-width:52px; min-height:52px; display:grid; place-items:center; } .seg:hover,.seg[aria-pressed="true"]{ border-color:var(--borda-marca); } .seg:focus-visible{ outline:3px solid var(--link-foco); outline-offset:2px; }
 @media (max-width:719px){
   .mural{ grid-template-columns:1fr; padding:18px 12px; gap:14px; }
   .mur-mapa{ width:min(230px,70%); margin:0 auto; }
@@ -1624,8 +1625,8 @@ function setGoal(){
   if(typeof quizPending==="function" && quizPending()){ g.textContent="Quiz final: responda na mesa da base"; }
   else if((VIEW==="lateral" && L.place==="base") || (VIEW!=="lateral" && SC.id==="base")){ g.textContent = S.trem===2 ? "Monte a maquete na estante" : "Escolha a próxima missão no quadro"; }
   else if(cs>=0 && cs<STEPS.length) g.textContent = STEPS[cs].g;
-  else { const mid = VIEW==="lateral" ? (PLACES[L.place]||{}).mission : SC.id, fx = PINS.filter(q=>q.m===mid).flatMap(q=>q.extras||[]).filter(k=>ITEMS[k] && !hasItem(k)).length;
-    g.textContent = SC.name+" concluído: "+(fx ? "há "+fx+(fx>1?" objetos escondidos":" objeto escondido")+" aqui" : "volte à base"); }
+  else { const mid = VIEW==="lateral" ? (PLACES[L.place]||{}).mission : SC.id, fx = faltaMis(mid);
+    g.textContent = SC.name+" concluído: "+(fx ? (fx>1?"faltam "+fx+" descobertas":"falta 1 descoberta")+" por aqui" : "volte à base"); }
   document.getElementById("bookCount").textContent = CARDS.filter(c=>cardState(c.id)===2).length + "/" + CARDS.length;
   goalChanged(g.textContent); document.getElementById("bookBtn").hidden = !((S.items||[]).length);
 }
@@ -1807,13 +1808,13 @@ const CARDS = [
     nao:"A data do testamento é aproximada, e ele não diz onde ficavam os limites do sítio.",
     src:"Arquivo Público do Estado de São Paulo, inventário n.º 14.712, FamilySearch.",
     q:{ q:"Como o testamento escreve o nome do lugar?", o:["Pinondiva","Polvilho","Gato Preto"], c:0, w:{ 1:"Polvilho é outro bairro, de documentos bem mais novos.", 2:"Gato Preto aparece nos papéis da ferrovia e das caieiras." } } },
-  { id:"familias", ti:"Famílias do Ponunduva", f:"Um batismo de 1835 registra a família Pontes como moradora do bairro de Ponunduva.", v:"Um registro de batismo de 1835 e um decreto da Prefeitura de 1982.", n2:"Não prova que os Pontes foram a primeira família do bairro.", cap:4, ano:"1835", grau:"documento", t:"Famílias do Ponunduva",
-    diz:"Um batismo de 8 de fevereiro de 1835 registra José Antonio da Silva Pontes e a família como «moradores no bairro de Ponunduva». Em 1982, uma estrada do bairro ganhou o nome de Francisco Missé.",
-    doc:"Registro de batismo de 08/02/1835, FamilySearch; Decreto municipal 1.032, de 12/03/1982, que dá o nome Estrada Francisco Missé.",
-    nao:"Não prova que os Pontes e os Missé foram as primeiras famílias do bairro: isso é o que contam os moradores.",
-    src:"Registro de batismo de 1835, FamilySearch; Decreto municipal 1.032/1982, base de leis da Câmara Municipal de Cajamar.",
+  { id:"familias", ti:"Famílias do Ponunduva", f:"Batismos de 1798 registram as famílias Rodrigues Fam e Araujo como moradoras do bairro de Ponunduva.", v:"Batismos de 1798, em Santana de Parnaíba. O nome é ainda mais antigo: por volta de 1756, um testamento já citava um sítio em “Pinondiva”. Em 1835, a família Pontes também morava no bairro.", n2:"Não prova quais famílias chegaram primeiro ao bairro.", cap:4, ano:"1798", grau:"documento", t:"Famílias do Ponunduva",
+    diz:"Batismos de 19 e 26 de agosto de 1798, em Santana de Parnaíba, registram as famílias Rodrigues Fam e Araujo como moradoras do bairro de Ponunduva. Um batismo de 8 de fevereiro de 1835 registra José Antonio da Silva Pontes e a família como «moradores no bairro de Ponunduva». Em 1982, uma estrada do bairro ganhou o nome de Francisco Missé.",
+    doc:"Batismos de 19 e 26/08/1798, Santana de Parnaíba, FamilySearch 939N-3SXV-S; Registro de batismo de 08/02/1835, FamilySearch; Decreto municipal 1.032, de 12/03/1982, que dá o nome Estrada Francisco Missé.",
+    nao:"Não prova quais famílias chegaram primeiro. Que o bairro foi povoado pelos Pontes e pelos Missé é o que contam os moradores.",
+    src:"Batismos de 19 e 26/08/1798, Santana de Parnaíba. FamilySearch, 939N-3SXV-S. Registro de batismo de 1835, FamilySearch; Decreto municipal 1.032/1982, base de leis da Câmara Municipal de Cajamar.",
     pista:"Comece a missão do Ponunduva.", ctx:"Chegamos ao Ponunduva, bairro de Cajamar. Documentos bem antigos já falam dele e das famílias que moravam aqui.",
-    q:{ q:"O que o batismo de 1835 mostra?", o:["Que os Pontes moravam no Ponunduva","Que os Pontes fundaram o bairro","Que o Ponunduva era um distrito"], c:0, w:{ 1:"O batismo mostra onde a família morava. Ele não diz quem fundou o bairro.", 2:"Ponunduva era bairro. Distrito é outra coisa, criada por lei." } } },
+    q:{ q:"O que os batismos de 1798 mostram?", o:["Famílias que já moravam no Ponunduva","Quem fundou o bairro","Que o Ponunduva era um distrito"], c:0, w:{ 1:"Os batismos mostram onde as famílias moravam. Eles não dizem quem fundou o bairro.", 2:"Ponunduva era bairro. Distrito é outra coisa, criada por lei." } } },
   { id:"parque2007", ti:"Parque Natural Municipal", f:"Um decreto da Prefeitura criou o Parque Natural Municipal, uma área de proteção integral.", v:"Um decreto da Prefeitura de Cajamar, de 2007.", n2:"", cap:5, ano:"2007", dado:true, grau:"documento", t:"Parque Natural Municipal",
     diz:"Em 31 de dezembro de 2007, um decreto da Prefeitura criou o Parque Natural Municipal, de proteção integral, com cerca de 55 mil metros quadrados na Estrada Francisco Missé, no Ponunduva.",
     doc:"Decreto municipal 3.792, de 31/12/2007, artigo 1º.",
@@ -2535,11 +2536,15 @@ function runStepC(i){
          const cont=()=>{ if(!S.pre.length) quiz("pre", toBase); else toBase(); };
          setGoal(); tipShow("caderno", cont); })));
 }
+function faltaMis(m){ return PINS.filter(q=>q.m===m).flatMap(q=>q.extras||[]).filter(k=>ITEMS[k] && !hasItem(k)).length
+    + Object.values(PLACES).filter(p=>p.mission===m).flatMap(p=>p.hot).filter(h=>h.fala && !(S.secrets && S.secrets[h.fala])).length; }
 function sceneDone(){
   S.steps[S.scene] = STEPS.length; save(); setGoal();
-  const all = MISSION_SCENES.every(k=>S.steps[k]>=SCENES[k].steps.length);
-  if(all && !S.done){ goBase(); }
-  else { say([["alegre","Bairro concluído. Volta para a base e escolhe a próxima missão no quadro."]], goBase); }
+  if(quizPending()){ goBase(); return; }
+  const fx = faltaMis(S.scene);
+  open('<div class="speaker">'+ara("alegre")+'<div><div class="who">Araçazinho</div><p>Bairro concluído! '+(fx ? 'Ainda tem coisa para descobrir por aqui. Quer explorar ou voltar à base?' : 'Quer explorar mais um pouco ou voltar à base?')+'</p></div></div><div class="row"><button class="btn sec" id="fica">Explorar aqui</button><button class="btn" id="vai" data-focus>Voltar à base</button></div>', true);
+  document.getElementById("fica").onclick=()=>{ close(); setGoal(); };
+  document.getElementById("vai").onclick=()=>{ close(); goBase(); };
 }
 function offerEgg(){
   SFX.act();
@@ -2648,7 +2653,7 @@ function runStepJ(i){
 }
 function runStepP(i){
   if(i===0){
-    if(!cardState("familias")){ say([["curioso","Chegamos ao Ponunduva! Em 1835, um batismo já chamava este lugar de bairro."]], ()=>unlockCard("familias", ()=>runStepP(0))); return; }
+    if(!cardState("familias")){ say([["curioso","Chegamos ao Ponunduva! Em 1798, um batismo já chamava este lugar de bairro."]], ()=>unlockCard("familias", ()=>runStepP(0))); return; }
     say([["neutro","Primeira parada: o Parque Natural Municipal, a primeira unidade de conservação municipal de Cajamar."],
          ["curioso","Aqui dentro vale um documento chamado plano de manejo. Ele define o que pode e o que não pode. Vamos ver se você adivinha."]], advance);
   } else if(i===1){
@@ -2959,6 +2964,7 @@ const PINS = [
   { id:"fornos", n:"Fornos do Ponunduva", x:65, y:246, place:"fornos", lb:"Fornos", bairro:"Ponunduva", lx:0, ly:30, m:"ponunduva", steps:[7], extras:["binoculo"] },
   { id:"boiodromo", n:"Boiódromo", x:250, y:160, place:"externa", lb:"Boiódromo", bairro:"Jd. Nova Jordanésia", lx:-14, ly:-18, m:"jordanesia", steps:[0,1,2], extras:["folheto"] }
 ];
+const SEC_DICA = { touro:"procure na arena do Boiódromo.", sunset:"no alto do Morro da Placa, espere um pouco.", patio:"olhe com calma o pátio do trem da cal.", cochilo:"às vezes, parar um tempo também é explorar." };
 const SECRET_INFO = { touro:["🤠","Chapéu de rodeio","Montou no touro mecânico da arena."], sunset:["🌇","Entardecer no Morro","Esperou o céu mudar no cume."], patio:["🪧","Placa do pátio","Achou a placa escondida do pátio de Cajamar."], cochilo:["💤","Cochilo na praça","O Araçazinho tirou uma soneca no banco."] };
 /* ===== v8 V6: mural de missões (QuadroDeMissoes + BaseDePesquisa). Cortiça com o contorno do IBGE, 4 pinos e
    fotos de missão presas por barbante. A foto do trem liga à divisa sudeste, com tracejado "rumo a Perus". ===== */
@@ -2999,18 +3005,24 @@ function openBoard(){
     + '<div class="mural" id="mural"><div class="mur-mapa">'+mapa+'</div><div class="mur-fotos">'+fotos+'</div><svg class="mur-fios" aria-hidden="true"></svg></div>'
     + '<div class="mur-det" id="murDet" aria-live="polite"><p>Toque numa foto para ver a missão e ir até lá.</p></div>'
     + '<div class="mur-car"><span class="bc">Carimbos '+nc+' de '+STAMPS.length+'</span>'+STAMPS.map((st,i)=>'<span title="'+esc(S.stamps[i]?st.t:"Ainda não descoberto")+'">'+stampSVG(i+1,S.stamps[i])+'</span>').join("")+'</div>'
-    + '<div class="mur-car"><span class="bc">Segredos '+ks.filter(k=>S.secrets&&S.secrets[k]).length+' de '+ks.length+'</span>'+ks.map(k=>{ const f = S.secrets && S.secrets[k]; return '<span role="img" title="'+esc(f?SECRET_INFO[k][1]:"Segredo ainda não achado")+'" aria-label="'+esc(f?SECRET_INFO[k][1]:"Segredo ainda não achado")+'">'+(f?ico(k,48):stampSVG(0,false))+'</span>'; }).join("")+'</div>'
+    + '<div class="mur-car"><span class="bc">Segredos '+ks.filter(k=>S.secrets&&S.secrets[k]).length+' de '+ks.length+'</span>'+ks.map(k=>{ const f = S.secrets && S.secrets[k]; return '<button type="button" class="seg" data-s="'+k+'" aria-label="'+esc(f?SECRET_INFO[k][1]:"Segredo ainda não achado")+'">'+(f?ico(k,48):stampSVG(0,false))+'</button>'; }).join("")+'</div>'
     + '<div class="row"><button class="btn sec" id="exMapa">'+(hasItem("regiao")?"Mapa da região: visto":"Examinar o mapa da região")+'</button><button class="btn sec" id="toDesk">Mesa do observatório</button><button class="btn sec" id="toShelf">Estante</button><button class="btn" id="nx">Fechar</button></div>', false, true);
   const det = document.getElementById("murDet");
   panel.querySelectorAll(".pol").forEach(b=>b.onclick=()=>{
     const m = MURAL.find(x=>x.k===b.dataset.m), e = missaoEst(m);
     panel.querySelectorAll(".pol").forEach(x=>x.setAttribute("aria-pressed", String(x===b)));
-    const falta = PINS.filter(q=>q.m===m.k).flatMap(q=>q.extras||[]).filter(k=>ITEMS[k] && !hasItem(k)).length;
-    det.innerHTML = '<h3 class="bc">'+esc(m.t)+'</h3><p>'+esc(e==="tranc"?m.cond+".":EST_TXT[e])+' '+esc(m.d)+'.'+(falta && e!=="tranc"?' Ainda há '+falta+(falta>1?' objetos escondidos':' objeto escondido')+' por lá.':'')+'</p>'+(e==="tranc"?'':'<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn" id="goPin">'+(m.k==="guia"||m.k==="trem"?"Abrir a missão":"Ir até lá")+'</button></div>');
+    const falta = SCENES[m.k] ? faltaMis(m.k) : 0;
+    const pins = PINS.filter(q=>q.m===m.k), pAtual = pins.find(q=>q.steps.includes(S.steps[m.k]||0)) || pins[0];
+    det.innerHTML = '<h3 class="bc">'+esc(m.t)+'</h3><p>'+esc(e==="tranc"?m.cond+".":EST_TXT[e])+' '+esc(m.d)+'.'+(falta && e!=="tranc"?(falta>1?' Faltam '+falta+' descobertas':' Falta 1 descoberta')+' por lá.':'')+'</p>'+(e==="tranc"?'':'<div class="row" style="justify-content:flex-start;margin-top:8px">'+(pins.length>1 ? pins.map(q=>'<button class="btn'+(q===pAtual?'':' sec')+'" data-pin="'+q.id+'">'+esc(q.lb)+'</button>').join("") : '<button class="btn" id="goPin">'+(m.k==="guia"||m.k==="trem"?"Abrir a missão":"Ir até lá")+'</button>')+'</div>');
+    panel.querySelectorAll("#murDet [data-pin]").forEach(x=>x.onclick=()=>{ close(); irPin(PINS.find(q=>q.id===x.dataset.pin)); });
     const gp = document.getElementById("goPin");
     if(gp) gp.onclick = ()=>{ close(); if(m.k==="guia") return guiaIntro(); if(m.k==="trem") return openTrem(); const st = S.steps[m.k]||0; travelTo(PINS.find(q=>q.m===m.k && q.steps.includes(st)) || PINS.find(q=>q.m===m.k)); };
     if(window.innerWidth<720) det.scrollIntoView({ block:"nearest", behavior: reduced?"auto":"smooth" });
   });
+  panel.querySelectorAll(".seg").forEach(b=>b.onclick=()=>{ const k=b.dataset.s, f=S.secrets && S.secrets[k];
+    panel.querySelectorAll(".pol,.seg").forEach(x=>x.setAttribute("aria-pressed", String(x===b)));
+    det.innerHTML = f ? '<h3 class="bc">'+esc(SECRET_INFO[k][1])+'</h3><p>'+esc(SECRET_INFO[k][2])+'</p>' : '<h3 class="bc">Segredo escondido</h3><p>Dica: '+esc(SEC_DICA[k])+'</p>';
+    if(window.innerWidth<720) det.scrollIntoView({ block:"nearest", behavior: reduced?"auto":"smooth" }); });
   document.getElementById("nx").onclick=close;
   document.getElementById("exMapa").onclick=()=>openRegiao(0, ()=>openBoard());
   document.getElementById("toDesk").onclick=()=>{ close(); openDesk(); };
@@ -3136,6 +3148,12 @@ function openBinoculo(){
    +'<circle cx="405" cy="40" r="42" fill="#2F6E2C"/><circle cx="450" cy="30" r="32" fill="#3F8F3A"/><circle cx="378" cy="22" r="26" fill="#5BAA4A"/><rect x="415" y="50" width="8" height="14" fill="#6B4A2B"/></g><circle cx="210" cy="170" r="160" fill="none" stroke="#111" stroke-width="10"/><circle cx="390" cy="170" r="160" fill="none" stroke="#111" stroke-width="10"/></svg>';
   open('<div class="tag">Binóculo</div>'+zoomBox(v)+'<div class="speaker" style="margin-top:10px">'+ara("curioso")+'<div><div class="who">Araçazinho</div><p>Olha a torre da direita: a mata tomou conta das ruínas, tem até árvore lá em cima. E tudo isso dá para ver de longe, sem entrar.</p></div></div><div class="row"><button class="btn" id="nx" data-focus>Guardar o binóculo</button></div>', false, true);
   document.getElementById("nx").onclick=()=>{ close(); giveItem("binoculo", ()=>unlockCard("cal1944")); };
+}
+function irPin(p){
+  if(VIEW==="lateral" || !p.m){ travelTo(p); return; }
+  beginMapIso(p.m); const st = SC.steps[p.steps[0]]; if(!st || !st.t) return;
+  for(let r=1;r<4;r++) for(const [dx,dy] of [[0,r],[r,0],[-r,0],[0,-r],[r,r],[-r,r]]){ const x=st.t[0]+dx, y=st.t[1]+dy; if(walkable(x,y)){
+    P.x=P.fx=x; P.y=P.fy=y; P.from=[x,y]; F.x=F.tx=x; F.y=F.ty=Math.min(H-1,y+1); if(!walkable(F.tx,F.ty)){ F.y=F.ty=y; } S.posBy[p.m]=[x,y]; save(); cam.init=false; return; } }
 }
 function travelTo(p){
   if(VIEW==="lateral"){ beginPlace(p.place, PLACES[p.place].start); return; }
@@ -3395,7 +3413,7 @@ cv.addEventListener("pointermove", e=>{
   const w = toWorld(e.clientX,e.clientY), t = pickW(w[0],w[1]); if(!t) return;
   GOAL=null; const pth = pathNear(t[0],t[1]); if(pth) P.path = pth;
 });
-document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && AC && AC.state==="suspended"){ try{ AC.resume(); }catch(e){} } });
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && AC && AC.state!=="running"){ try{ AC.resume(); }catch(e){} } });
 function drawTutTarget(now, sc, toScreen){
   const t = tutTarget(); if(!t){ TUT.hole=null; return; }
   const u = 1/sc, pu = reduced ? 0.5 : (Math.sin(now/220)+1)/2, scr = toScreen(t.x,t.y);
@@ -3428,7 +3446,7 @@ function drawTutTarget(now, sc, toScreen){
 
 /* sons simples, gerados no navegador: sem arquivo e sem rede. Desliga nas configurações. */
 let AC = null, ACT_T = 0, SN_T = 0;
-function audio(){ if(S.som===false) return null; try{ if(!AC){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; AC = new C(); } if(AC.state==="suspended") AC.resume(); return AC; }catch(e){ return null; } }
+function audio(){ if(S.som===false) return null; try{ if(AC && AC.state==="closed") AC=null; if(!AC){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; AC = new C(); } if(AC.state!=="running"){ const r=AC.resume(); if(r && r.catch) r.catch(()=>{}); } return AC; }catch(e){ return null; } }
 function tone(f, d, type, vol, at, f2){
   const a = audio(); if(!a) return;
   try{ const o=a.createOscillator(), g=a.createGain(), t=a.currentTime+(at||0);
@@ -3512,7 +3530,7 @@ const GROUND_BOTTOM = { base:140, centro:264, parque:80, morro:200, fornos:80, e
 function morroG(x){ if(x<400) return 0; if(x<1700) return 260*(1-Math.cos(Math.PI*(x-400)/1300))/2; if(x<2000) return 260; return Math.max(0,260*(1-(x-2000)/300)); }
 const PLACES = {
   centro:{ name:"Centro", mission:"centro", W:1700, start:160, ground:x=> x<880?0 : x<980?(x-880)/100*80 : 80, hot:[{x:1170,step:0},{x:795,extra:"brasao"},{x:1450,extra:"trem"}] },
-  parque:{ name:"Parque Natural Municipal", mission:"ponunduva", W:2000, start:120, right:"morro", rightLabel:"Morro da Placa", ground:()=>0, hot:[{x:330,step:0},{x:820,step:1},{x:1230,step:2},{x:1660,step:3},{x:490,extra:"placa"}] },
+  parque:{ name:"Parque Natural Municipal", mission:"ponunduva", W:2000, start:120, right:"morro", rightLabel:"Morro da Placa", ground:()=>0, hot:[{x:330,step:0},{x:820,step:1},{x:1262,step:2},{x:1660,step:3},{x:490,extra:"placa"}] },
   morro:{ name:"Morro da Placa", mission:"ponunduva", W:2300, start:80, left:"parque", leftLabel:"Parque Natural", right:"fornos", rightLabel:"Fornos do Ponunduva", ground:morroG, hot:[{x:430,step:4},{x:1100,step:5},{x:1820,step:6}] },
   fornos:{ name:"Fornos do Ponunduva", mission:"ponunduva", W:1500, start:80, left:"morro", leftLabel:"Morro da Placa", ground:()=>0, hot:[{x:840,step:7},{x:430,extra:"binoculo"},{x:1250,fala:"moradora"}] },
   externa:{ name:"Boiódromo, área externa", mission:"jordanesia", W:2000, start:1000, leftSecret:"arena", ground:()=>0,
@@ -3730,7 +3748,12 @@ function drawPlace(id, now){
       const tx=940, ty=-176; ctx.fillStyle="#1E1E1E"; ctx.beginPath(); ctx.ellipse(tx,ty,16,24,0.2,0,Math.PI*2); ctx.fill(); rect(tx-4,ty+18,8,14,"#1E1E1E");
       ctx.fillStyle="#FFFFFF"; ctx.beginPath(); ctx.ellipse(tx+8,ty-10,8,9,0,0,Math.PI*2); ctx.fill(); circ(tx+8,ty-14,3,"#1E1E1E");
       ctx.fillStyle="#E67E22"; ctx.beginPath(); ctx.moveTo(tx+12,ty-20); ctx.quadraticCurveTo(tx+60,ty-24,tx+56,ty-10); ctx.quadraticCurveTo(tx+36,ty-8,tx+12,ty-10); ctx.closePath(); ctx.fill(); circ(tx+54,ty-15,4,"#1E1E1E"); }
-    if(sp<=2 && !seen.muda){ const mx=1290; ctx.save(); ctx.translate(mx,0); ctx.scale(1.7,1.7); ctx.translate(-mx,0); rect(mx-2,-46,4,46,"#6B4A2B"); for(const [dx,dy,a] of [[-14,-40,-0.6],[14,-34,0.6],[-10,-22,-0.5],[12,-14,0.5],[0,-50,0]]){ ctx.fillStyle="#3F8F3A"; ctx.beginPath(); ctx.ellipse(mx+dx,dy,12,5,a,0,Math.PI*2); ctx.fill(); } ctx.fillStyle="#6B4A2B"; ctx.beginPath(); ctx.ellipse(mx,0,16,5,0,0,Math.PI*2); ctx.fill(); ctx.restore(); }
+    if(sp<=2 && !seen.muda){ const mx=1262, my=26; ctx.save(); ctx.translate(mx,my); ctx.scale(2.1,2.1);
+      el(0,2,24,6,tom(M.trilha,.62)); el(0,0,19,4.5,tom(M.trilha,.74));
+      ctx.strokeStyle=tom(M.grama,.6); ctx.lineWidth=3; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(0,0); ctx.quadraticCurveTo(-3,-26,2,-52); ctx.stroke();
+      for(const [dx,dy,an,c] of [[-15,-14,-.5,M.grama],[15,-20,.55,M.grama],[-14,-32,-.6,M["grama-clara"]],[14,-38,.6,M["grama-clara"]],[-8,-48,-.3,M["folha-viva"]],[9,-52,.35,M["folha-viva"]]]){ el(dx,dy,13,5.5,tom(c,.7),an); el(dx,dy-1,11.5,4.2,c,an); ln(tom(c,.72),1,dx-9*Math.cos(an),dy-9*Math.sin(an),dx+9*Math.cos(an),dy+9*Math.sin(an)); }
+      for(const [fx,fy] of [[2,-58],[-5,-55],[7,-54]]){ for(let p=0;p<5;p++){ const t=p*1.2566; el(fx+Math.cos(t)*2.6,fy+Math.sin(t)*2.6,2.2,2.2,M.branco); } el(fx,fy,1.6,1.6,M.ouro); }
+      ctx.restore(); }
     if(sp<=3 && !seen.fogo){ for(const [gx,a] of [[1740,{ pack:false, skin:"#C68B59", shirt:"#2980B9", pants:"#3C3F42", hat:"#3C3F42", hair:"#1E1E1E" }],[1800,{ pack:false, skin:"#F1C7A1", shirt:"#E67E22", pants:"#2C4A7A", hat:"#16A085", hair:"#7A4A1E", long:true }]]){ drawPerson(gx,30,a,2.3,0); ctx.save(); ctx.translate(gx,30); ctx.strokeStyle="#6B4A2B"; ctx.lineWidth=6; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(-18,-50); ctx.lineTo(22,-42); ctx.moveTo(-16,-42); ctx.lineTo(24,-50); ctx.stroke(); ctx.restore(); }
       ctx.strokeStyle="#6B4A2B"; ctx.lineWidth=7; ctx.lineCap="round"; for(const [x0,x1,y] of [[1850,1900,-6],[1855,1895,-14],[1860,1902,-2]]){ ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y-4); ctx.stroke(); } }
   } else if(id==="morro"){
@@ -3745,6 +3768,9 @@ function drawPlace(id, now){
     ctx.strokeStyle=M.trilha; ctx.lineWidth=18; ctx.beginPath(); for(let x=-200;x<=2400;x+=20) x===-200?ctx.moveTo(x,-g(Math.max(0,x))+12):ctx.lineTo(x,-g(x)+12); ctx.stroke();
     ctx.strokeStyle=tom(M.trilha,.84); ctx.lineWidth=4; ctx.beginPath(); for(let x=-200;x<=2400;x+=20) x===-200?ctx.moveTo(x,-g(Math.max(0,x))+22):ctx.lineTo(x,-g(x)+22); ctx.stroke();
     for(const x of [250,700,980,1350,1560,2120]) eucaL(x,-g(x)+2,300);
+    /* meio da subida: pedra de descanso e estaca com seta de trilha */
+    { const bx=1100, by=-g(1100)+4; pg(tom(M.rocha,.8), bx-70,by, bx-60,by-40, bx-30,by-58, bx+10,by-54, bx+40,by-30, bx+46,by); pg(M.rocha, bx-62,by-6, bx-54,by-40, bx-28,by-54, bx+6,by-50, bx+30,by-30, bx+34,by-6); pg(tom(M.rocha,1.15), bx-50,by-40, bx-28,by-50, bx,by-46, bx-20,by-38);
+      el(bx-40,by-44,12,4,M["pedra-musgo"]); rect(bx+66,by-96,8,96,M.madeira); rect(bx+71,by-96,3,96,tom(M.madeira,.78)); pg(M.ouro, bx+60,by-92, bx+96,by-92, bx+108,by-80, bx+96,by-68, bx+60,by-68); pg(tom(M.ouro,.82), bx+96,by-92, bx+108,by-80, bx+96,by-68); }
     for(let x=1200;x<2240;x+=56) capim(x,x+40,-g(x)+2,46,[M.palha,M["pedra-musgo"],tom(M.palha,.86)],5);
     const sx=1900, sy=-g(1900);
     ln(M["cinza-claro"],4,sx-40,sy,sx-34,sy-170); ln(M.cinza,4,sx+40,sy,sx+34,sy-170);
