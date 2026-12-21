@@ -167,7 +167,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{ outline:3px solid var(
 .tr-ops .pq-op.certo{ background:var(--sol); color:var(--sobre-sol); }
 .obj.monta{ border:3px dashed var(--sol); }
 .obj.monta .oi{ filter:sepia(1) saturate(.8); opacity:.6; }
-@media (prefers-reduced-motion: reduce){ .tr-anda{ animation:none; transform:translateX(420px); } #vag{ transition:none; } }
+@media (prefers-reduced-motion: reduce){ .tr-anda{ animation:none; transform:translateX(300px); } #vag{ transition:none; } }
 /* v8 V6: base (estante e mural de missões). Madeira e cortiça são do mundo do jogo */
 .panel.est-p{ max-width:640px; }
 .est-cab{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
@@ -2524,7 +2524,7 @@ function offerEgg(){
   tutEvent("interact");
   document.getElementById("yes").onclick=()=>{ close(); locked=true; EGG.start=performance.now(); EGG.until=EGG.start+3500;
     setTimeout(()=>{ EGG.until=0; celebrate(); const first=!(S.secrets&&S.secrets.touro); S.secrets=Object.assign({},S.secrets||{},{touro:true}); if(first){ S.hat=true; S.useHat=true; } save();
-      setTimeout(()=>{ if(first){ open(araMini("surpreso","Segredo encontrado")+'<div class="entry" style="margin-top:10px"><div>'+ico("touro",48)+'</div><div><h3>Chapéu de rodeio</h3><p>Segurou firme no touro mecânico! De prêmio, seu personagem ganhou um chapéu de rodeio. Dá para tirar ou pôr de volta no caderno.</p></div></div><div class="row"><button class="btn" id="nx" data-focus>Usar o chapéu</button></div>'); document.getElementById("nx").onclick=close; }
+      setTimeout(()=>{ if(first){ open(araMini("surpreso","Segredo encontrado")+'<div class="entry" style="margin-top:10px"><div>'+ico("touro",48)+'</div><div><h3>Chapéu de rodeio</h3><p>Segurou firme no touro mecânico! De prêmio, seu personagem ganhou um chapéu de rodeio. Dá para tirar ou pôr de volta nas configurações, na engrenagem.</p></div></div><div class="row"><button class="btn" id="nx" data-focus>Usar o chapéu</button></div>'); document.getElementById("nx").onclick=close; }
       else say([["alegre","Segurou firme de novo!"]], ()=>{}); }, 2200); }, 3600); };
 }
 function chatMe(text){ return '<div class="chat me"><b>Você</b>'+esc(text)+'</div>'; }
@@ -2776,7 +2776,7 @@ function switchView(v){
 function intro(){
   beginMap("centro"); locked=true;
   say([["alegre","Oi! Eu sou o Araçazinho, fruto da casa: o araçá está no hino e no brasão de Cajamar."],
-       ["neutro","Arrumei um caderno de campo em branco e preciso de alguém para preencher. Nosso ponto de partida é o museu da cidade. Vamos até a porta?"]], ()=>{ locked=false; tutStart("centro"); });
+       ["neutro","Arrumei um álbum de figurinhas em branco. Preciso de alguém para completar."], ["neutro","Nosso ponto de partida é o museu da cidade. Vamos até a porta?"]], ()=>{ locked=false; tutStart("centro"); });
 }
 function openCityMap(){
   const info = { centro:"Museu Municipal Casa da Memória, ponto de partida", ponunduva:"Parque Natural, Morro da Placa e Fornos", jordanesia:"Boiódromo" };
@@ -3043,7 +3043,7 @@ function openTrem(){
   open('<h2 class="bc">O TREM DA <span class="serif">cal</span></h2>'
     + '<div class="tr-cena" id="trCena">'+tremCena(TR_X[pos], S.trem>=1?3:0)+'<button type="button" class="tr-seg" id="trSeg" aria-label="Placa escondida no pátio"></button></div>'
     + '<div class="tr-fala">'+ara("alegre","apontando",56)+'<p id="trMsg" aria-live="polite"></p></div>'
-    + '<div class="row"><button class="btn" id="trGo"></button><button class="btn sec" id="nx">Fechar</button></div>');
+    + '<div class="row"><button class="btn" id="trGo" data-focus></button><button class="btn sec" id="nx">Fechar</button></div>');
   const msg = document.getElementById("trMsg"), go = document.getElementById("trGo"), vag = document.getElementById("vag");
   const passo = ()=>{
     if(S.trem===0){ msg.textContent = carga ? "Mais calcário! A vagoneta está quase cheia." : "Esta é a pedreira. Vamos encher a vagoneta de calcário?"; go.textContent = "Encher a vagoneta ("+carga+" de 3)"; }
@@ -3150,7 +3150,7 @@ function openShelf(){
 }
 function quizPending(){ return !S.done && MISSION_SCENES.every(k=>S.steps[k]>=SCENES[k].steps.length); }
 function promptQuiz(){
-  open('<div class="speaker">'+ara("alegre")+'<div><div class="who">Araçazinho</div><p>Missões completas! Falta só o quiz final: as mesmas perguntas do começo, para ver o quanto você aprendeu. Leva poucos minutos.</p></div></div><div class="row"><button class="btn sec" id="later">Depois</button><button class="btn" id="qnow" data-focus>Fazer o quiz agora</button></div>', true);
+  open('<div class="speaker">'+ara("alegre")+'<div><div class="who">Araçazinho</div><p>'+(tremAberto() && (S.trem||0)<3 ? 'Bairros completos! Falta o quiz final, com as perguntas do começo. O trem da cal segue no quadro.' : 'Missões completas! Falta o quiz final, com as perguntas do começo. Leva poucos minutos.')+'</p></div></div><div class="row"><button class="btn sec" id="later">Depois</button><button class="btn" id="qnow" data-focus>Fazer o quiz agora</button></div>', true);
   document.getElementById("later").onclick=()=>{ close(); setGoal(); };
   document.getElementById("qnow").onclick=()=>{ close(); quiz("post", result); };
 }
@@ -3540,7 +3540,7 @@ function updateL(dt){
 }
 function goActive(){
   const p=PLACES[L.place]; if(!p) return;
-  if(L.place==="base"){ const m=MISSION_SCENES.find(k=>S.steps[k]<SCENES[k].steps.length); if(m){ const pid=placeForStep(m,S.steps[m]); const h=PLACES[pid].hot.find(h=>h.step===S.steps[m]); beginPlace(pid, h?Math.max(60,h.x-200):null); const a=activeHot(); if(a){ L.tx=a.x; L.autoAct=!tutHold(); } } else { L.tx=710; L.autoAct=!tutHold(); } return; }
+  if(L.place==="base"){ const m=MISSION_SCENES.find(k=>S.steps[k]<SCENES[k].steps.length); if(m){ const pid=placeForStep(m,S.steps[m]); const h=PLACES[pid].hot.find(h=>h.step===S.steps[m]); beginPlace(pid, h?Math.max(60,h.x-200):null); const a=activeHot(); if(a){ L.tx=a.x; L.autoAct=!tutHold(); } } else { L.tx = S.trem===2 ? 1035 : (!quizPending() && tremAberto() && (S.trem||0)<3 ? 300 : 710); L.autoAct=!tutHold(); } return; }
   const m=p.mission, st=S.steps[m];
   if(st>=SCENES[m].steps.length){ goBase(); return; }
   const pid = placeForStep(m, st);
