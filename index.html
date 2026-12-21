@@ -184,7 +184,14 @@ button.obj:focus-visible{ outline:3px solid var(--sol); outline-offset:2px; }
 .obj.falta{ cursor:default; color:#F3EEE4; }
 .obj.falta .oi{ width:62px; height:62px; border:3px dashed #C9A06A; border-radius:var(--raio-md); font:800 30px/1 var(--fonte); color:#C9A06A; }
 .mural{ position:relative; margin-top:12px; display:grid; grid-template-columns:minmax(200px,300px) 1fr; gap:18px; align-items:center; background:#C9A06A; border:10px solid #8B5A2B; border-radius:var(--raio-md); padding:22px 18px; }
-.mur-mapa svg{ display:block; width:100%; height:auto; }
+.mur-mapa{ position:relative; }
+.mur-mapa > svg{ display:block; width:100%; height:auto; }
+.mur-bai{ position:absolute; z-index:2; width:48px; height:48px; margin:-24px 0 0 -24px; padding:0; border:0; background:none; display:grid; place-items:center; cursor:pointer; }
+.mur-bai .pt{ width:30px; height:30px; border-radius:50%; background:var(--sol); border:3px solid var(--mata-funda); display:grid; place-items:center; }
+.mur-bai .pt svg{ width:16px; height:16px; fill:none; stroke:var(--mata-funda); stroke-width:2.6; stroke-linejoin:round; }
+.mur-bai .lb{ position:absolute; right:41px; top:50%; transform:translateY(-50%); background:var(--mata); color:var(--branco); border-radius:var(--raio-pill); padding:5px 9px; font:800 14px/1 var(--fonte); }
+.mur-bai:hover .pt{ background:var(--branco); }
+.mur-bai:focus-visible{ outline:none; } .mur-bai:focus-visible .pt{ outline:3px solid var(--mata-funda); outline-offset:3px; }
 .mur-fotos{ position:relative; z-index:2; display:grid; grid-template-columns:repeat(3,1fr); gap:22px 16px; }
 .mur-fios{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; fill:none; stroke:#B93A15; stroke-width:2.5; stroke-linecap:round; }
 .pol{ position:relative; display:flex; flex-direction:column; gap:5px; padding:8px 8px 10px; background:var(--branco); color:var(--tinta); border:2px solid var(--mata-funda); box-shadow:0 5px 0 rgba(10,46,30,.35); text-align:left; font:inherit; cursor:pointer; transform:rotate(var(--r)); transition:transform var(--dur-rapida); }
@@ -734,7 +741,7 @@ const STAMPS = [
   { t:"Parque Natural Municipal", f:"Primeira unidade de conservação municipal de Cajamar, do grupo de proteção integral. Protege a Mata Atlântica.", src:"Plano de Manejo do Parque Natural Municipal de Cajamar; Lei federal 9.985/2000 (SNUC)." },
   { t:"Morro da Placa", f:"Ponto mais alto de Cajamar, com 1.083 metros. A altitude média do município é de 730 metros.", src:"Plano Diretor de Turismo de Cajamar." },
   { t:"Serra do Japi", f:"Faz parte do território de Cajamar, e parte dela fica dentro da APA Cajamar.", src:"Plano Diretor de Turismo de Cajamar." },
-  { t:"Fornos do Ponunduva", f:"Ruínas de fornos de calcinação de calcário, onde se produzia cal. Em 1944 e 1956 o governo federal autorizou a família Beneduce a extrair calcário no Sítio Cacupé, já chamado “distrito de Cajamar” em 1956. Em 1949 um morador do Vau Novo se casou declarando a profissão de forneiro.", src:"Decretos federais 16.541/1944 e 40.509/1956; registro civil de casamento de 1949, Santana de Parnaíba; Prefeitura de Cajamar, página de atrativos turísticos." },
+  { t:"Fornos do Ponunduva", f:"Ruínas de fornos de calcinação de calcário, onde se produzia cal. Em 1944 e 1956 o governo federal autorizou Flávio Beneduce a extrair calcário no Sítio Cacupé, já chamado «distrito de Cajamar» em 1956. Em 1949 um morador do Vau Novo se casou declarando a profissão de forneiro. Nenhum desses papéis diz de quem eram estes fornos.", src:"Decretos federais 16.541/1944 e 40.509/1956; registro civil de casamento de 1949, Santana de Parnaíba; Prefeitura de Cajamar, página de atrativos turísticos." },
   { t:"Boiódromo", f:"Centro de Eventos Professor Walter Ribas de Andrade, inaugurado em 30 de abril de 1992 e palco da Festa do Peão. Na pesquisa do Rodeo Fest 2026, 61,4% dos visitantes que responderam disseram querer conhecer mais Cajamar.", src:"Observatório de Turismo de Cajamar, Pesquisa de Perfil do Visitante, Rodeo Fest 2026." }
 ];
 /* ponto unico de configuracao por nivel: nesta versao so o Fundamental II esta ativo e todo o conteudo e dele */
@@ -1729,23 +1736,23 @@ const CAPS = {
   5:{ t:"Natureza", abre:"Suba até o topo do Morro da Placa para abrir este capítulo." }
 };
 const CARDS = [
-  { id:"distrito1938", ti:"Distrito de Água Fria", f:"Um decreto do Estado criou o distrito de Água Fria, dentro do município de Parnaíba.", v:"Um decreto-lei do Estado de São Paulo, de 1938.", n2:"Não prova que o lugar começou em 1938.", cap:2, ano:"1938", dado:true, grau:"documento", t:"Distrito de Água Fria",
-    diz:"Em 30 de novembro de 1938, um decreto-lei do Estado de São Paulo criou o distrito de Água Fria, dentro do município de Parnaíba.",
-    doc:"Decreto-lei estadual 9.775, de 30/11/1938.",
+  { id:"distrito1938", ti:"Distrito de Água Fria", f:"Um decreto do Estado criou o distrito de Água Fria, dentro do município de Parnaíba.", v:"Um decreto do Estado de São Paulo, de 1938.", n2:"Não prova que o lugar começou em 1938.", cap:2, ano:"1938", dado:true, grau:"documento", t:"Distrito de Água Fria",
+    diz:"Em 30 de novembro de 1938, um decreto do Estado de São Paulo criou o distrito de Água Fria, dentro do município de Parnaíba.",
+    doc:"Decreto estadual 9.775, de 30/11/1938.",
     nao:"Não prova que o lugar começou em 1938: Água Fria já aparece como bairro num casamento de 1925.",
-    src:"Decreto-lei estadual 9.775/1938; IBGE, Divisão Territorial Brasileira, formação administrativa de Cajamar.",
+    src:"Decreto estadual 9.775/1938; IBGE, Divisão Territorial Brasileira, formação administrativa de Cajamar.",
     q:{ q:"Em 1938, Água Fria ficava em qual município?", o:["Parnaíba","São Paulo","Jundiaí"], c:0, w:{ 1:"São Paulo é o Estado que fez o decreto. O município era Parnaíba.", 2:"Jundiaí não aparece no decreto: o distrito ficava em Parnaíba." } } },
   { id:"nome1944", ti:"Água Fria vira Cajamar", f:"Um decreto do Estado mudou o nome do distrito de Água Fria para Cajamar.", v:"Um decreto-lei do Estado de São Paulo, de 1944.", n2:"Não fez de Cajamar uma cidade: isso só veio em 1958.", cap:2, ano:"1944", grau:"documento", t:"Água Fria vira Cajamar",
-    diz:"Em 30 de novembro de 1944, outro decreto-lei estadual mudou o nome do distrito de Água Fria para Cajamar. No mesmo decreto, Parnaíba passou a se chamar Santana de Parnaíba.",
+    diz:"Em 30 de novembro de 1944, um decreto-lei estadual mudou o nome do distrito de Água Fria para Cajamar. No mesmo decreto, Parnaíba passou a se chamar Santana de Parnaíba.",
     doc:"Decreto-lei estadual 14.334, de 30/11/1944.",
     nao:"Não fez de Cajamar uma cidade: o distrito continuou dentro de Santana de Parnaíba até 1958.",
     src:"Decreto-lei estadual 14.334/1944; IBGE, Divisão Territorial Brasileira, formação administrativa de Cajamar.",
     pista:"Ache os quatro araçás do brasão, no muro do Paço.", ctx:"O brasão é do município de Cajamar. Mas, antes de 1944, o distrito tinha outro nome.",
     q:{ q:"Antes de 1944, o distrito se chamava…", o:["Água Fria","Jordanésia","Polvilho"], c:0, w:{ 1:"Jordanésia só virou distrito em 1963.", 2:"Polvilho só virou distrito em 1981." } } },
-  { id:"municipio1958", ti:"Município de Cajamar", f:"Uma lei do Estado criou o município de Cajamar. Ele foi instalado em 1960.", v:"Uma lei do Estado de São Paulo, de 1958.", n2:"", cap:2, ano:"1958", grau:"documento", t:"Município de Cajamar",
+  { id:"municipio1958", ti:"Município de Cajamar", f:"Uma lei do Estado criou o município de Cajamar. Ele foi instalado em 1960.", v:"Uma lei do Estado de São Paulo, de 1958.", n2:"Não explica de onde veio o nome Cajamar.", cap:2, ano:"1958", grau:"documento", t:"Município de Cajamar",
     diz:"Em 31 de dezembro de 1958, uma lei estadual criou o município de Cajamar, com sede na vila de mesmo nome. O município foi instalado em 1º de janeiro de 1960.",
-    doc:"Lei estadual 5.121, de 31/12/1958, nota 142: «O município de Cajamar é criado com sede na vila de igual nome e com o território do respectivo distrito».",
-    nao:"A Lei 5.285, de 1959, citada em alguns textos, não criou o município: ela só promulgou de novo a lei de 1958, depois de um veto.",
+    doc:"Lei estadual 5.121, de 31/12/1958, nota 142: «O município de Cajamar é criado com sede na vila de igual nome e com o território do respectivo distrito». A Lei 5.285, de 1959, citada em alguns textos, não criou o município: ela só promulgou de novo a lei de 1958, depois de um veto.",
+    nao:"Não explica de onde veio o nome Cajamar.",
     src:"Lei estadual 5.121/1958 e Lei estadual 5.285/1959, Assembleia Legislativa de São Paulo; IBGE, Divisão Territorial Brasileira.",
     pista:"Visite o Museu, no Paço Municipal.", ctx:"O Paço Municipal é a sede da Prefeitura. Olha o documento que criou o município.",
     q:{ q:"Em que ano uma lei criou o município de Cajamar?", o:["1958","1938","1981"], c:0, w:{ 1:"Em 1938 foi criado o distrito de Água Fria, ainda dentro de Parnaíba.", 2:"Em 1981 foi criado o distrito de Polvilho, já dentro do município." } } },
@@ -1761,7 +1768,7 @@ const CARDS = [
     doc:"Lei estadual 3.198, de 23/12/1981, artigo 2º, inciso XVII.",
     nao:"Não diz desde quando o bairro de Polvilho existia.",
     src:"Lei estadual 3.198/1981, Assembleia Legislativa de São Paulo.",
-    pista:"Procure na estante da base de pesquisa.", ctx:"Na estante da base tem uma pasta com uma lei de 1981.",
+    pista:"Procure o Polvilho no mapa da cidade ou a estante da base.", ctx:"Na estante da base tem uma pasta com uma lei de 1981.",
     q:{ q:"O distrito de Polvilho foi criado em qual município?", o:["Cajamar","Santana de Parnaíba","Caieiras"], c:0, w:{ 1:"Cajamar já tinha saído de Santana de Parnaíba em 1958.", 2:"Caieiras é vizinha, mas a lei põe Polvilho em Cajamar." } } },
 { id:"agua1925", ti:"Bairro Água Fria", f:"Um registro de casamento de 1925 já fala no «bairro Agua Fria». É o mais antigo desse livro.", v:"Um registro de casamento da igreja de Parnaíba, de 1925.", n2:"Não diz quando o bairro começou.", cap:1, ano:"1925", dado:true, grau:"documento", t:"Bairro Água Fria",
     diz:"Num casamento de 21 de fevereiro de 1925, registrado na Matriz de Santa Ana de Parnaíba, aparece a expressão «Nesta, bairro Agua Fria». Nesse livro, é o registro mais antigo com esse nome.",
@@ -1777,13 +1784,13 @@ const CARDS = [
     pista:"Olhe a foto antiga do trem, no Centro.", ctx:"A foto do trem é de 1982, mas este lugar tem história bem mais antiga. Antes de virar distrito, Água Fria já era bairro e já tinha capela.",
     q:{ q:"O que o registro de 1931 mostra sobre a capela?", o:["Que já havia casamentos nela","O dia em que ela foi fundada","Quem construiu a capela"], c:0, w:{ 1:"O registro é de um casamento. Ele não conta quando a capela foi fundada.", 2:"O registro não diz quem construiu a capela." } } },
   { id:"ramal1910", ti:"Ramal das caieiras", f:"Um jornal anunciou um ramal de trem de 5 km até as caieiras, os fornos de cal.", v:"Uma notícia de jornal, de 1910. Jornal não é lei.", n2:"Não prova que o ramal ficou pronto em 1910.", cap:3, ano:"1910", dado:true, grau:"documento", t:"Ramal das caieiras",
-    diz:"Em 20 de setembro de 1910, o jornal Correio Paulistano anunciou um ramal de trem de 5 km, saindo da linha da Perus-Pirapora até as caieiras, os fornos de cal, do Gato Preto e da Bocaina.",
+    diz:"Em 20 de setembro de 1910, o jornal Correio Paulistano anunciou um ramal de trem de 5 km, saindo da linha da Perus-Pirapora até as caieiras, os fornos de cal, do Gato Preto e da Bocaina. A notícia conta que a companhia já tinha dois fornos ali e estava construindo mais cinco.",
     doc:"Notícia do Correio Paulistano, 20/09/1910, página 3. É jornal, não lei. Em 03/07/1913 o mesmo jornal já fala de um «ramal particular» para as pedreiras da companhia no Gato Preto.",
     nao:"Não prova que o ramal ficou pronto em 1910: era um anúncio.",
     src:"Correio Paulistano, 20/09/1910 e 03/07/1913, Hemeroteca Digital da Biblioteca Nacional.",
     q:{ q:"Em 1910, o jornal…", o:["anunciou que o ramal ia ser feito","mostrou o ramal já pronto","proibiu o ramal"], c:0, w:{ 1:"Era um anúncio: falava do que ainda ia ser feito.", 2:"Jornal não proíbe nada. Ele só noticiou o ramal." } } },
-  { id:"cal1944", ti:"Cal no Sítio Cacupé", f:"Dois decretos do governo federal autorizaram a família Beneduce a extrair calcário no Sítio Cacupé.", v:"Dois decretos do governo federal, de 1944 e de 1956.", n2:"Não diz quando os Fornos do Ponunduva foram construídos.", cap:3, ano:"1944 e 1956", grau:"documento", t:"Cal no Sítio Cacupé",
-    diz:"Em 1944 e em 1956, decretos federais autorizaram a família Beneduce a extrair calcário no Sítio Cacupé. O decreto de 1956 já fala em «distrito de Cajamar».",
+  { id:"cal1944", ti:"Calcário no Sítio Cacupé", f:"Dois decretos do governo federal autorizaram Flávio Beneduce a extrair calcário no Sítio Cacupé.", v:"Dois decretos do governo federal, de 1944 e de 1956.", n2:"Não diz quando os Fornos do Ponunduva foram construídos.", cap:3, ano:"1944 e 1956", grau:"documento", t:"Calcário no Sítio Cacupé",
+    diz:"Em 1944 e em 1956, decretos federais autorizaram Flávio Beneduce a extrair calcário no Sítio Cacupé. O decreto de 1956 já fala em «distrito de Cajamar».",
     doc:"Decretos federais 16.541, de 08/09/1944, e 40.509, de 10/12/1956, publicados no Diário Oficial da União.",
     nao:"Não diz quando os Fornos do Ponunduva foram construídos nem que eles eram dessa lavra.",
     src:"Decretos federais 16.541/1944 e 40.509/1956, Câmara dos Deputados, Legislação Informatizada.",
@@ -1795,27 +1802,34 @@ const CARDS = [
     nao:"Não diz em que forno ele trabalhava, nem de que lado da divisa ele morava: o Vau Novo fica dos dois lados.",
     src:"Registro Civil de Santana de Parnaíba, casamentos de 1949, FamilySearch.",
     pista:"Termine a parada dos Fornos do Ponunduva.", ctx:"Quem trabalhava nos fornos? Um registro de casamento de 1949 dá uma pista.",
-    q:{ q:"Que profissão aparece no registro de 1949?", o:["Forneiro","Maquinista","Professor"], c:0, w:{ 1:"Maquinista trabalha no trem. O registro diz forneiro.", 2:"O registro diz forneiro: quem cuida do forno de cal." } } },
-  { id:"trem1910", ti:"O trem da cal", f:"Concedida em 1910, levava o calcário de Cajamar até a fábrica de cimento de Perus.", v:"Um decreto do Estado de São Paulo, de 1910.", n2:"Não diz quando o trem começou a andar.", cap:3, ano:"1910", grau:"documento", t:"O trem da cal",
-    diz:"Em 26 de abril de 1910, um decreto do Estado deu a Clemente Neidhart, Mario W. Tebyriçá e Sylvio de Campos a concessão de uma estrada de ferro da estação de Perus, da São Paulo Railway, até a Villa de Pirapora. O contrato foi assinado em 30 de abril de 1910.",
+    q:{ q:"Que profissão aparece no registro de 1949?", o:["Forneiro","Maquinista","Professor"], c:0, w:{ 1:"Maquinista trabalha no trem. O registro diz forneiro.", 2:"O registro diz forneiro: quem trabalha com forno. Ele não diz de que tipo." } } },
+  { id:"trem1910", ti:"O trem da cal", f:"Em 1910, o Estado autorizou um trem de Perus a Pirapora. Ele serviu à cal e, depois, levou calcário à fábrica de cimento.", v:"Um decreto do Estado, de 1910, e um estudo sobre a ferrovia, de 2013.", n2:"O decreto não diz o que o trem ia levar. Isso quem conta é o estudo.", cap:3, ano:"1910", grau:"documento", t:"O trem da cal",
+    diz:"Em 26 de abril de 1910, um decreto do Estado deu a Clemente Neidhart, Mario W. Tebyriçá e Sylvio de Campos a concessão de uma estrada de ferro da estação de Perus, da São Paulo Railway, até a Villa de Pirapora. O contrato foi assinado em 30 de abril de 1910. Um estudo de 2013 conta que a linha serviu primeiro à cal e depois à fábrica de cimento de Perus, aberta em 1926.",
     doc:"Decreto estadual n. 1.866, de 26/04/1910, e contrato de 30/04/1910. Estudo: Moraes & Oliveira (2013), Memória em Rede, v.3, n.8. Tombamento: CONDEPHAAT, Processo 21.273/1980.",
-    nao:"Não prova quando o trem começou a andar: a concessão é a permissão para construir e operar a linha.",
+    nao:"O decreto não prova quando o trem começou a andar nem diz o que ele ia levar: a concessão é a permissão para construir e operar a linha. Pelo estudo de 2013, o primeiro trecho abriu em 1914, de Perus ao km 16.",
     src:"Legislação do Estado de São Paulo (Decreto n. 1.866/1910); revista Memória em Rede, v.3, n.8, 2013; CONDEPHAAT, Processo 21.273/1980.",
     q:{ q:"O que o trem levava de Cajamar até Perus?", o:["Calcário","Café","Gado"], c:0, w:{ 1:"Café não. O trem levava pedra para a fábrica de cimento.", 2:"Gado não. O trem levava calcário para a fábrica de cimento." } } },
   { id:"ponunduva1756", ti:"Ponunduva", f:"Num testamento antigo, um tenente disse ter um sítio «na paragem chamada Pinondiva».", v:"Um testamento copiado num inventário, de cerca de 1756.", n2:"A data é aproximada.", cap:4, ano:"c. 1756", dado:true, grau:"documento", t:"Ponunduva",
-    diz:"Num testamento de por volta de 1756, o tenente Manoel Rodrigues Fam declarou ter um sítio «na paragem chamada Pinondiva». No ano seguinte, a partilha dos bens escreveu «Sitio de Penanduva».",
+    diz:"Num testamento de por volta de 1756, o tenente Manoel Rodrigues Fam declarou ter um sítio «na paragem chamada Pinondiva». No ano seguinte, a partilha dos bens escreveu «Sitio de P[e]nanduva». O [e] entre colchetes marca uma letra difícil de ler.",
     doc:"Testamento do tenente Manoel Rodrigues Fam, copiado no inventário de 1757, Arquivo Público do Estado de São Paulo, inventário n.º 14.712.",
     nao:"A data do testamento é aproximada, e ele não diz onde ficavam os limites do sítio.",
     src:"Arquivo Público do Estado de São Paulo, inventário n.º 14.712, FamilySearch.",
-    q:{ q:"Como o testamento escreve o nome do lugar?", o:["Pinondiva","Polvilho","Gato Preto"], c:0, w:{ 1:"Polvilho é outro bairro, de documentos bem mais novos.", 2:"Gato Preto aparece nos papéis da ferrovia e das caieiras." } } },
-  { id:"familias", ti:"Famílias do Ponunduva", f:"Batismos de 1798 registram as famílias Rodrigues Fam e Araujo como moradoras do bairro de Ponunduva.", v:"Batismos de 1798, em Santana de Parnaíba. O nome é ainda mais antigo: por volta de 1756, um testamento já citava um sítio em “Pinondiva”. Em 1835, a família Pontes também morava no bairro.", n2:"Não prova quais famílias chegaram primeiro ao bairro.", cap:4, ano:"1798", grau:"documento", t:"Famílias do Ponunduva",
-    diz:"Batismos de 19 e 26 de agosto de 1798, em Santana de Parnaíba, registram as famílias Rodrigues Fam e Araujo como moradoras do bairro de Ponunduva. Um batismo de 8 de fevereiro de 1835 registra José Antonio da Silva Pontes e a família como «moradores no bairro de Ponunduva». Em 1982, uma estrada do bairro ganhou o nome de Francisco Missé.",
-    doc:"Batismos de 19 e 26/08/1798, Santana de Parnaíba, FamilySearch 939N-3SXV-S; Registro de batismo de 08/02/1835, FamilySearch; Decreto municipal 1.032, de 12/03/1982, que dá o nome Estrada Francisco Missé.",
+    q:{ q:"Como o testamento escreve o nome do lugar?", o:["Pinondiva","Polvilho","Gato Preto"], c:0, w:{ 1:"Polvilho é outro lugar. No nosso álbum, ele aparece num jornal de 1912.", 2:"Gato Preto aparece nos papéis da ferrovia e das caieiras." } } },
+  { id:"familias", ti:"Famílias do Ponunduva", f:"Batismos de 1798 registram as famílias Rodrigues Fam e Araujo como moradoras do bairro de Ponunduva.", v:"Batismos de 1798, em Santana de Parnaíba. O nome é mais antigo: por volta de 1756, um testamento já citava «Pinondiva». Em 1835, a família Pontes também morava lá.", n2:"Não prova quais famílias chegaram primeiro ao bairro.", cap:4, ano:"1798", grau:"documento", t:"Famílias do Ponunduva",
+    diz:"Batismos de 19 e 26 de agosto de 1798, em Santana de Parnaíba, registram as famílias Rodrigues Fam e Araujo como moradoras do bairro de Ponunduva. Um batismo de 8 de fevereiro de 1835 registra José Antonio da Silva Pontes e a família como «moradores no bairro de Ponunduva».",
+    doc:"Batismos de 19 e 26/08/1798, Santana de Parnaíba, FamilySearch 939N-3SXV-S; Registro de batismo de 08/02/1835, FamilySearch.",
     nao:"Não prova quais famílias chegaram primeiro. Que o bairro foi povoado pelos Pontes e pelos Missé é o que contam os moradores.",
-    src:"Batismos de 19 e 26/08/1798, Santana de Parnaíba. FamilySearch, 939N-3SXV-S. Registro de batismo de 1835, FamilySearch; Decreto municipal 1.032/1982, base de leis da Câmara Municipal de Cajamar.",
+    src:"Batismos de 19 e 26/08/1798, Santana de Parnaíba. FamilySearch, 939N-3SXV-S. Registro de batismo de 1835, FamilySearch.",
     pista:"Comece a missão do Ponunduva.", ctx:"Chegamos ao Ponunduva, bairro de Cajamar. Documentos bem antigos já falam dele e das famílias que moravam aqui.",
     q:{ q:"O que os batismos de 1798 mostram?", o:["Famílias que já moravam no Ponunduva","Quem fundou o bairro","Que o Ponunduva era um distrito"], c:0, w:{ 1:"Os batismos mostram onde as famílias moravam. Eles não dizem quem fundou o bairro.", 2:"Ponunduva era bairro. Distrito é outra coisa, criada por lei." } } },
-  { id:"parque2007", ti:"Parque Natural Municipal", f:"Um decreto da Prefeitura criou o Parque Natural Municipal, uma área de proteção integral.", v:"Um decreto da Prefeitura de Cajamar, de 2007.", n2:"", cap:5, ano:"2007", dado:true, grau:"documento", t:"Parque Natural Municipal",
+  { id:"polvilho1912", ti:"Fazenda do Polvilho", f:"O bairro do Polvilho recebeu o nome de uma fazenda. Em 1912, ela já se chamava assim.", v:"Uma lista de bens da companhia da ferrovia, publicada num jornal de 1912.", n2:"Não diz em que ano a fazenda recebeu esse nome.", cap:4, ano:"1912", grau:"documento", t:"Fazenda do Polvilho",
+    diz:"Em 14 de junho de 1912, o jornal Correio Paulistano publicou a relação de bens da companhia da ferrovia Perus-Pirapora. Nela aparece a «Fazenda do Polvilho, municipio de Parnahyba», «por onde já passa a estrada de ferro».",
+    doc:"Relação de bens da Companhia Industrial e de Estradas de Ferro Perus-Pirapora, item 18, Correio Paulistano, 14/06/1912, edição 17.559, página 7. É jornal, não lei.",
+    nao:"Não diz em que ano a fazenda recebeu esse nome. Só mostra que em 1912 ela já se chamava assim.",
+    src:"Correio Paulistano, 14/06/1912, Hemeroteca Digital da Biblioteca Nacional; Câmara Municipal de Cajamar, A origem do nome do distrito do Polvilho.",
+    pista:"Procure o Polvilho no mapa da cidade.", ctx:"Chegamos ao Polvilho. Antes de ser distrito, este nome já era de uma fazenda.",
+    q:{ q:"Em 1912, o que já se chamava Polvilho?", o:["Uma fazenda","Um distrito","Um município"], c:0, w:{ 1:"O distrito de Polvilho só foi criado em 1981.", 2:"Polvilho não é município: é distrito de Cajamar." } } },
+  { id:"parque2007", ti:"Parque Natural Municipal", f:"Um decreto da Prefeitura criou o Parque Natural Municipal, uma área de proteção integral.", v:"Um decreto da Prefeitura de Cajamar, de 2007.", n2:"Não diz quais animais e plantas vivem no Parque.", cap:5, ano:"2007", dado:true, grau:"documento", t:"Parque Natural Municipal",
     diz:"Em 31 de dezembro de 2007, um decreto da Prefeitura criou o Parque Natural Municipal, de proteção integral, com cerca de 55 mil metros quadrados na Estrada Francisco Missé, no Ponunduva.",
     doc:"Decreto municipal 3.792, de 31/12/2007, artigo 1º.",
     nao:"Não diz quais animais e plantas vivem no Parque: isso está no plano de manejo.",
@@ -1825,7 +1839,7 @@ const CARDS = [
     diz:"Em 14 de fevereiro de 2025, um decreto da Prefeitura citou a «área popularmente conhecida como MORRO DA PLACA com altitude de 1.083 metros». O decreto foi revogado em 2026, mas a altitude continua a mesma.",
     doc:"Decreto municipal 7.443, de 14/02/2025, que declarava de utilidade pública um terreno de 1.500 m² no morro. Revogado pelo Decreto 7.738, de 10/06/2026.",
     nao:"Não diz de onde veio o nome «Placa».",
-    src:"Decretos municipais 7.443/2025 e 7.738/2026, Diário Oficial do Município de Cajamar.",
+    src:"Decretos municipais 7.443/2025 e 7.738/2026, Diário Oficial do Município de Cajamar; Plano Diretor de Turismo de Cajamar, página 68.",
     pista:"Chegue ao topo do Morro da Placa.", ctx:"Daqui de cima dá para ver longe: é o ponto mais alto de Cajamar.",
     q:{ q:"Por que o Morro da Placa é especial?", o:["É o ponto mais alto de Cajamar","Fica no Centro da cidade","Foi criado por um decreto"], c:0, w:{ 1:"Ele fica no Ponunduva, longe do Centro.", 2:"Morro não se cria por decreto. O decreto só cita a altitude." } } }
 ];
@@ -1901,6 +1915,8 @@ const ART = (()=>{
     familias:()=>svg(Sp.ceu, morro(60,20,Sp.longe)+morro(82,12,Sp.morro)+arv(170,92,52,Sp.pedra)
       +casa(28,94,30,18,Sp.chao,M.palha)+casa(96,90,26,16,Sp.chao,M.palha)+P('M0 106 Q100 98 200 108 V118 H0z',Sp.chao)
       +(()=>{ let s=''; for(let x=8;x<150;x+=14) s+=R(x,92,2.4,12,Sp.mad); return s+R(6,95,146,1.6,Sp.mad)+R(6,100,146,1.6,Sp.mad); })()),
+    /* arte pronta do design system v8 (componente Polvilho); desenho imaginado */
+    polvilho1912:()=>'<svg viewBox="0 0 200 118" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path fill="#E8DFC8" d="M0 0h200v118H0z"/><path fill="#D9B98A" d="M0 38q26-14 52-7 32-17 64-4 34-10 84 6v27H0z"/><path fill="#C8AA7F" d="m112 26 4 1q34-10 84 6v27h-50q-8-24-38-34m-60 5q4-2 8-4.4Q72 40 74 60H50q10-16 2-29"/><path fill="#C9A06A" d="M0 47q34-12 70-4 48-11 88-1 24-4 42 1v23H0z"/><path fill="#B18D5D" d="M96 37.4q30-2.4 62 4.6 24-4 42 1v23h-66q-6-20-38-28.6"/><g stroke="#583D23" stroke-linecap="round"><path stroke-width="9" d="M-.4 55.1h0m17.2 0h0m20.8 0h0m19.9 0h0m16.6 0h0m18.1 0h0m21.2 0h0m18.9 0h0m16.4 0h0m19.3 0h0m21 0h0"/><path stroke-width="11" d="M10.2 54.6h0m35 0h0m40.5 0h0m34.5 0h0m40.8 0h0m34.5 0h0"/><path stroke-width="10" d="M28.7 54.9h0m36.1 0h0m38.5 0h0m37.4 0h0m37.1 0h0"/></g><g stroke="#7B7264" stroke-linecap="round"><path stroke-width="6" d="M-1.8 54h0m17.2 0h0m20.8 0h0m19.9 0h0m16.6 0h0m18.1 0h0m21.2 0h0m18.9 0h0m16.4 0h0m19.3 0h0m21 0h0"/><path stroke-width="8" d="M8.8 53.5h0m35 0h0m40.5 0h0m34.5 0h0m40.8 0h0m34.5 0h0"/><path stroke-width="7" d="M27.3 53.8h0m36.1 0h0m38.5 0h0m37.4 0h0m37.1 0h0"/></g><path fill="none" stroke="#C9C5BC" stroke-linecap="round" stroke-width=".9" d="M28 58V41m5 17V44m116 14V40m6 18V43m5 15V41"/><path stroke="#583D23" stroke-linecap="round" stroke-width="4" d="M26.6 47.5h0M29 41h0m2.6 8.3h0M34 44h0m113.6 2.8h0M150 40h0m3.6 8.7h0M156 43h0m2.6 4.5h0M161 41h0"/><path stroke="#7B7264" stroke-linecap="round" stroke-width="4" d="M29.8 45.4h0m-2.6-2.7h0m7.6 4.9h0m-2.6-2.2h0m118.6-.7h0m-2.6-2.9h0m8.6 5.1h0m-2.6-2.4h0m7.6.9h0m-2.6-2.7h0"/><path fill="#D9B98A" d="M0 58q100-4 200 0v60H0z"/><path fill="#A18966" d="M0 62q34-4 62 2 30 7 62 1 36-7 76-2v6q-38-4-72 3-36 7-70-1-28-6-58-1z"/><path fill="#C9C5BC" d="M0 63.2q34-3.8 62 2.2 30 7 62 1 36-7 76-2.2V68q-38-4-72 3-36 7-70-1-28-6-58-1z"/><path fill="none" stroke="#E8DFC8" stroke-linecap="round" d="M12 65.4q12-1.6 24-.2m40 7.2q14 2.2 28-.2m46-7q14-2 28-1"/><path fill="#B99362" d="m118 80 82-6v44h-50z"/><path fill="none" stroke="#664629" stroke-linecap="round" stroke-width="1.1" d="m121 79.8 31 38.2m-19.6-39.1L169 118m-25.2-39.9L186 118m-30.8-40.7L203 118m-36.4-41.5L220 118m-42-42.4 59 42.4m-47.6-43.2L254 118m-53.2-44 70.2 44"/><g stroke="#604327" stroke-linecap="round"><path stroke-width="2.5" d="M122.2 80.3h0m11.5-.8h0m11.6-.8h0m11.6-.8h0m11.5-.9h0m11.6-.8h0m11.6-.8h0m11.5-.8h0"/><path stroke-width="3.5" d="M126 84.7h0m12.3-.7h0m12.2-.7h0m12.2-.7h0m12.3-.7h0m12.2-.7h0m12.3-.7h0"/><path stroke-width="4.5" d="M130.9 90.3h0m13.1-.6h0m13.1-.6h0m13.1-.6h0m13.1-.5h0m13.1-.6h0"/><path stroke-width="6" d="M136.4 96.6h0m14.1-.4h0m14-.4h0m14.1-.5h0m14.1-.4h0"/><path stroke-width="7.5" d="M142.4 103.6h0m15.2-.3h0m15.1-.3h0m15.1-.3h0m15.2-.2h0"/><path stroke-width="9" d="M148.9 111h0m16.3-.1h0m16.2-.1h0m16.3-.1h0"/></g><g stroke="#817668" stroke-linecap="round"><path stroke-width="1.5" d="M121.6 79.9h0m11.6-.9h0m11.6-.8h0m11.5-.8h0m11.6-.8h0m11.6-.8h0M191 75h0m11.6-.8h0"/><path stroke-width="2.5" d="M125.3 84.1h0m12.2-.7h0m12.3-.7h0M162 82h0m12.3-.7h0m12.2-.7h0m12.3-.7h0"/><path stroke-width="3" d="M129.9 89.5h0M143 89h0m13.1-.6h0m13.1-.6h0m13.1-.6h0m13.1-.6h0"/><path stroke-width="4" d="M135.2 95.7h0m14.1-.5h0m14-.4h0m14.1-.4h0m14.1-.5h0"/><path stroke-width="4.5" d="M140.9 102.4h0m15.2-.3h0m15.1-.3h0m15.2-.2h0m15.1-.3h0"/><path stroke-width="5.5" d="M147.1 109.6h0m16.3-.1h0m16.3-.1h0m16.2-.1h0"/></g><path fill="#B29871" d="m113.9 117-6.2-6.3-7-5.6-7.5-5-8.1-4.3-8.5-3.8-9.2-3.2-9.8-2.8L47 83.6l-11.5-2-12.6-1.7-13.7-1.3-15-1-.4 2.8 14.6 1.9 13.2 2.3 11.7 2.7 10.3 3.2 9 3.5 7.5 4 6.1 4.3 4.7 4.5 3.4 4.8 2.2 5 1.2 5.1.4 5.3z"/><g stroke="#6B4A2B"><path stroke-width="2.5" d="m109.5 118.2-27 7.6m22.7-12.4-23.6 8.1m19.1-12.4-20.4 8.5"/><path stroke-width="2" d="M96.1 105.3 78.8 114m12.7-12-14.6 8.7m9.9-11.6-12.4 8.5m7.7-11.1-10.3 8.3m5.6-10.5-8.6 7.9"/><path stroke-width="1.5" d="m72.6 92.2-7.1 7.5m2.4-9.3L62 97.5m1.1-8.7-4.9 6.7m.1-8.1-4 6.2m-.9-7.5L50 91.9m-1.5-7-2.8 5.4m-2.2-6.4-2.3 4.9m-2.7-5.9-1.9 4.6"/><path d="M33.5 82 32 86.3m-3.7-5L27 85.2m-3.8-4.7-1 3.6M17.9 80l-.9 3.3m-4.4-3.9-.7 3m-4.6-3.5-.6 2.7m-5-3.1L1.3 81m-5-2.9-.3 2.2"/></g><g fill="none" stroke="#4A3426" stroke-linecap="round"><path stroke-width="1.9" d="m104.4 119.6-4.7-6-5.4-5.5"/><path stroke-width="1.6" d="m94.3 108.1-6.2-4.9-6.8-4.5"/><path stroke-width="1.3" d="m81.3 98.7-7.5-4-8.3-3.5"/><path stroke-width="1.1" d="m65.5 91.2-9.2-3.1-10.2-2.7"/><path stroke-width=".9" d="m46.1 85.4-11.2-2.3-12.3-2"/><path stroke-width=".8" d="M22.6 81.1 9 79.6l-14.9-1.3"/><path stroke-width="1.9" d="m87.6 124.4-2-5.6-2.7-5.3"/><path stroke-width="1.6" d="m82.9 113.5-3.6-4.9-4.6-4.7"/><path stroke-width="1.3" d="m74.7 103.9-5.8-4.4-6.9-4"/><path stroke-width="1.1" d="m62 95.5-8.1-3.6-9.4-3.2"/><path stroke-width=".9" d="m44.5 88.7-10.6-2.9-12-2.4"/><path stroke-width=".8" d="M21.9 83.4 8.6 81.3l-14.7-1.6"/></g><path fill="#6B4A2B" d="m114 78.7 3.8 3.7v.8l-3.8-3.8zm3.8 3.7 4.6 4.4V88l-4.6-4.8zm4.6 4.4 6.1 6v1.4l-6.1-6.2zm6.1 6 7.8 7.5v2l-7.8-8.1zm7.8 7.5 6.7 6.5v2.3l-6.7-6.8zM114 80.8l3.8 4.4v.9l-3.8-4.7z"/><path fill="#6B4A2B" d="m117.8 85.2 4.6 5.5v1.1l-4.6-5.7zm4.6 5.5 6.1 7.2v1.5l-6.1-7.6zm6.1 7.2 7.8 9.2v2l-7.8-9.7zm7.8 9.2 6.7 7.9v2.3l-6.7-8.2z"/><path fill="#895F37" d="M113.4 83v-5l1.2-.5V83z"/><path fill="#4A3426" d="M114.1 83v-5.2l.5-.3V83z"/><path fill="#895F37" d="M117 88.3v-6.9l1.6-.5v7.4z"/><path fill="#4A3426" d="M117.8 88.3v-7.1l.8-.3v7.4z"/><path fill="#895F37" d="M121.4 94.9v-9.4l2-.5v9.9z"/><path fill="#4A3426" d="M122.5 94.9v-9.6l.9-.3v9.9z"/><path fill="#895F37" d="M127.2 103.5V91l2.6-.5v13z"/><path fill="#4A3426" d="M128.6 103.5V90.8l1.2-.3v13z"/><path fill="#895F37" d="M134.6 114.6V98l3.5-.5v17.1z"/><path fill="#4A3426" d="M136.5 114.6V97.8l1.6-.3v17.1z"/><path fill="none" stroke="#847A6B" stroke-linecap="round" stroke-width=".8" d="M8 92q-.6-2.4-2-3.6M8 92q0-2.6.3-4.4M8 92q.8-2.2 2.3-3.2M20 97q-.6-2.4-2-3.6m2 3.6q0-2.6.3-4.4M20 97q.8-2.2 2.3-3.2M33 101q-.6-2.4-2-3.6m2 3.6q0-2.6.3-4.4M33 101q.8-2.2 2.3-3.2M14 107q-.6-2.4-2-3.6m2 3.6q0-2.6.3-4.4M14 107q.8-2.2 2.3-3.2M47 110q-.6-2.4-2-3.6m2 3.6q0-2.6.3-4.4M47 110q.8-2.2 2.3-3.2M28 114q-.6-2.4-2-3.6m2 3.6q0-2.6.3-4.4M28 114q.8-2.2 2.3-3.2M60 116q-.6-2.4-2-3.6m2 3.6q0-2.6.3-4.4M60 116q.8-2.2 2.3-3.2M100 88q-.6-2.4-2-3.6m2 3.6q0-2.6.3-4.4M100 88q.8-2.2 2.3-3.2M112 98q-.6-2.4-2-3.6m2 3.6q0-2.6.3-4.4M112 98q.8-2.2 2.3-3.2M120 112q-.6-2.4-2-3.6m2 3.6q0-2.6.3-4.4m-.3 4.4q.8-2.2 2.3-3.2M5 116q-.6-2.4-2-3.6m2 3.6q0-2.6.3-4.4M5 116q.8-2.2 2.3-3.2"/></svg>',
     parque2007:()=>svg(M["grama-clara"], (()=>{ let s=''; for(const [x,h] of [[12,86],[40,96],[66,74],[150,92],[176,100],[198,78]]) s+=R(x-1.6,104-h*.6,3.2,h*.6,M.rocha)+R(x,104-h*.6,1.6,h*.6,tom(M.rocha,.8))+copa(x+6,104-h*.7,h*.17,M["mata-escura"])+copa(x-4,104-h*.84,h*.15,M.mata); return s; })()
       +R(0,96,200,22,M["folha-viva"])+P('M84 118 Q96 100 108 96 Q120 92 126 96 Q130 104 140 118z',M.trilha)
       +R(121,66,2,30,M.cinza)+R(135,66,2,30,M.cinza)+R(114,48,30,22,M.branco)+R(142,48,2,22,tom(M.branco,.8))+R(114,48,30,5,M.pinho)+R(116,56,26,4,M.sinal)+R(116,63,18,2,M.cinza)+R(114,67,30,3,M.pinho)),
@@ -2257,7 +2273,7 @@ const CARD_BNCC = {
   jordanesia1963:["EF04GE05","EF06HI01"], polvilho1981:["EF04GE05","EF06HI01"],
   agua1925:["EF03HI02","EF06HI02","EF09HI02"], capela1931:["EF03HI04","EF06HI02","EF09HI02"],
   ramal1910:["EF06GE06","EF09HI02"], trem1910:["EF06GE06","EF09HI02"], cal1944:["EF06GE06","EF09HI02"], forneiro1949:["EF06GE06","EF03HI04","EF09HI02"],
-  ponunduva1756:["EF03HI02","EF06HI01","EF06HI02"], familias:["EF03HI02","EF06HI02"],
+  ponunduva1756:["EF03HI02","EF06HI01","EF06HI02"], familias:["EF03HI02","EF06HI02"], polvilho1912:["EF06HI01","EF06HI02"],
   parque2007:["EF07GE12","EF06GE11"], morro2025:["EF06GE11"]
 };
 /* v8 V8: ficha do professor (componente FichaProfessor). Uma folha A4, 2 colunas, corpo 13,5 px, nada abaixo de 11 px,
@@ -2344,16 +2360,20 @@ function openArvore(){
 }
 const ARVORE = {
   intro:"Parnaíba, hoje Santana de Parnaíba, é uma cidade-mãe: várias cidades da região nasceram de terras que eram dela. Cajamar é uma delas.",
-  nota:"Os ramos marcados «a conferir» usam a ficha de formação administrativa do IBGE: o ato original ainda não foi lido. Carapicuíba é neta: saiu de Barueri.",
+  nota:"Os ramos marcados “a conferir” usam a ficha do IBGE ou estudos: o ato original ainda não foi lido. Freguesia era a área cuidada por uma igreja. Carapicuíba é neta: saiu de Barueri.",
   raiz:{ id:"parnaiba", n:"Parnaíba", sub:"hoje Santana de Parnaíba", ano:"1944",
     diz:"Até 1944 a cidade se chamava Parnaíba. O mesmo decreto que deu o nome Cajamar ao distrito de Água Fria deu a ela o nome Santana de Parnaíba.",
     doc:"Decreto-lei estadual 14.334, de 30/11/1944.",
     f:[
+      { id:"jundiai", n:"Jundiaí", ano:"1656", conf:true, diz:"Ficava em terras da Vila de Parnaíba e virou vila em 1656. A data mais repetida é 1655, mas uma cópia do auto de criação, achada em Portugal, traz 1656.", doc:"Juliano Ricardo Marques, dissertação de mestrado, USP, 2008; Prefeitura de Jundiaí, notícia sobre a cópia do auto de criação da vila, Torre do Tombo; IBGE, Formação Administrativa de Jundiaí (que dá 1655)." },
       { id:"itu", n:"Itu", ano:"1657", conf:true, diz:"Virou vila em 1657, desmembrada da antiga Vila de Parnaíba.", doc:"IBGE, Formação Administrativa de Itu." },
-      { id:"aracariguama", n:"Araçariguama", ano:"1701 e 1844", conf:true, diz:"Foi distrito de Parnaíba a partir de 1701. Em 1844, uma lei da Província passou o distrito para São Roque.", doc:"IBGE, Formação Administrativa de Araçariguama; Lei Provincial 10, de 1844." },
-      { id:"barueri", n:"Barueri", ano:"1948", conf:true, diz:"Foi distrito de Parnaíba a partir de 1918 e virou município em 1948.", doc:"Lei estadual 1.624, de 20/12/1918; Lei estadual 233, de 24/12/1948; IBGE, Formação Administrativa de Barueri.",
-        f:[ { id:"carapicuiba", n:"Carapicuíba", sub:"neta, via Barueri", ano:"1964", conf:true, diz:"Virou município em 1964, com terras desmembradas de Barueri.", doc:"Lei estadual 8.092, de 1964; IBGE, Formação Administrativa de Carapicuíba." } ] },
-      { id:"cajamar", n:"Cajamar", eu:true, ano:"1958", diz:"Foi distrito de Parnaíba com o nome de Água Fria em 1938, ganhou o nome Cajamar em 1944 e virou município em 1958.", doc:"Decreto-lei estadual 9.775/1938; Decreto-lei estadual 14.334/1944; Lei estadual 5.121, de 31/12/1958." }
+      { id:"sorocaba", n:"Sorocaba", ano:"1661", conf:true, diz:"Virou vila em 1661, separada da Vila de Parnaíba.", doc:"Prefeitura de Sorocaba, Atlas Escolar; IBGE, Formação Administrativa de Sorocaba." },
+      { id:"saoroque", n:"São Roque", ano:"1832", diz:"Era uma freguesia de Parnaíba e virou vila em 10 de julho de 1832. Em 1844, recebeu também Araçariguama.", doc:"Decreto de 10/07/1832, artigo 1º, Coleção das Leis do Império do Brasil, parte 1, página 23; Lei Provincial 10, de 12/02/1844." },
+      { id:"aracariguama", n:"Araçariguama", ano:"1844", diz:"Era uma freguesia de Parnaíba. Em 1844, uma lei da Província passou a freguesia para São Roque. Hoje é município.", doc:"Lei Provincial 10, de 12/02/1844; Lei estadual 7.664, de 30/12/1991." },
+      { id:"barueri", n:"Barueri", ano:"1948", diz:"Virou distrito de Parnaíba em 1918 e município em 1948, com as terras do próprio distrito.", doc:"Lei estadual 1.624, de 20/12/1918; Lei estadual 233, de 24/12/1948, nota 123.",
+        f:[ { id:"carapicuiba", n:"Carapicuíba", sub:"neta, via Barueri", ano:"1964", diz:"Virou distrito em 1948, com terras de Barueri. Em 1964 virou município e recebeu também terras de Cotia e de Osasco.", doc:"Lei estadual 233, de 24/12/1948, nota 125; Lei estadual 8.092, de 28/02/1964, item 20." } ] },
+      { id:"pirapora", n:"Pirapora do Bom Jesus", ano:"1958", diz:"Foi distrito de Parnaíba, com o nome de Pirapora. Virou município em 1958, pela mesma lei que criou o município de Cajamar.", doc:"Decreto estadual 9.775/1938; Decreto-lei estadual 14.334/1944; Lei estadual 5.121, de 31/12/1958, nota 145." },
+      { id:"cajamar", n:"Cajamar", eu:true, ano:"1958", diz:"Foi distrito de Parnaíba com o nome de Água Fria em 1938, ganhou o nome Cajamar em 1944 e virou município em 1958.", doc:"Decreto estadual 9.775/1938; Decreto-lei estadual 14.334/1944; Lei estadual 5.121, de 31/12/1958." }
     ] }
 };
 function araSpeaker(e, html, pose){ return '<div class="speaker">'+ara(e,pose)+'<div><div class="who">Araçazinho</div>'+html+'</div></div>'; }
@@ -2638,14 +2658,9 @@ function runStepJ(i){
           w:{ 1:"18% foi a parcela que disse ter vindo só pelo evento.", 2:"6% é a parcela que já visita Cajamar regularmente." },
           ok:"61,4% querem conhecer mais a cidade. 18% disseram que vieram só pelo evento, e 6% já visitam Cajamar regularmente. A pesquisa ouviu quem aceitou responder: ela descreve essas pessoas, não todo o público do rodeio. Saber como o dado foi coletado faz parte de entender o dado.",
           src:"Fonte: Observatório de Turismo de Cajamar, Pesquisa de Perfil do Visitante, Rodeo Fest 2026." }, ()=>{
-          say([["neutro","Quem orienta como os observatórios do Estado devem pesquisar é o CIET, o Centro de Inteligência da Economia do Turismo. Ele é ligado à Secretaria de Turismo e Viagens do Estado de São Paulo e coordena a rede de observatórios de turismo paulistas, a RITS-SP."]], ()=>challenge({ q:"Pelo guia do CIET, quantas entrevistas por ano Cajamar deve fazer, no mínimo, na pesquisa de demanda?",
-            o:["300","30","3.000"], c:0,
-            w:{ 1:"Pouco demais para descrever bem os visitantes. O mínimo indicado para Cajamar é dez vezes isso.",
-                2:"Isso passa até do indicado para destinos internacionais, que fica entre 800 e 1.200 por ano." },
-            ok:"O guia indica pelo menos 300 entrevistas por ano para Cajamar, um destino de visitantes de curta distância. A pesquisa do Rodeo Fest teve 565. O guia também orienta distribuir as entrevistas ao longo do ano e, de preferência, entrevistar o visitante quando ele está deixando a cidade.",
-            src:"Fonte: CIET/SETUR-SP, Guia Metodológico de Amostragem para Pesquisa de Demanda Turística, março de 2026." }, ()=>{
+          say([["neutro","Quem orienta como os observatórios do Estado devem pesquisar é o CIET, o Centro de Inteligência da Economia do Turismo. Ele é ligado à Secretaria de Turismo e Viagens do Estado de São Paulo e coordena a rede de observatórios de turismo paulistas, a RITS-SP."]], ()=>{
             say([["alegre","Tem muita gente querendo conhecer Cajamar além do rodeio. Agora você já sabe o que mostrar para elas."]], ()=>stamp(4, sceneDone));
-          }));
+          });
         });
       });
     });
@@ -2688,7 +2703,7 @@ function runStepP(i){
       src:"Fonte: Plano Diretor de Turismo de Cajamar." },
       ()=>stamp(1, advance));
   } else if(i===7){
-    say([["preocupado","Parada histórica: os Fornos do Ponunduva."], ["pensativo","Em 1944 e 1956 o governo federal autorizou a família Beneduce a extrair calcário no Sítio Cacupé, já chamado “distrito de Cajamar” em 1956. Em 1949 um morador do Vau Novo se casou declarando a profissão de forneiro."], ["preocupado","Hoje a mata tomou parte das ruínas."]], ()=>{
+    say([["preocupado","Parada histórica: os Fornos do Ponunduva."], ["pensativo","Em 1944 e 1956 o governo federal autorizou Flávio Beneduce a extrair calcário no Sítio Cacupé, já chamado «distrito de Cajamar» em 1956. Em 1949 um morador do Vau Novo se casou declarando a profissão de forneiro. Nenhum desses papéis diz de quem eram estes fornos."], ["preocupado","Hoje a mata tomou parte das ruínas."]], ()=>{
       situation({ q:"As ruínas parecem um ótimo lugar para entrar e tirar foto lá dentro. O que você faz?",
         o:["Entra","Observa de fora"], c:1,
         r:"Não se pode entrar nas instalações: a estrutura é antiga e tem risco de queda.",
@@ -2815,7 +2830,7 @@ function openCityMap(){
   panel.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ close(); beginMap(b.dataset.s); });
 }
 function beginMap(id){
-  if(VIEW==="lateral"){ const pid=placeForStep(id, S.steps[id]); const h=PLACES[pid].hot.find(h=>h.step===S.steps[id]); beginPlace(pid, S.lplace===pid? null : (h? Math.max(60,h.x-260) : null)); return; }
+  if(VIEW==="lateral"){ const pid=placeForStep(id, S.steps[id]); const h=PLACES[pid].hot.find(h=>h.step===S.steps[id]); beginPlace(pid, S.lplace===pid || (id==="centro" && !S.steps.centro) ? null : (h? Math.max(60,h.x-260) : null)); return; } /* jogo novo: sai da praça e anda até a escada */
   beginMapIso(id);
 }
 function beginMapIso(id){
@@ -2848,14 +2863,14 @@ const IMOK = k=>IM[k] && IM[k].complete && IM[k].naturalWidth>0;
 /* contorno de Cajamar: malha municipal do IBGE (API de malhas v3, município 3509205, 217 pontos), x multiplicado por cos(-23,37°).
    Pinos nas coordenadas do inventário; "divisa" é o ponto da divisa mais perto de Perus, de onde saía a ferrovia. */
 const CAJ = { path:"M38.0 285.8 L39.3 291.1 L49.3 289.4 L53.2 291.6 L60.8 292.6 L65.7 290.6 L71.9 284.1 L74.9 291.4 L70.1 294.6 L71.0 298.4 L76.1 298.2 L77.0 300.4 L82.3 306.7 L85.3 304.5 L91.3 306.7 L91.6 310.2 L94.8 312.5 L100.3 313.5 L101.7 316.3 L106.6 316.8 L110.5 315.8 L116.3 317.3 L125.7 313.5 L135.2 316.0 L134.8 313.8 L137.3 311.2 L136.1 307.7 L139.1 305.5 L141.0 306.7 L146.3 307.0 L151.2 310.7 L153.7 309.2 L156.5 312.3 L160.2 314.3 L165.7 315.5 L168.5 320.6 L172.6 319.6 L174.3 325.3 L180.0 330.4 L177.3 332.9 L175.9 337.7 L176.3 340.4 L174.5 345.2 L178.6 346.7 L178.4 352.0 L175.4 355.0 L184.4 358.8 L187.2 363.8 L190.4 366.4 L198.5 364.4 L205.2 365.4 L212.8 371.6 L224.2 370.4 L228.1 371.1 L237.8 370.6 L239.4 374.7 L241.7 374.9 L243.6 378.7 L247.5 382.2 L252.3 382.2 L255.3 386.0 L257.2 390.5 L262.0 393.5 L265.3 392.0 L265.3 387.8 L267.4 378.7 L271.5 377.7 L274.1 375.4 L281.7 373.7 L284.0 368.9 L288.6 367.6 L290.0 362.3 L288.4 355.8 L285.4 352.5 L284.2 348.0 L278.7 345.0 L275.0 339.7 L278.9 335.7 L279.6 332.9 L276.6 328.4 L282.4 319.8 L280.8 143.6 L280.3 132.6 L276.8 127.3 L278.4 118.2 L275.9 116.7 L278.9 109.7 L283.5 106.6 L285.4 101.1 L283.5 98.1 L277.8 96.3 L273.8 92.8 L269.2 90.5 L259.3 91.8 L252.6 85.5 L253.7 82.7 L251.7 79.7 L244.5 74.9 L241.3 71.4 L238.3 59.3 L238.5 54.3 L236.9 50.0 L236.6 45.5 L240.3 43.2 L247.0 36.7 L247.5 34.9 L243.3 32.4 L238.3 24.6 L232.9 20.3 L228.3 21.3 L227.2 26.6 L222.3 29.4 L218.6 28.6 L216.1 26.4 L213.5 26.6 L205.0 22.8 L196.4 20.8 L193.0 18.1 L191.8 12.5 L189.7 11.8 L186.5 14.3 L182.6 13.0 L179.6 10.0 L175.6 14.5 L175.4 19.3 L172.6 21.8 L167.8 20.8 L160.4 24.6 L156.2 32.9 L155.8 35.7 L158.1 41.0 L155.1 43.5 L147.0 38.2 L139.8 40.7 L136.6 43.0 L136.8 46.2 L134.3 49.8 L134.5 56.1 L128.5 61.6 L126.7 65.9 L115.1 70.1 L111.2 76.4 L107.3 78.5 L103.1 78.5 L100.8 81.0 L100.1 84.7 L96.4 84.7 L94.3 86.8 L85.8 88.3 L83.2 86.5 L74.5 88.5 L68.9 86.5 L65.0 88.5 L63.1 92.3 L60.8 92.0 L55.7 86.3 L51.8 86.0 L50.0 88.3 L43.0 93.1 L39.1 94.8 L33.1 95.1 L30.3 101.1 L28.3 102.6 L26.9 108.7 L24.1 108.4 L21.1 111.4 L16.9 120.7 L16.0 179.1 L15.5 186.2 L11.4 192.5 L10.0 196.2 L11.4 202.5 L17.2 211.1 L18.3 214.1 L23.4 217.4 L24.6 219.4 L23.2 224.4 L26.2 228.4 L28.7 224.9 L32.9 221.7 L36.1 220.6 L37.5 210.8 L41.0 207.1 L48.1 206.8 L52.3 208.8 L57.1 208.8 L64.5 207.3 L74.0 200.3 L77.7 199.0 L81.8 202.0 L83.2 205.8 L92.0 208.3 L95.0 211.8 L97.8 212.8 L99.2 217.4 L97.1 222.4 L98.7 224.4 L98.0 227.9 L99.2 232.7 L93.2 235.2 L92.0 239.0 L88.1 241.8 L82.5 238.8 L80.0 240.0 L77.9 245.3 L74.0 248.6 L70.8 249.3 L65.9 253.9 L62.9 254.6 L56.4 259.2 L50.4 258.9 L41.0 257.9 L36.6 262.9 L30.8 264.7 L33.1 274.8 L37.3 280.3Z", vw:340, vh:440,
-  pins:{ museu:[168.1,228.0,"Museu Casa da Memória"], fornos:[62.4,229.6,"Fornos do Ponunduva"], boi:[236.3,151.4,"Boiódromo"], morro:[81.8,190.3,"Morro da Placa"] }, divisa:[290.0,362.4] };
+  pins:{ museu:[168.1,228.0,"Museu Casa da Memória"], fornos:[62.4,229.6,"Fornos do Ponunduva"], boi:[236.3,151.4,"Boiódromo"], morro:[81.8,190.3,"Morro da Placa"] }, divisa:[290.0,362.4], bairros:{ polvilho:[227.5,331.1] } };
 /* ================= BASE, QUADRO, ITENS, SEGREDOS ================= */
 const ITEMS = {
   postal:{ n:"Cartão-postal do museu", ic:"🏛️", where:"Centro", t:"Eduardo Alberto Fullen foi um engenheiro norte-americano. Segundo moradores, ele morou no casarão que hoje é o Museu Municipal Casa da Memória. O casarão virou museu em 2006.", src:"Registro civil de óbito de Edward Albert Fullen, engenheiro, 1946; relato de moradores; Prefeitura de Cajamar, página de atrativos turísticos." },
   brasao:{ n:"Desenho do brasão", ic:"🛡️", where:"Centro", t:"O brasão de Cajamar tem quatro araçás no escudo e ramos de araçazeiro dos dois lados.", src:"Prefeitura de Cajamar, símbolos municipais." },
   trem:{ n:"Ficha da estrada de ferro", ic:"🚂", where:"Centro",
-    t:"A Estrada de Ferro Perus-Pirapora ligava Cajamar a Perus, com 20 km de trilhos e bitola de 60 cm. O trem levava o minério das pedreiras de Água Fria até a fábrica de cimento em Perus. De 1938 a 1944, o distrito se chamou Água Fria. O Polvilho já foi chamado de \"Doze\" por ficar no km 12 da ferrovia.",
-    src:"Prefeitura de Cajamar, página História; Câmara Municipal de Cajamar, História; IBGE, histórico do município; decretos-leis estaduais 9.775/1938 e 14.334/1944." },
+    t:"A Estrada de Ferro Perus-Pirapora ligava Cajamar a Perus, com trilhos de bitola de 60 cm. O trem levava o minério das pedreiras de Água Fria até a fábrica de cimento em Perus. De 1938 a 1944, o distrito se chamou Água Fria. O Polvilho já foi chamado de \"Doze\", porque ali ficava o km 12 da ferrovia, um ponto onde os trens se cruzavam.",
+    src:"Prefeitura de Cajamar, página História; Câmara Municipal de Cajamar, História; IBGE, histórico do município; Decreto estadual 9.775/1938 e Decreto-lei estadual 14.334/1944; Resolução SC 56/2000 (desvio do km 12); Estações Ferroviárias do Brasil, Quilômetro 12 e Mirim." },
   boletim:{ n:"Boletim do observatório", ic:"📊", where:"Base de pesquisa", t:"O Observatório de Turismo de Cajamar publica boletins com os indicadores do turismo da cidade desde janeiro de 2025.", src:"Prefeitura de Cajamar, Observatório de Turismo." },
   regiao:{ n:"Mapa da região", ic:"🗺️", where:"Base de pesquisa", t:"Cajamar integra o CIOESTE, consórcio de 14 municípios, e a Região Turística Negócios e Cultura, com 10 municípios.", src:"CIOESTE; Mapa do Turismo Brasileiro." },
   trilha:{ n:"Mapa da trilha", ic:"🥾", where:"Ponunduva", t:"O Parque Natural Municipal de Cajamar foi criado pelo Decreto Municipal 3.792/2007 e é uma unidade de conservação de proteção integral.", src:"Plano de Manejo do Parque Natural Municipal de Cajamar." },
@@ -2870,10 +2885,10 @@ const ITEMS = {
    O texto longo (t) e a fonte (src) ficam para o Arquivo de fontes. */
 Object.assign(ITEMS, {
   pedra:{ n:"Pedra de calcário", where:"O trem da cal", t:"O calcário era tirado das pedreiras de Cajamar, levado de trem e usado para fazer cal e cimento.", src:"Moraes & Oliveira (2013), Memória em Rede, v.3, n.8." },
-  maquete:{ n:"Maquete do trem", where:"O trem da cal", t:"A Estrada de Ferro Perus-Pirapora foi concedida em 1910, com bitola de 60 cm, para levar o calcário de Cajamar até a fábrica de cimento de Perus. A linha está parada desde os anos 1980. Segundo levantamento do pesquisador Nilson Rodrigues, a locomotiva Jaraguá foi feita pela Baldwin em 1911.", src:"Decreto estadual n. 1.866, de 26/04/1910; Moraes & Oliveira (2013), Memória em Rede, v.3, n.8; CONDEPHAAT, Processo 21.273/1980; levantamento de Nilson Rodrigues." }
+  maquete:{ n:"Maquete do trem", where:"O trem da cal", t:"A Estrada de Ferro Perus-Pirapora foi concedida em 1910 e tinha bitola de 60 cm. Ela serviu primeiro à cal e, a partir de 1926, levou o calcário de Cajamar até a fábrica de cimento de Perus. A linha está parada desde os anos 1980. Segundo levantamento do pesquisador Nilson Rodrigues, a locomotiva Jaraguá foi feita pela Baldwin em 1911.", src:"Decreto estadual n. 1.866, de 26/04/1910; Moraes & Oliveira (2013), Memória em Rede, v.3, n.8; CONDEPHAAT, Processo 21.273/1980; levantamento de Nilson Rodrigues." }
 });
 const ITEM_V8 = {
-  postal:{ ti:"Cartão-postal do museu", g:"relato", f:"Segundo moradores, um engenheiro da fábrica morou neste casarão. Em 2006, ele virou museu.", b:"Uau! Esse casarão tem história. Vou guardar na estante da base." },
+  postal:{ ti:"Cartão-postal do museu", g:"relato", f:"Segundo moradores, um engenheiro norte-americano morou neste casarão. Em 2006, ele virou museu.", b:"Uau! Esse casarão tem história. Vou guardar na estante da base." },
   brasao:{ ti:"Desenho do brasão", f:"O brasão de Cajamar tem quatro araçás no escudo e ramos de araçazeiro dos lados.", b:"Olha só: quatro araçás no brasão da cidade. Parecem comigo!" },
   trem:{ ti:"Ficha da ferrovia", f:"Um trem de trilho estreito, de 60 cm, levava o minério de Cajamar até a fábrica de Perus.", b:"Um trem de minério passava por aqui! Vou guardar a ficha no Arquivo." },
   boletim:{ ti:"Boletim do observatório", f:"Desde janeiro de 2025, o Observatório de Turismo publica boletins com os números do turismo da cidade.", b:"Números do turismo! Eles ajudam a entender quem visita Cajamar." },
@@ -2962,10 +2977,18 @@ const PINS = [
   { id:"parque", n:"Parque Natural Municipal", x:113, y:86, place:"parque", lb:"Parque Natural", bairro:"Ponunduva", lx:0, ly:-18, m:"ponunduva", steps:[0,1,2,3], extras:["placa"] },
   { id:"morro", n:"Morro da Placa", x:86, y:204, place:"morro", lb:"Morro da Placa", bairro:"Ponunduva", lx:0, ly:-18, m:"ponunduva", steps:[4,5,6] },
   { id:"fornos", n:"Fornos do Ponunduva", x:65, y:246, place:"fornos", lb:"Fornos", bairro:"Ponunduva", lx:0, ly:30, m:"ponunduva", steps:[7], extras:["binoculo"] },
-  { id:"boiodromo", n:"Boiódromo", x:250, y:160, place:"externa", lb:"Boiódromo", bairro:"Jd. Nova Jordanésia", lx:-14, ly:-18, m:"jordanesia", steps:[0,1,2], extras:["folheto"] }
+  { id:"boiodromo", n:"Boiódromo", x:250, y:160, place:"externa", lb:"Boiódromo", bairro:"Jd. Nova Jordanésia", lx:-14, ly:-18, m:"jordanesia", steps:[0,1,2], extras:["folheto"] },
+  /* bairro, não atrativo: sem cena (place), sem missão (m, steps) e sem visita; abre as figurinhas */
+  { id:"polvilho", n:"Polvilho", x:241, y:353, lb:"Polvilho", bairro:"Polvilho", cards:["polvilho1912","polvilho1981"] }
 ];
+function abrirBairro(p){
+  close();
+  if(p.cards.every(id=>cardState(id)>=1)){ ALB_CAP = CARD[p.cards[0]].cap; openBook(); return; }
+  const prox = i=> i<p.cards.length ? unlockCard(p.cards[i], ()=>prox(i+1)) : openBoard();
+  prox(0);
+}
 const SEC_DICA = { touro:"procure na arena do Boiódromo.", sunset:"no alto do Morro da Placa, espere um pouco.", patio:"olhe com calma o pátio do trem da cal.", cochilo:"às vezes, parar um tempo também é explorar." };
-const SECRET_INFO = { touro:["🤠","Chapéu de rodeio","Montou no touro mecânico da arena."], sunset:["🌇","Entardecer no Morro","Esperou o céu mudar no cume."], patio:["🪧","Placa do pátio","Achou a placa escondida do pátio de Cajamar."], cochilo:["💤","Cochilo na praça","O Araçazinho tirou uma soneca no banco."] };
+const SECRET_INFO = { touro:["🤠","Chapéu de rodeio","Montou no touro mecânico da arena."], sunset:["🌇","Entardecer no Morro","Esperou o céu mudar no cume."], patio:["🪧","Placa do pátio","Achou a placa escondida do pátio do Gato Preto."], cochilo:["💤","Cochilo na praça","O Araçazinho tirou uma soneca no banco."] };
 /* ===== v8 V6: mural de missões (QuadroDeMissoes + BaseDePesquisa). Cortiça com o contorno do IBGE, 4 pinos e
    fotos de missão presas por barbante. A foto do trem liga à divisa sudeste, com tracejado "rumo a Perus". ===== */
 const MURAL = [
@@ -2994,15 +3017,17 @@ function openBoard(){
     + '<path d="M'+C.divisa[0]+' '+C.divisa[1]+' L330 404" stroke="#3C3F42" stroke-width="3" stroke-dasharray="7 6" fill="none"/><circle cx="'+C.divisa[0]+'" cy="'+C.divisa[1]+'" r="6" fill="#3C3F42" data-mp="divisa"/>'
     + '<text x="338" y="432" text-anchor="end" font-family="Bricolage Grotesque, Arial" font-weight="700" font-size="24" fill="#17231C">rumo a Perus</text>'
     + Object.keys(C.pins).map(k=>{ const [x,y,n] = C.pins[k]; return '<g data-mp="'+k+'"><title>'+esc(n)+'</title><circle cx="'+x+'" cy="'+(y+3)+'" r="10" fill="#0A2E1E" opacity=".25"/><circle cx="'+x+'" cy="'+y+'" r="10" fill="#B93A15" stroke="#0A2E1E" stroke-width="2.5"/><circle cx="'+(x-3)+'" cy="'+(y-3)+'" r="3" fill="#F3EEE4"/></g>'; }).join("")+'</svg>';
+  const bairros = PINS.filter(q=>q.cards).map(q=>{ const [x,y] = C.bairros[q.id];
+    return '<button type="button" class="mur-bai" data-bai="'+q.id+'" style="left:'+(x/C.vw*100).toFixed(2)+'%;top:'+(y/C.vh*100).toFixed(2)+'%" aria-label="Bairro '+esc(q.lb)+': ver as figurinhas"><span class="lb">'+esc(q.lb)+'</span><span class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12M4 13h16M4 21h16M9 21v-8M15 21v-8"/></svg></span></button>'; }).join("");
   const fotos = MURAL.map((m,i)=>{ const e = missaoEst(m), t = m.k==="guia" ? 0 : misTot(m), st = Math.min(misSt(m), t);
-    return '<button type="button" class="pol est-'+e+'" data-m="'+m.k+'" data-pin="'+m.pin+'" style="--r:'+rot[i]+'deg" aria-label="'+esc(m.t)+'. '+esc(e==="tranc"?m.cond:EST_TXT[e])+'">'
+    return '<button type="button" class="pol est-'+e+'"'+(i?'':' data-focus')+' data-m="'+m.k+'" data-pin="'+m.pin+'" style="--r:'+rot[i]+'deg" aria-label="'+esc(m.t)+'. '+esc(e==="tranc"?m.cond:EST_TXT[e])+'">'
       + '<span class="pino" aria-hidden="true"></span><span class="foto">'+ART(m.art)+(e==="tranc"?'<span class="cad" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="#FFD700" stroke="#0A2E1E" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#0A2E1E" stroke-width="2.4"/></svg></span>':'')+'</span>'
       + '<span class="t bc">'+esc(m.t)+'</span><span class="d">'+esc(e==="tranc"?m.cond:(e==="and"?st+' de '+t+' paradas':m.d))+'</span>'
       + (e==="and"?'<span class="prog" aria-hidden="true"><i style="width:'+Math.round(st/t*100)+'%"></i></span>':'')+'</button>'; }).join("");
   const nc = S.stamps.filter(Boolean).length;
   const ks = Object.keys(SEC_CAP).filter(k=>SECRET_INFO[k]);
   open('<h2 class="bc">MURAL DE <span class="serif">missões</span></h2>'
-    + '<div class="mural" id="mural"><div class="mur-mapa">'+mapa+'</div><div class="mur-fotos">'+fotos+'</div><svg class="mur-fios" aria-hidden="true"></svg></div>'
+    + '<div class="mural" id="mural"><div class="mur-mapa">'+mapa+bairros+'</div><div class="mur-fotos">'+fotos+'</div><svg class="mur-fios" aria-hidden="true"></svg></div>'
     + '<div class="mur-det" id="murDet" aria-live="polite"><p>Toque numa foto para ver a missão e ir até lá.</p></div>'
     + '<div class="mur-car"><span class="bc">Carimbos '+nc+' de '+STAMPS.length+'</span>'+STAMPS.map((st,i)=>'<span title="'+esc(S.stamps[i]?st.t:"Ainda não descoberto")+'">'+stampSVG(i+1,S.stamps[i])+'</span>').join("")+'</div>'
     + '<div class="mur-car"><span class="bc">Segredos '+ks.filter(k=>S.secrets&&S.secrets[k]).length+' de '+ks.length+'</span>'+ks.map(k=>{ const f = S.secrets && S.secrets[k]; return '<button type="button" class="seg" data-s="'+k+'" aria-label="'+esc(f?SECRET_INFO[k][1]:"Segredo ainda não achado")+'">'+(f?ico(k,48):stampSVG(0,false))+'</button>'; }).join("")+'</div>'
@@ -3019,6 +3044,7 @@ function openBoard(){
     if(gp) gp.onclick = ()=>{ close(); if(m.k==="guia") return guiaIntro(); if(m.k==="trem") return openTrem(); const st = S.steps[m.k]||0; travelTo(PINS.find(q=>q.m===m.k && q.steps.includes(st)) || PINS.find(q=>q.m===m.k)); };
     if(window.innerWidth<720) det.scrollIntoView({ block:"nearest", behavior: reduced?"auto":"smooth" });
   });
+  panel.querySelectorAll(".mur-bai").forEach(b=>b.onclick=()=>abrirBairro(PINS.find(q=>q.id===b.dataset.bai)));
   panel.querySelectorAll(".seg").forEach(b=>b.onclick=()=>{ const k=b.dataset.s, f=S.secrets && S.secrets[k];
     panel.querySelectorAll(".pol,.seg").forEach(x=>x.setAttribute("aria-pressed", String(x===b)));
     det.innerHTML = f ? '<h3 class="bc">'+esc(SECRET_INFO[k][1])+'</h3><p>'+esc(SECRET_INFO[k][2])+'</p>' : '<h3 class="bc">Segredo escondido</h3><p>Dica: '+esc(SEC_DICA[k])+'</p>';
@@ -3084,7 +3110,7 @@ function openTrem(){
   const msg = document.getElementById("trMsg"), go = document.getElementById("trGo"), vag = document.getElementById("vag");
   const passo = ()=>{
     if(S.trem===0){ msg.textContent = carga ? "Mais calcário! A vagoneta está quase cheia." : "Esta é a pedreira. Vamos encher a vagoneta de calcário?"; go.textContent = "Encher a vagoneta ("+carga+" de 3)"; }
-    else if(S.trem===1){ msg.textContent = pos ? "Empurra mais um pouco pelo trilho." : "Vagoneta cheia! Agora leve até o pátio de Cajamar."; go.textContent = "Empurrar a vagoneta"; }
+    else if(S.trem===1){ msg.textContent = pos ? "Empurra mais um pouco pelo trilho." : "Vagoneta cheia! Agora leve até o pátio do Gato Preto."; go.textContent = "Empurrar a vagoneta"; }
     else { msg.textContent = S.trem===2 ? "Peças da maquete na mochila. Monte o trem na estante da base." : "Missão feita! O trem da cal já está na estante."; go.textContent = S.trem===2 ? "Ir para a base" : "Ver a estante"; }
   };
   go.onclick = ()=>{
@@ -3156,6 +3182,7 @@ function irPin(p){
     P.x=P.fx=x; P.y=P.fy=y; P.from=[x,y]; F.x=F.tx=x; F.y=F.ty=Math.min(H-1,y+1); if(!walkable(F.tx,F.ty)){ F.y=F.ty=y; } S.posBy[p.m]=[x,y]; save(); cam.init=false; return; } }
 }
 function travelTo(p){
+  if(p.cards) return abrirBairro(p);
   if(VIEW==="lateral"){ beginPlace(p.place, PLACES[p.place].start); return; }
   if(p.id==="base"){ goBase(); return; }
   beginMapIso(p.m);
