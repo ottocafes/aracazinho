@@ -1712,12 +1712,13 @@ function guiaPassos(at){
 /* entrada pelo caderno */
 function guiaBtns(){
   const g = guiaS();
-  if(g.feito) return '<button type="button" class="btn sec" id="gmGo">Guia Mirim</button><button type="button" class="btn sec" id="gmCert">Certificado</button>';
+  if(g.feito) return '<button type="button" class="btn sec" id="gmGo">Guia Mirim</button><button type="button" class="btn sec" id="gmCert">Certificado</button><button type="button" class="btn sec" id="gmProf">Ser guia de turismo</button>';
   return guiaAberta() ? '<button type="button" class="btn sec" id="gmGo">Missão Guia Mirim</button>' : '';
 }
 function wireGuiaBox(){
   const a=document.getElementById("gmGo"); if(a) a.onclick=()=>{ close(); guiaIntro(); };
   const b=document.getElementById("gmCert"); if(b) b.onclick=()=>{ close(); guiaCert(openBook); };
+  const c=document.getElementById("gmProf"); if(c) c.onclick=()=>{ close(); profissao(openBook); };
 }
 function guiaIntro(){
   const g = guiaS();
@@ -1877,7 +1878,28 @@ function guiaFim(){
   guiaFeito(primeira);
 }
 /* depois da rota de três lados vêm as perguntas; o certificado fica guardado no álbum */
-function guiaSegue(){ if(ROTA && quizPending()) promptQuiz(); else if(!conviteDoFim(openBook)) openBook(); }
+function guiaSegue(){ if(!guiaS().prof) return profissao(guiaSegue); if(ROTA && quizPending()) promptQuiz(); else if(!conviteDoFim(openBook)) openBook(); }
+/* a profissão de guia de turismo, igual em todas as cidades. Oferece-se sozinha uma vez por cidade (g.prof); depois fica no álbum */
+const PROF_FALAS = [
+  ["alegre","O guia de turismo acompanha os visitantes, orienta o grupo e conta a história do lugar."],
+  ["neutro","Para ser guia, é preciso ter 18 anos, terminar o ensino médio e fazer o curso técnico em Guia de Turismo."],
+  ["neutro","Depois vem o Cadastur, o cadastro do Ministério do Turismo. É de graça e feito pela internet."],
+  ["curioso","Com o cadastro aprovado, o guia recebe um crachá."],
+  ["alegre","Vai fazer um passeio com guia? Peça para ver o crachá!"]
+];
+const PROF_DESAFIO = { semInd:true, tag:"Profissão",
+  q:"Ana conhece cada canto da cidade e quer trabalhar como guia de turismo. O que ela precisa ter?",
+  o:["Curso técnico e Cadastur","Só conhecer bem a cidade","Muitos seguidores na internet"], c:0,
+  w:{ 1:"Conhecer a cidade ajuda muito, mas a profissão exige curso e cadastro.", 2:"Seguidor não é formação. O visitante precisa de alguém preparado." },
+  ok:"O curso prepara, e o Cadastur mostra que o guia está regular. Um guia regional de São Paulo pode trabalhar em todo o estado.",
+  src:"Fonte: Ministério do Turismo, normas da profissão de guia de turismo." };
+function profissao(depois){
+  guiaS().prof = true; save();
+  open('<div class="speaker">'+mascote("alegre","bandeirinha")+'<div><h2>Dá para trabalhar com isso?</h2><p style="margin:6px 0 0">Você apresentou uma rota. Tem gente que faz isso todo dia, como profissão.</p></div></div>'
+    + '<div class="row"><button class="btn sec" id="later">Depois</button><button class="btn" id="pfGo" data-focus>Quero saber</button></div>', true);
+  document.getElementById("later").onclick=()=>{ close(); depois(); };
+  document.getElementById("pfGo").onclick=()=>{ close(); say(PROF_FALAS, ()=>challenge(PROF_DESAFIO, depois)); };
+}
 function guiaFeito(primeira){
   SFX.item(); celebrate();
   open('<div class="gm-feito">'+seloGuia(96)+'<div><h2>Guia Mirim de '+NOME+'</h2><p style="margin:4px 0 0">'+(primeira?'Carimbo final no álbum. ':'')+'Você montou e apresentou uma rota '+(ROTA ? 'com história, cultura e turismo' : 'com documentos')+'.</p></div></div>'
@@ -1901,7 +1923,7 @@ function certHTML(){
     + '<ol class="cert-rota">'+g.rota.map(id=>'<li><b>'+esc(CARD[id].ano)+'</b> · '+esc(CARD[id].t)+'</li>').join("")+'</ol>'
     + '<p class="cert-txt">'+(ROTA ? ROTA.cert : 'Em cada parada, a rota mostrou o documento que prova o fato e o que ele não prova.')+'</p>'
     + '<div class="cert-pe"><span>'+NOME+', '+esc(g.data||hojeExtenso())+'</span><span>Professor(a): ______________________</span></div>'
-    + '<p class="cert-rod">Jogo educativo do CircuitoBR. O jogo não pede nome completo e guarda os dados só neste aparelho.</p></div>';
+    + '<p class="cert-rod">Este certificado é do jogo. Para trabalhar como guia de turismo, é preciso ter curso técnico e Cadastur. Jogo educativo do CircuitoBR. O jogo não pede nome completo e guarda os dados só neste aparelho.</p></div>';
 }
 function guiaCert(back){
   if(!guiaPronta()){ back && back(); return; }
@@ -2029,7 +2051,7 @@ function challenge(cfg, done){
   panel.querySelectorAll(".opt").forEach(b=>b.onclick = ()=>{
     const i = +b.dataset.i;
     if(i===cfg.c){
-      indHit("des", !panel.querySelector(".was-bad")); HOP_PEND=true;
+      if(!cfg.semInd) indHit("des", !panel.querySelector(".was-bad")); HOP_PEND=true;
       panel.querySelectorAll(".opt").forEach(x=>x.disabled=true); b.classList.add("is-right");
       { const sv = panel.querySelector(".speaker.smin svg"); if(sv){ sv.outerHTML = mascote("alegre"); MASC_NOW = "alegre"; } }
       document.getElementById("fb").innerHTML = '<div class="fb ok"><b>Isso mesmo.</b>'+esc(cfg.ok)+(cfg.src?'<span class="src">'+esc(cfg.src)+'</span>':'')+'</div><div class="row"><button class="btn" id="nx">Continuar</button></div>';

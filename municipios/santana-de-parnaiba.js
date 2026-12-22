@@ -520,13 +520,13 @@ const FICHA = {
   missoes:"",
   aula:[["35 min","Duas missões, à escolha da turma, e a rota do final. As perguntas do fim já vêm depois da rota."],["10 min","Conversa com as perguntas abaixo."]],
   guia:"Abre depois de duas missões. O aluno escolhe uma figurinha de história, uma de cultura e uma de turismo, ordena a rota e diz o que tem no lugar, quem recebe e que cuidado ele pede. Apresenta no modo projetor. No fim, certificado com apelido e turma, e as perguntas. Com só duas missões, algumas perguntas tratam de assunto ainda não visto.",
-  perguntas:["O que a placa da casa não prova?","Quem ficou fora da placa da vila?","Quem ganhou e quem perdeu com a barragem?","O que é documento e o que é lembrança?","Quem ganha quando a visita é bem recebida?"],
+  perguntas:["O que a placa da casa não prova?","Quem ficou fora da placa da vila?","Quem ganhou e quem perdeu com a barragem?","O que é documento e o que é lembrança?","Quem ganha quando a visita é bem recebida?","O que é preciso para trabalhar como guia de turismo?"],
   avisos:"<b>Antes de ir,</b> confirme horários e condições com a Secretaria de Cultura e Turismo: (11) 4622-8700. A barragem se vê só de fora. Há casas com moradores: peça licença.",
   exemplo:'"Nossa rota é 1860, 1882 e 1884. Em 1860, um testamento deixou a casa do Largo para uso de cinco pessoas escravizadas. Em 1882 foi feita a planta da Matriz de hoje. Em 1884, visitantes iam ver a cachoeira, que virou represa."'
 };
 const FIM = {
   visita:"Vá com a escola ou com a família. Antes de ir, confirme horários e condições com a Secretaria de Cultura e Turismo: <span style=\"white-space:nowrap\">(11) 4622-8700</span>. A barragem se vê só de fora. Há casas com moradores: peça licença.",
-  fontes:"Polyanthéa do Tricentenário de Parnahyba, 1925. Alida Metcalf, 1992. Schunk, 2018, Revista BBM. Revista Temporalidades (UFMG), v. 9, n. 2, 2017. Mota, C., USP, 2007. Processo de tombamento 21946/82. Iphan, 2024, Samba de Bumbo Paulista. IBGE, malha municipal. Prefeitura de Santana de Parnaíba, página da Secretaria de Cultura e Turismo. Locais na plataforma CircuitoBR. A fonte completa de cada figurinha está no Arquivo, na estante da base.",
+  fontes:"Polyanthéa do Tricentenário de Parnahyba, 1925. Alida Metcalf, 1992. Schunk, 2018, Revista BBM. Revista Temporalidades (UFMG), v. 9, n. 2, 2017. Mota, C., USP, 2007. Processo de tombamento 21946/82. Iphan, 2024, Samba de Bumbo Paulista. IBGE, malha municipal. Prefeitura de Santana de Parnaíba, página da Secretaria de Cultura e Turismo. Locais na plataforma CircuitoBR. Lei federal 8.623/1993, Decreto 946/1993 e Portaria MTur 37/2021 (profissão de guia de turismo). Ministério do Turismo, serviço Cadastrar Guia de Turismo (gov.br). A fonte completa de cada figurinha está no Arquivo, na estante da base.",
   links:[["https://circuitobr.com.br/sp/santana-de-parnaiba","Vitrine de Santana de Parnaíba","Atrativos, eventos e roteiros da cidade"],
     ["https://cidades.circuito.tur.br/sp/santana-de-parnaiba","Observatório público de Santana de Parnaíba","Indicadores do turismo, com fonte e data"]]
 };
