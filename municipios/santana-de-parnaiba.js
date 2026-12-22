@@ -371,11 +371,11 @@ const CAPS = { 1:{ t:"A cachoeira", abre:"Suba ao Morro do Major para abrir este
 const presa = (id,cap,t)=>({ id, cap, ano:"", t, ti:t, grau:"documento", presa:true });
 const CARDS = [
   { id:"suzana1628", cap:1, ano:"1628", grau:"documento", t:"Testamento de Suzana", ti:"Testamento de Suzana",
-    f:"Suzana Dias pediu para ser enterrada na capela que fundou. Ela também tinha indígenas escravizados.", v:"Um testamento, de 1628.", n2:"Não diz em que ano a cidade começou.",
-    diz:"No testamento, Suzana Dias pediu para ser enterrada na capela de Santa Ana, que tinha fundado. Ela era filha de mãe indígena e também tinha indígenas escravizados.",
-    doc:"Testamento de Suzana Dias, de 1628. Inventários e Testamentos, v. 33, p. 11 a 21. A conferir: falta ler o original.",
-    nao:"Não diz em que ano a cidade começou.",
-    src:"Metcalf, 1992, capítulo 1: https://publishing.cdlib.org/ucpressebooks/view?chunk.id=d0e553&doc.view=print&docId=ft3s2005k7",
+    f:"Suzana Dias doou terras para a capela de Santa Ana e pediu para ser enterrada lá. Tinha indígenas escravizados.", v:"Uma escritura, de 1624, e um testamento, de 1628.", n2:"Não diz em que ano a cidade começou.",
+    diz:"Em 1º de agosto de 1624, Suzana Dias doou terras para a capela de Santa Ana. Na escritura, ela diz que o filho André era o fundador. No testamento, de 1628, pediu para ser enterrada na capela. Suzana também tinha indígenas escravizados: o papel os chama de “forros”, que quer dizer livres, mas eles foram repartidos entre os filhos. Estudos contam que a mãe dela era indígena.",
+    doc:"Escritura de 01/08/1624, copiada no Livro do Tombo da Paróquia de Parnaíba, folha 109, e em Camargo, Notas para a historia de Parnahyba, 1935. Testamento de 1628 e inventário de 1634, em Inventários e Testamentos, v. 33, 1946, p. 11 a 21. A conferir: falta ler os originais.",
+    nao:"Não diz quem levantou a primeira igreja nem em que ano a cidade começou. Em 1825, um vigário escreveu que foram ela e o filho.",
+    src:"Transcrição da escritura: https://www.geni.com/people/Susana-Dias/6000000009997498140. Inventários e Testamentos, v. 33: https://archive.org/details/inventarios-e-testamentos-vol-01-a-31. Polyanthéa do Tricentenário de Parnahyba, 1925, p. 135. Metcalf, 1992, capítulo 1: https://publishing.cdlib.org/ucpressebooks/view?chunk.id=d0e553&doc.view=print&docId=ft3s2005k7",
     q:{ q:"O que Suzana Dias pediu no testamento?", o:["Ser enterrada na capela","Virar nome de rua","Mudar a vila de lugar"], c:0, w:{ 1:"A rua ganhou o nome dela muito depois.", 2:"O testamento fala da capela, não de mudança." } } },
   { id:"nome", cap:1, ano:"sem data", grau:"documento", t:"O nome Parnaíba", ti:"O nome Parnaíba",
     f:"O nome é indígena. Já foi lido como “lugar de muitas ilhas” e como “rio ruim de navegar”.", v:"Um livro de 1925, que reúne o que os estudiosos escreveram sobre o nome.", n2:"Traz opiniões diferentes. Não prova qual leitura é a certa.",
