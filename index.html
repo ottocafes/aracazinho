@@ -53,6 +53,14 @@ body{ background:var(--superficie-pagina); font-family:var(--fonte); font-stretc
 h1,h2,h3,.bc{ font-family:var(--fonte); font-weight:800; font-stretch:75%; text-transform:uppercase; letter-spacing:0; margin:0; }
 #app{ position:relative; height:100%; overflow:hidden; }
 #map{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:pointer; }
+/* antes de escolher a cidade: mapa sem lugar nenhum, no lugar da cena de uma delas */
+.fundo-g{ position:absolute; inset:0; background:var(--areia); } .fundo-g[hidden]{ display:none; } .fundo-g svg{ display:block; width:100%; height:100%; }
+.fundo-g:not([hidden]) ~ .overlay:not(.rv){ background:transparent; }
+/* troca de lugar: o nome cobre a cena e some, para a mudança não parecer um pulo */
+.chega{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:80px 24px; text-align:center; background:var(--mata-funda); color:var(--branco); animation:chega-sai .35s ease-in .85s both; }
+.chega[hidden]{ display:none; } .chega b{ font:800 clamp(34px,6vw,64px)/1 var(--fonte); font-stretch:75%; text-transform:uppercase; color:var(--sol); } .chega span{ font:500 20px/1.3 var(--fonte); }
+@keyframes chega-sai{ to{ opacity:0; } }
+@media (prefers-reduced-motion: reduce){ .chega{ animation:none; } }
 .hud{ position:absolute; left:0; right:0; top:0; display:flex; gap:8px; align-items:center; padding:10px 12px; pointer-events:none; }
 .hud > *{ pointer-events:auto; }
 .goal{ flex:1; min-width:0; background:var(--superficie-painel); color:var(--texto); border-radius:var(--raio-1); padding:8px 12px; border:2px solid var(--borda-marca); }
@@ -489,6 +497,11 @@ dl.arq{ margin:10px 0 0; } dl.arq dt{ font-weight:700; font-size:15px; margin-to
 .opt{ min-height:52px; text-align:left; background:var(--superficie-painel); color:var(--texto); border:2px solid var(--borda-marca); border-radius:var(--raio-1); padding:10px 14px; font:500 17px/1.3 var(--fonte); cursor:pointer; }
 .opt[disabled]{ cursor:default; }
 .opt[data-q][disabled]{ opacity:.55; }
+.opt.vj{ display:flex; align-items:center; gap:12px; } .opt.vj > svg{ flex:none; border-radius:var(--raio-sm); } .opt.vj[aria-disabled]{ cursor:default; }
+.vj-n{ flex:none; width:36px; height:36px; border-radius:50%; border:2px dashed var(--borda-campo); font:800 19px/32px var(--fonte); text-align:center; } .opt.is-right .vj-n{ border:2px solid var(--verde); background:var(--verde); color:var(--branco); }
+.vj-t{ flex:1 1 auto; } .vj-q{ display:block; color:var(--texto-2); font-size:15px; } .opt.is-right .vj-q{ color:inherit; }
+.vj-fb{ display:flow-root; min-height:112px; }
+.cx-outras{ margin-top:18px; padding-top:14px; border-top:2px solid var(--divisoria); } .cx-outras p{ margin:0 0 8px; font:700 15px/1.2 var(--fonte); } .cx-outras > div{ display:grid; gap:8px; } .cx-outras .chip{ padding:8px 6px; }
 .opt.is-right{ border-color:var(--estado-ok-borda); background:var(--estado-ok-fundo); color:var(--estado-ok-texto); }
 /* separar em caixas */
 .cx-frase{ position:relative; z-index:3; margin-top:12px; padding:12px 14px; background:var(--branco); color:var(--tinta); border:3px solid var(--mata-funda); border-radius:var(--raio-md); box-shadow:0 4px 0 var(--mata-funda); cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
@@ -654,8 +667,6 @@ input[type=text]{ width:100%; min-height:48px; border:2px solid var(--borda-camp
 .gm-lado + .opts{ margin-top:8px; }
 .gm-rev .gm-esc li{ display:block; padding:0; border:0; background:none; }
 .gm-esc{ margin:4px 0 0; padding:0; list-style:none; display:grid; gap:4px; }
-.apr-esc{ font:500 clamp(20px,2.8vw,38px)/1.3 var(--fonte); }
-.apr-esc .gm-esc{ gap:10px; margin:0 0 20px; }
 .gm-mini > b{ display:block; font:700 18px/1.2 var(--fonte); margin-top:4px; }
 .gm-ab[aria-pressed="true"]{ background:var(--selo-fundo); box-shadow:inset 0 0 0 2px var(--borda-marca); }
 .gm-ab[aria-pressed="true"]::before{ content:"✓ "; color:var(--verde); font-weight:700; }
@@ -672,15 +683,36 @@ input[type=text]{ width:100%; min-height:48px; border:2px solid var(--borda-camp
 .apr-tm[aria-pressed="true"]{ background:var(--branco); color:var(--mata-funda); }
 .apr-rel{ font:700 28px/1 var(--fonte); min-width:3.2em; text-align:center; font-variant-numeric:tabular-nums; }
 .apr-rel.fim{ background:var(--sol); color:var(--mata-funda); border-radius:8px; padding:4px 8px; }
-.apr-body{ flex:1 1 auto; overflow:auto; padding:clamp(16px,4vw,56px); outline:none; }
-.apr-body:focus-visible{ outline:3px solid var(--link-foco); outline-offset:-6px; }
-.apr-body h1{ font:800 clamp(34px,6vw,80px)/1.05 var(--fonte); color:var(--verde); margin:6px 0 18px; text-transform:none; }
-.apr-k{ font:700 clamp(18px,2.4vw,30px)/1.2 var(--fonte); color:var(--tinta); margin:0; }
-.apr-abre{ font:700 clamp(26px,4vw,52px)/1.2 var(--fonte); margin:0 0 20px; }
-.apr-doc, .apr-nao{ font:500 clamp(20px,2.6vw,34px)/1.3 var(--fonte); padding:14px 18px; border-radius:var(--raio-1); margin-top:12px; }
-.apr-doc{ background:var(--folha); }
-.apr-nao{ border:3px dashed var(--tinta); }
-.apr-doc b, .apr-nao b{ display:block; font-size:.7em; margin-bottom:4px; }
+.apr-body{ flex:1 1 auto; overflow:auto; padding:clamp(12px,min(2.6vw,3.4vh),44px) clamp(16px,3.4vw,60px); outline:none; background:var(--areia); }
+.apr-body:focus-visible{ box-shadow:inset 0 0 0 3px var(--link-foco); }
+.apr-body h1{ font:800 clamp(32px,min(6vw,8.6vh),92px)/.98 var(--fonte); font-stretch:75%; color:var(--verde); margin:4px 0 clamp(8px,1.6vh,22px); text-transform:uppercase; }
+.apr-k{ font:700 clamp(16px,min(1.7vw,2.8vh),26px)/1.2 var(--fonte); color:var(--tinta); margin:0; }
+.apr-abre{ font:700 clamp(26px,3.2vw,48px)/1.2 var(--fonte); margin:0; }
+.apr-par{ display:grid; grid-template-columns:minmax(0,38fr) minmax(0,62fr); gap:clamp(12px,2.2vh,28px) clamp(20px,3vw,52px); align-content:center; align-items:center; min-height:100%; }
+.apr-fig{ background:var(--mata-funda); border:4px solid var(--mata-funda); border-radius:var(--raio-lg); overflow:hidden; box-shadow:var(--sombra-figurinha); }
+.apr-lat .apr-fig{ transform:rotate(-1.5deg); }
+.apr-arte{ aspect-ratio:200/118; background:var(--areia); }
+.apr-lat .apr-arte{ aspect-ratio:200/140; max-height:38vh; width:100%; }
+.apr-arte svg{ display:block; width:100%; height:100%; }
+.apr-faixa{ background:var(--mata-funda); color:var(--sol); font:800 clamp(24px,3vw,46px)/1 var(--fonte); font-stretch:75%; text-transform:uppercase; text-align:center; padding:.3em .4em; }
+.apr-qs{ margin:0; display:grid; gap:clamp(6px,1.2vh,14px); }
+.apr-qs > div{ background:var(--branco); border-left:10px solid var(--sol); border-radius:var(--raio-1); padding:clamp(5px,1.2vh,16px) clamp(14px,1.6vw,26px); }
+.apr-qs dt{ font:700 clamp(15px,min(1.45vw,2.4vh),22px)/1.2 var(--fonte); color:var(--verde); }
+.apr-qs dd{ margin:2px 0 0; font:700 clamp(19px,min(2.3vw,3.9vh),38px)/1.15 var(--fonte); color:var(--tinta); }
+.apr-prova{ grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.apr-doc, .apr-nao{ font:500 clamp(16px,min(1.6vw,2.7vh),27px)/1.25 var(--fonte); padding:clamp(7px,1.4vh,14px) 18px; border-radius:var(--raio-1); }
+.apr-doc{ background:var(--folha); border:3px solid var(--verde); }
+.apr-nao{ background:var(--branco); border:3px dashed var(--tinta); }
+.apr-doc b, .apr-nao b{ display:block; font-size:.8em; margin-bottom:2px; }
+.apr-abertura{ display:grid; gap:clamp(16px,4vh,44px); align-content:center; min-height:100%; }
+.apr-abertura .apr-capa{ height:auto; }
+.apr-rota{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,3vw,48px); }
+.apr-rota li{ position:relative; text-align:center; }
+.apr-rota li + li::before{ content:""; position:absolute; right:100%; top:38%; width:clamp(14px,3vw,48px); border-top:5px dotted var(--verde); }
+.apr-rota .apr-arte{ height:clamp(80px,20vh,240px); width:100%; aspect-ratio:auto; }
+.apr-rota b{ display:block; margin-top:14px; font:700 clamp(18px,1.9vw,30px)/1.15 var(--fonte); }
+.apr-n{ position:absolute; left:-10px; top:-12px; z-index:1; width:44px; height:44px; border-radius:50%; background:var(--sol); color:var(--sobre-sol); border:3px solid var(--mata-funda); font:800 22px/38px var(--fonte); }
+@media (max-width:760px){ .apr-par{ grid-template-columns:1fr; align-content:start; } .apr-lat .apr-fig{ transform:none; max-width:340px; margin:0 auto; } .apr-prova{ grid-template-columns:1fr; } .apr-rota b{ font-size:15px; } .apr-rota .apr-arte{ height:auto; aspect-ratio:200/118; } .apr-rota .apr-faixa{ font-size:18px; } .apr-n{ width:34px; height:34px; font-size:17px; line-height:28px; } }
 .apr-capa{ display:flex; gap:clamp(16px,3vw,40px); align-items:center; flex-wrap:wrap; height:100%; }
 .apr-capa svg{ flex:0 0 auto; }
 .apr-q{ font:500 clamp(20px,2.6vw,34px)/1.3 var(--fonte); margin:0; }
@@ -691,6 +723,7 @@ input[type=text]{ width:100%; min-height:48px; border:2px solid var(--borda-camp
 .apr-rel:empty{ display:none; }
 .apr-top button:focus-visible{ outline-color:var(--sol); }
 @media (max-width:560px){ .apr-pos{ flex-basis:100%; } .apr-top{ row-gap:8px; } .apr-tm{ margin-right:auto; } }
+@media (max-height:640px){ .apr-top{ padding:5px 16px; } .apr-nav{ padding-top:6px; padding-bottom:calc(6px + env(safe-area-inset-bottom,0px)); } .apr-nav .btn{ min-height:50px; font-size:19px; } .apr-abertura .apr-capa > svg{ width:96px; height:96px; } .apr-rota b{ margin-top:10px; } }
 .apr-av:not(:empty){ background:var(--sol); color:var(--mata-funda); padding:8px 12px; border-radius:8px; }
 /* modo projetor (U5): texto 1,5x e contraste alto em todo o jogo */
 #app.proj{ --texto-2:var(--texto); --borda-campo:var(--texto); }
@@ -756,6 +789,8 @@ input[type=text]{ width:100%; min-height:48px; border:2px solid var(--borda-camp
 <body>
 <div id="app" role="main">
   <canvas id="map" aria-label="Mapa da cidade. Toque ou clique no chão para andar; use as setas do teclado para andar um passo." role="img"></canvas>
+  <div class="fundo-g" id="fundoG" aria-hidden="true" hidden></div>
+  <div class="chega" id="chega" aria-hidden="true" hidden></div>
   <div class="hud" id="hud" hidden>
     <div class="goal" aria-live="polite"><i aria-hidden="true">!</i><small class="sr">Objetivo: </small><span id="goalText"></span></div>
     <button class="hbtn sec" id="goBtn" type="button" aria-label="Ir até lá: caminhar até o objetivo">Ir até lá</button>
@@ -1689,15 +1724,15 @@ const GUIA_ORD = ["primeira","próxima","última"];
 const GUIA_ABRE = ["Nossa {n} parada é…","Aqui o documento mostra que…","Isso importa para "+NOME+" porque…"];
 function guiaAbre(i,k){ return GUIA_ABRE[k].replace("{n}", GUIA_ORD[Math.min(i,GUIA_ORD.length-1)]); }
 function cardsAbertos(){ return CARDS.filter(c=>cardState(c.id)>=1); }
-function guiaS(){ if(!S.guia || typeof S.guia!=="object") S.guia = { rota:[], abre:[], feito:false, data:"" }; return S.guia; }
+function guiaS(){ if(!S.guia || typeof S.guia!=="object") S.guia = { rota:[], abre:[], feito:false, data:"" }; if(ROTA && S.guia.pv!==2){ S.guia.esc = []; S.guia.pv = 2; } return S.guia; }
 function guiaPronta(){ const g=guiaS(); return g.rota.length===GUIA_N && g.rota.every(id=>CARD[id]) && (ROTA ? g.rota.every((_,i)=>paradaPronta(i)) : g.abre.length===GUIA_N); }
 /* rota de três lados: g.esc guarda, em cada parada, a opção escolhida em cada pergunta */
 const ladoDe = id=>ROTA.lados.find(l=>l.k===ROTA.lado[id]);
-const opsDe = id=>ROTA.ops[ROTA.lugar[id]];
+const opsDe = id=>ROTA.ops[id], pergDe = id=>ROTA.perg[ROTA.lado[id]];
 function escolhasDe(i){ const g=guiaS(); if(!g.esc) g.esc=[]; return g.esc[i] || (g.esc[i]=[]); }
-function paradaPronta(i){ const e=escolhasDe(i); return ROTA.perg.every((_,q)=>Number.isInteger(e[q])); }
+function paradaPronta(i){ const e=escolhasDe(i); return pergDe(guiaS().rota[i]).every((_,q)=>Number.isInteger(e[q])); }
 const guiaAberta = ()=>ROTA ? ROTA.aberta() : cardsAbertos().length>=GUIA_N;
-const guiaLista = i=>{ const id=guiaS().rota[i]; return '<ul class="gm-esc">'+ROTA.perg.map((q,k)=>'<li><b>'+esc(q)+'</b> '+esc(opsDe(id)[k][escolhasDe(i)[k]])+'</li>').join("")+'</ul>'; };
+const guiaLista = i=>{ const id=guiaS().rota[i]; return '<ul class="gm-esc">'+pergDe(id).map((q,k)=>'<li><b>'+esc(q)+'</b> '+esc(opsDe(id)[k][escolhasDe(i)[k]])+'</li>').join("")+'</ul>'; };
 const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 function hojeExtenso(){ const d=new Date(); return d.getDate()+" de "+MESES[d.getMonth()]+" de "+d.getFullYear(); }
 function seloGuia(px){
@@ -1777,7 +1812,7 @@ function guiaParada(i){
   open(gmTopo('Parada '+(i+1)+' de '+GUIA_N)+guiaPassos(2)
     + '<div class="gm-mini"><span class="gm-ano">'+esc(ladoDe(id).n)+' · '+esc(c.ano)+'</span><b>'+esc(c.t)+'</b><p class="small" style="margin:4px 0 0">'+esc(c.f)+'</p></div>'
     + '<p class="small" style="margin:10px 0 0">'+esc(ROTA.lugares[ROTA.lugar[id]])+'. Escolha o que você quer contar. Não há resposta errada.</p>'
-    + ROTA.perg.map((q,k)=>'<h3 class="gm-lado" id="gmQ'+k+'">'+esc(q)+'</h3><div class="opts" role="group" aria-labelledby="gmQ'+k+'">'+opsDe(id)[k].map((o,n)=>'<button type="button" class="opt gm-ab" data-q="'+k+'" data-k="'+n+'" aria-pressed="'+(e[k]===n)+'">'+esc(o)+'</button>').join("")+'</div>').join("")
+    + pergDe(id).map((q,k)=>'<h3 class="gm-lado" id="gmQ'+k+'">'+esc(q)+'</h3><div class="opts" role="group" aria-labelledby="gmQ'+k+'">'+opsDe(id)[k].map((o,n)=>'<button type="button" class="opt gm-ab" data-q="'+k+'" data-k="'+n+'" aria-pressed="'+(e[k]===n)+'">'+esc(o)+'</button>').join("")+'</div>').join("")
     + '<div class="row"><button class="btn sec" id="gmVolta">'+(i?'Parada anterior':'Voltar à ordem')+'</button><button class="btn" id="gmNx">'+(i<GUIA_N-1?'Próxima parada':'Revisar a rota')+'</button></div>', false, true);
   const nx=document.getElementById("gmNx"), upd=()=>{ const ok=paradaPronta(i); nx.disabled=!ok; nx.setAttribute("aria-disabled", String(!ok)); };
   upd();
@@ -1839,20 +1874,22 @@ function aprKey(e){
   else if(k==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); aprFechar(false); }
   else if(k==="ArrowUp"||k==="ArrowDown"||/^[wasdWASD]$/.test(k)) e.stopImmediatePropagation();
 }
+/* a figurinha em tamanho de projetor: desenho grande e ano na faixa */
+const aprFig = c=>'<div class="apr-fig"><div class="apr-arte">'+ART(c.id)+'</div><div class="apr-faixa">'+esc(c.ano)+'</div></div>';
 function aprIr(d){
   const g=guiaS(); APR.i=Math.max(0,Math.min(APR.n-1,APR.i+d)); const i=APR.i;
   const body=document.getElementById("aprBody");
-  if(i===0) body.innerHTML = '<div class="apr-capa">'+mascote("alegre","bandeirinha",160)+'<div><p class="apr-k">Rota do Guia Mirim de '+NOME+'</p><h1>'+g.rota.map(id=>esc(CARD[id].ano)).join(" → ")+'</h1><p class="apr-q">Guia: '+esc(S.apelido||"")+(S.turma?', turma '+esc(S.turma):'')+'</p></div></div>';
-  else if(i<=GUIA_N){ const c=CARD[g.rota[i-1]];
-    body.innerHTML = '<p class="apr-k">'+esc(c.ano)+'</p><h1>'+esc(c.t)+'</h1>'
-      + (ROTA ? '<div class="apr-esc">'+guiaLista(i-1)+'</div>' : '<p class="apr-abre">'+esc(guiaAbre(i-1,g.abre[i-1]))+'</p>')
-      + '<div class="apr-doc"><b>Documento</b>'+esc(c.doc)+'</div>'
-      + '<div class="apr-nao"><b>O que o documento não prova</b>'+esc(c.nao)+'</div>'; }
+  if(i===0) body.innerHTML = '<div class="apr-abertura"><div class="apr-capa">'+mascote("alegre","bandeirinha",150)+'<div><p class="apr-k">Rota do Guia Mirim</p><h1>'+NOME+'</h1><p class="apr-q">Guia: '+esc(S.apelido||"")+(S.turma?', turma '+esc(S.turma):'')+'</p></div></div>'
+      + '<ol class="apr-rota">'+g.rota.map((id,k)=>'<li><span class="apr-n">'+(k+1)+'</span>'+aprFig(CARD[id])+'<b>'+esc(CARD[id].t)+'</b></li>').join("")+'</ol></div>';
+  else if(i<=GUIA_N){ const id=g.rota[i-1], c=CARD[id];
+    body.innerHTML = '<div class="apr-par"><div class="apr-lat">'+aprFig(c)+'</div><div class="apr-tx"><p class="apr-k">'+esc(ROTA ? ladoDe(id).n+' · '+ROTA.lugares[ROTA.lugar[id]] : CAPS[c.cap].t)+'</p><h1>'+esc(c.t)+'</h1>'
+      + (ROTA ? '<dl class="apr-qs">'+pergDe(id).map((q,k)=>'<div><dt>'+esc(q)+'</dt><dd>'+esc(opsDe(id)[k][escolhasDe(i-1)[k]])+'</dd></div>').join("")+'</dl>' : '<p class="apr-abre">'+esc(guiaAbre(i-1,g.abre[i-1]))+'</p>')
+      + '</div><div class="apr-prova"><div class="apr-doc"><b>Como sabemos</b>'+esc(c.v||c.doc)+'</div><div class="apr-nao"><b>O que isso não prova</b>'+esc(c.n2||c.nao)+'</div></div></div>'; }
   else body.innerHTML = '<div class="apr-capa">'+seloGuia(150)+'<div><p class="apr-k">Fim da rota</p><h1>Perguntas da turma</h1><p class="apr-q">Uma boa pergunta para começar: o que estes documentos não provam?</p></div></div>';
   document.getElementById("aprPos").textContent = i===0 ? "Abertura" : (i<=GUIA_N ? "Parada "+i+" de "+GUIA_N : "Encerramento");
   const ant=document.getElementById("aprAnt"), nx=document.getElementById("aprNx");
   ant.disabled = i===0; nx.textContent = i===APR.n-1 ? "Concluir a missão" : "Próxima";
-  body.focus();
+  body.scrollTop = 0; body.focus({preventScroll:true});
 }
 function aprTimer(){
   const b=document.getElementById("aprTm"), rel=document.getElementById("aprRel"), av=document.getElementById("aprAv");
@@ -1926,7 +1963,7 @@ function certHTML(){
     + '<p class="cert-rod">Este certificado é do jogo. Para trabalhar como guia de turismo, é preciso ter curso técnico e Cadastur. Jogo educativo do CircuitoBR. O jogo não pede nome completo e guarda os dados só neste aparelho.</p></div>';
 }
 function guiaCert(back){
-  if(!guiaPronta()){ back && back(); return; }
+  if(!guiaS().feito && !guiaPronta()){ back && back(); return; }
   open('<div class="row" style="margin-top:0"><button class="btn sec" id="ctVolta">Voltar</button><button class="btn" id="ctImp" data-focus>Imprimir</button></div><div class="cert-prev" role="document" aria-label="Certificado, prévia da folha A4">'+certHTML()+'</div>', false, true);
   document.getElementById("ctVolta").onclick=()=>{ close(); back && back(); };
   document.getElementById("ctImp").onclick=()=>imprimir(certHTML(), "pa-cert pa-a4");
@@ -2912,8 +2949,15 @@ function nearHot(){
   const e=p.hot.find(h=>h.egg); if(e && Math.abs(L.x-e.x)<90) return e;
   return null;
 }
+let CHEGA_ATE = 0, CHEGA_T = null;
+function mostraChegada(p){
+  const c = document.getElementById("chega"); clearTimeout(CHEGA_T); c.hidden = true; void c.offsetWidth;
+  c.innerHTML = '<b>'+esc(p.name)+'</b>'+(p.chega ? '<span>'+esc(p.chega)+'</span>' : ''); c.hidden = false;
+  document.getElementById("cenaSr").textContent = "Você chegou: "+p.name+"."+(p.chega ? " "+p.chega : "");
+  actBtn.hidden = true; CHEGA_ATE = performance.now()+900; CHEGA_T = setTimeout(()=>{ c.hidden = true; }, 1200);
+}
 function beginPlace(id, x){
-  const p=PLACES[id]; L.place=id; L.idle=0; VIEW="lateral"; loadScene(p.mission); S.place=id;
+  const p=PLACES[id]; if(playing && VIEW==="lateral" && L.place && L.place!==id) mostraChegada(p); L.place=id; L.idle=0; VIEW="lateral"; loadScene(p.mission); S.place=id;
   if(p.aPe && !S.posBy[p.mission]){ S.mode="walk"; S.posBy[p.mission]=[0,0]; }
   L.x = L.fx = (x!=null? x : (S.lx && S.lplace===id ? S.lx : p.start)); L.tx=null; L.cam=L.x; L.camY=p.ground(L.x)*0.85;
   S.lplace=id; S.lx=L.x; save();
@@ -2933,7 +2977,7 @@ function interact(){
   loadScene(p.mission); L.tx=null; runStep(h.step);
 }
 function updateL(dt){
-  if(locked){ return; }
+  if(locked || performance.now()<CHEGA_ATE){ return; }
   const p=PLACES[L.place]; let dx=0;
   const kl = HELD.has("l")||L.held<0||L.auto<0, kr = HELD.has("r")||L.held>0||L.auto>0;
   if(kl||kr){ L.tx=null; dx = (kr?1:0)-(kl?1:0); }
@@ -3083,8 +3127,23 @@ cv.addEventListener("pointerdown", e=>{ if(VIEW!=="lateral" || locked || perform
   markAt(L.tx, -p.ground(L.tx)+30); });
 window.addEventListener("keydown", e=>{ if(VIEW!=="lateral") return; /* Enter num botão alcançado pelo Tab é do botão, mesmo perto de um ponto */ if(emCurso && e.key!=="e" && e.target.matches && e.target.matches("button:focus-visible") && e.target!==actBtn) return; if(["e","enter"," "].includes(e.key.toLowerCase()) && !locked && !actBtn.hidden){ e.preventDefault(); interact(); } });
 
-function titulo(){ document.title = GERAL || TODAS ? "Guia Mirim" : TITULO; }
-titulo(); cv.setAttribute("aria-label", "Mapa de "+NOME+". Toque ou clique no chão para andar; use as setas do teclado para andar um passo.");
+/* fundo da abertura com mais de uma cidade: curvas de nível, rio, trilhas e pinos inventados */
+function mapaNeutro(){
+  const morro = (cx,cy,r0,k,sd)=>{ let o = ""; for(let i=1;i<=k;i++){ const p = Array.from({length:24},(_,a)=>{ const t = a/12*Math.PI, q = r0*i*(1+.16*Math.sin(t*2+sd)+.09*Math.sin(t*3+sd*2+i*.15)); return [cx+Math.cos(t)*q*1.3, cy+Math.sin(t)*q]; });
+      const m = a=>{ const A = p[a%24], B = p[(a+1)%24]; return ((A[0]+B[0])/2).toFixed(1)+" "+((A[1]+B[1])/2).toFixed(1); };
+      o += '<path d="M'+m(23)+p.map((q,a)=>"Q"+q[0].toFixed(1)+" "+q[1].toFixed(1)+" "+m(a)).join("")+'z" stroke-width="'+(i%4?1.6:3)+'"/>'; } return o; };
+  const pino = (x,y,k,c)=>'<g transform="translate('+x+' '+y+') scale('+k+')"><ellipse cy="2" rx="14" ry="5" fill="#0A2E1E" opacity=".18"/><path d="M0 0C-6-16-22-24-22-42A22 22 0 0 1 22-42C22-24 6-16 0 0z" fill="'+c+'" stroke="#0A2E1E" stroke-width="3"/><circle cy="-42" r="9" fill="#FFFFFF" stroke="#0A2E1E" stroke-width="3"/></g>';
+  return '<svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#CDBF9F">'+morro(190,170,24,9,1)+morro(1270,620,26,9,3)+morro(1230,90,22,5,5)+morro(150,720,22,6,2)+'</g>'
+    + '<path d="M-20 470C120 400 200 560 380 500S700 380 900 470S1200 330 1460 400" fill="none" stroke="#A9CBD6" stroke-width="30"/>'
+    + '<g fill="none" stroke="#1B7A3E" stroke-width="6" stroke-dasharray="2 17" stroke-linecap="round"><path d="M120 640C220 560 260 420 200 330S330 120 470 90"/><path d="M1020 720C1130 690 1180 560 1290 520S1330 300 1230 220"/></g>'
+    + pino(120,640,1.25,"#FFD700")+pino(200,330,1,"#1B7A3E")+pino(1290,520,1.25,"#FFD700")+pino(1230,220,1,"#1B7A3E")
+    + '<g transform="translate(1345 735)"><circle r="38" fill="#FFFFFF" stroke="#0A2E1E" stroke-width="3"/><path d="M0-30L9 0L0 30L-9 0z" fill="#0A2E1E"/><path d="M0-30L9 0H-9z" fill="#B93A15"/></g></svg>';
+}
+function titulo(){
+  const geral = GERAL || TODAS, f = document.getElementById("fundoG"); document.title = geral ? "Guia Mirim" : TITULO;
+  if(geral && !f.firstChild) f.innerHTML = mapaNeutro(); f.hidden = !geral;
+}
+titulo(); cv.setAttribute("aria-label", GERAL || TODAS ? "Guia Mirim" : "Mapa de "+NOME+". Toque ou clique no chão para andar; use as setas do teclado para andar um passo.");
 resize();
 requestAnimationFrame(frame);
 const saved = load(), comum = loadComum();

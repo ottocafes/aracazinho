@@ -500,15 +500,26 @@ const ROTA = {
   lado:{ suzana1628:"h", vila1625:"h", placa1676:"h", casa1860:"h", ata1888:"h", bonifacio1820:"h", nome:"c", mosteiro1643:"c", matriz1882:"c", samba2024:"c", lembranca1925:"c", taperas1884:"t", centro1982:"t", visita1884:"t", touristes1925:"t" },
   lugar:{ suzana1628:"mirante", nome:"mirante", taperas1884:"mirante", placa1676:"meio", mosteiro1643:"meio", centro1982:"meio", vila1625:"largo", matriz1882:"largo", casa1860:"largo", ata1888:"largo", lembranca1925:"barragem", visita1884:"barragem", bonifacio1820:"praca", samba2024:"praca", touristes1925:"praca" },
   lugares:{ mirante:"Morro do Major", meio:"Rua do Meio", largo:"Largo da Matriz", barragem:"Barragem", praca:"Praça 14 de Novembro" },
-  perg:["O que tem aqui?","Quem recebe a visita?","Que cuidado o lugar pede?"],
+  /* cada lado tem as suas perguntas, e cada figurinha, as suas respostas: tudo sai do texto da própria figurinha ou do lugar. Nenhuma é errada */
+  perg:{ h:["O que aconteceu?","Quem faz parte desta história?","Com que cuidado contar?"], c:["O que vale a pena notar?","Quem criou ou mantém isto?","Como mostrar respeito?"], t:["O que atrai a visita?","Quem recebe quem chega?","Que cuidado o lugar pede?"] },
   ops:{
-    largo:[["A Matriz","Casas antigas","O arquivo da cidade"],["Quem guia","Quem cuida do arquivo","Quem mora perto"],["Perguntar “como a gente sabe disso?”","Pedir licença para fotografar","Falar baixo perto da igreja"]],
-    meio:[["Paredes de terra","Casas de várias épocas","A estátua de frei Agostinho"],["Quem mora ali","Quem guia","Quem conserva as casas"],["Não riscar a parede","Não se apoiar na parede","Pedir licença"]],
-    mirante:[["A vista do rio","O nome da cidade","A história dos taperás"],["Quem guia","Quem cuida do morro","Quem conta a história"],["Levar o lixo de volta","Ficar no caminho","Fazer pouco barulho"]],
-    barragem:[["O rio represado","A história da cachoeira","A energia"],["Quem guia, do lado de fora","Quem lembra da cachoeira","Quem estuda o rio"],["Olhar de fora","Não passar da cerca","Não entrar na água"]],
-    praca:[["O coreto","Casas coloridas","Histórias de viajantes"],["Quem cozinha","Quem faz arte","Quem cuida da praça"],["Cumprimentar","Perguntar antes de mexer","Cuidar das flores"]] },
+    suzana1628:[["Suzana doou terras para a capela","Ela pediu para ser enterrada na capela","Indígenas foram repartidos entre os filhos dela"],["Suzana Dias","André, o filho dela","Os indígenas escravizados"],["Contar também de quem foi escravizado","Dizer que falta ler os originais","Não inventar o ano em que a cidade começou"]],
+    vila1625:[["Parnaíba virou vila","A Câmara de São Paulo reclamou","Os livros mais antigos se perderam"],["Os moradores da vila","A Câmara de São Paulo","Quem copiou a ata num livro"],["Mostrar de onde vem a data","Dizer que falta ler a ata original","Não inventar quem chegou primeiro"]],
+    placa1676:[["Indígenas escravizados faziam a maior parte do trabalho","Muita gente foi trazida à força","Uma estimativa contou 3.000 indígenas escravizados"],["Os indígenas escravizados","André Fernandes, que atacou missões","Juan de Mongelos, que fez a estimativa"],["Falar deles com respeito","Dizer que estimativa não é contagem exata","Lembrar que faltam os nomes deles"]],
+    casa1860:[["A casa ficou para uso de cinco pessoas","O dono escravizava quem recebeu a casa","O testamento foi achado em 1959"],["Valério, que era criança","As cinco pessoas escravizadas","Os moradores que contaram do testamento"],["Perguntar “como a gente sabe disso?”","Não afirmar que o Anhanguera morou aqui","Pedir licença para fotografar"]],
+    ata1888:[["A Câmara registrou o fim da escravidão","Os vereadores registraram uma festa","A notícia da lei ficou escrita numa ata"],["As pessoas libertadas","Os vereadores","Quem guardou a ata"],["Falar das pessoas, não só da lei","Dizer que a ata não conta como elas viveram depois","Mostrar a data do documento"]],
+    bonifacio1820:[["Dois irmãos vieram procurar minérios","Eles passaram o rio por uma ponte de madeira","Eles dormiram na vila"],["José Bonifácio","Martim Francisco, o irmão dele","Os moradores da vila"],["Dizer que não se sabe em que casa eles dormiram","Contar que o relato é da viagem deles","Dizer que falta ler o original"]],
+    nome:[["O nome é indígena","“Lugar de muitas ilhas”","“Rio ruim de navegar”"],["Os povos indígenas","Quem estudou o nome","Quem fala o nome hoje"],["Contar as duas leituras","Não dizer que só uma é certa","Lembrar que o nome é indígena"]],
+    mosteiro1643:[["Os santos de barro","Os altares entalhados","A estátua de frei Agostinho"],["Frei Agostinho","Os artesãos guaranis","Quem estuda essa arte"],["Lembrar os artesãos guaranis","Dizer que o mosteiro não existe mais","Não subir na estátua"]],
+    matriz1882:[["A igreja de hoje, com planta de 1882","A igreja antiga era de terra socada","O Largo em volta da Matriz"],["Os trabalhadores indígenas da igreja antiga","Quem frequenta a igreja","Quem cuida da Matriz"],["Falar baixo perto da igreja","Pedir licença para fotografar","Lembrar quem levantou a igreja antiga"]],
+    samba2024:[["O som do bumbo","A música e a dança","O título de Patrimônio Cultural do Brasil"],["As pessoas negras que criaram o samba","Os grupos de Santana","Quem toca e dança hoje"],["Ouvir quem faz o samba","Perguntar antes de gravar","Contar onde o samba nasceu"]],
+    lembranca1925:[["A lembrança das corredeiras","A tristeza dos pescadores","Um texto publicado em 1925"],["Os pescadores","Antonio C. Amaral, que escreveu","Quem trabalhou na obra"],["Dizer que é a opinião de quem escreveu","Contar também o trabalho que a obra trouxe","Olhar a barragem só de fora"]],
+    taperas1884:[["A vista do rio","A história dos taperás","O lugar onde ficava a cachoeira"],["Quem guia","Quem cuida do morro","Quem conta a história"],["Levar o lixo de volta","Ficar no caminho","Fazer pouco barulho"]],
+    centro1982:[["209 construções protegidas","Casas de várias épocas","Paredes de terra"],["Quem mora nas casas","Quem guia pelo Centro","Quem conserva as casas"],["Não riscar a parede","Não se apoiar na parede","Pedir licença a quem mora"]],
+    visita1884:[["O rio represado","A história da cachoeira","A barragem vista de fora"],["Quem guia, do lado de fora","Quem conta como era antes","Quem estuda o rio"],["Olhar de fora","Não passar da cerca","Não entrar na água"]],
+    touristes1925:[["O coreto","As casas coloridas","Histórias de quem vinha de automóvel"],["Quem cozinha","Quem faz arte","Quem cuida da praça"],["Cumprimentar","Perguntar antes de mexer","Cuidar das flores"]] },
   fala:[["alegre","Meu bando saía de manhã e voltava à tarde. Agora sei por quê: aqui tinha pousada."]],
-  cert:"Em cada parada, a rota mostrou o que tem no lugar, quem recebe e que cuidado ele pede."
+  cert:"Em cada parada, a rota mostrou o que há para contar, quem faz parte e que cuidado ter."
 };
 /* BNCC: só os códigos. A redação oficial de cada habilidade está no site do MEC (basenacionalcomum.mec.gov.br) */
 const BNCC = ["EF03HI02","EF03HI04","EF06HI01","EF06HI02","EF06GE06","EF06GE11","EF08HI19"];
@@ -519,7 +530,7 @@ const CARD_BNCC = {
 const FICHA = {
   missoes:"",
   aula:[["35 min","Duas missões, à escolha da turma, e a rota do final. As perguntas do fim já vêm depois da rota."],["10 min","Conversa com as perguntas abaixo."]],
-  guia:"Abre depois de duas missões. O aluno escolhe uma figurinha de história, uma de cultura e uma de turismo, ordena a rota e diz o que tem no lugar, quem recebe e que cuidado ele pede. Apresenta no modo projetor. No fim, certificado com apelido e turma, e as perguntas. Com só duas missões, algumas perguntas tratam de assunto ainda não visto.",
+  guia:"Abre depois de duas missões. O aluno escolhe uma figurinha de história, uma de cultura e uma de turismo, ordena a rota e diz, em cada parada, o que há para contar, quem faz parte e que cuidado ter. Apresenta no modo projetor. No fim, certificado com apelido e turma, e as perguntas. Com só duas missões, algumas perguntas tratam de assunto ainda não visto.",
   perguntas:["O que a placa da casa não prova?","Quem ficou fora da placa da vila?","Quem ganhou e quem perdeu com a barragem?","O que é documento e o que é lembrança?","Quem ganha quando a visita é bem recebida?","O que é preciso para trabalhar como guia de turismo?"],
   avisos:"<b>Antes de ir,</b> confirme horários e condições com a Secretaria de Cultura e Turismo: (11) 4622-8700. A barragem se vê só de fora. Há casas com moradores: peça licença.",
   exemplo:'"Nossa rota é 1860, 1882 e 1884. Em 1860, um testamento deixou a casa do Largo para uso de cinco pessoas escravizadas. Em 1882 foi feita a planta da Matriz de hoje. Em 1884, visitantes iam ver a cachoeira, que virou represa."'
@@ -537,13 +548,15 @@ const SECRET_INFO = { revoada:["","A revoada","À tarde, o bando voltava para as
 const SEC_DICA = { revoada:"Lá no alto, espere a tarde chegar.", espia:"Tem janela que olha de volta.", chave:"Quem recebeu a casa precisava abrir a porta.", cachoeira:"O rio ainda lembra. Fique em silêncio.", banda:"Coreto vazio não fica vazio para sempre." };
 /* achados da estante: os seis já estão na cidade */
 const ITEMS = {
+  regiao:{ n:"Mapa da região", ti:"Mapa da região", f:"Santana de Parnaíba faz parte do CIOESTE, com 14 municípios, e do Roteiro dos Bandeirantes, com 9.", t:"Santana de Parnaíba integra o CIOESTE, consórcio de 14 municípios, e a região turística Roteiro dos Bandeirantes, com 9 municípios.", where:"Base de pesquisa", src:"Páginas do CIOESTE e da IGR Roteiro dos Bandeirantes na plataforma CircuitoBR, consultadas em 11/10/2026 e 21/12/2026.", b:"Santana tem vizinhos que trabalham juntos pelo turismo." },
   pena:{ n:"Pena de taperá", ti:"Pena de taperá", f:"Os taperás saíam ao amanhecer e voltavam à tarde.", t:"Os taperás saíam ao amanhecer e voltavam à tarde. Esta pena é um objeto do jogo.", where:"Beiral na Praça 14 de Novembro", src:"Polyanthéa, 1925, p. 60 e 61.", b:"Achei! Vou guardar na estante.", g:"objeto", imagem:"Desenho do jogo. Não é peça de museu." }, barro:{ n:"Pedaço de barro moldado", ti:"Pedaço de barro moldado", f:"Frei Agostinho fazia santos de barro.", t:"Frei Agostinho fazia santos de barro. Este pedaço é um objeto do jogo.", b:"Achei! Vou guardar na estante.", where:"Jardim do Largo de São Bento", g:"objeto", src:"Schunk, 2018, Revista BBM, n.º 1.", imagem:"Desenho do jogo. Não é peça de museu." },
   torrao:{ n:"Torrão de taipa", ti:"Torrão de taipa", f:"Terra úmida socada entre tábuas vira parede. Chama-se taipa.", t:"Terra úmida socada entre tábuas vira parede. Chama-se taipa. Este torrão é um objeto do jogo.", b:"Achei! Vou guardar na estante.", where:"Pé de muro no Centro", g:"objeto", src:"Metcalf, 1992, p. 87, descreve a taipa de pilão.", imagem:"Desenho do jogo. Não é peça de museu." },
   entrada:{ n:"Entrada de cinema", ti:"Entrada de cinema", f:"O livro de 1925 já traz uma foto do Cine Teatro.", t:"O livro de 1925 já traz uma foto do Cine Teatro. Esta entrada é um objeto do jogo.", where:"Calçada do Cine Teatro", src:"Polyanthéa, 1925, p. 28.", b:"Achei! Vou guardar na estante.", g:"objeto", imagem:"Desenho do jogo. Não é peça de museu." }, livro:{ n:"Livro dos 300 anos", ti:"Livro dos 300 anos", f:"Em 1925, um livro festejou os 300 anos da vila.", t:"Em 1925, um livro festejou os 300 anos da vila. Muito do que o jogo conta saiu dele. Este exemplar é um objeto do jogo.", where:"Banco do CEMIC", src:"Polyanthéa do Tricentenário de Parnahyba, 1925.", b:"Achei! Vou guardar na estante.", g:"objeto", imagem:"Desenho do jogo. Não é peça de museu." }, binoculo:{ n:"Binóculo", ti:"Binóculo", f:"Do alto do morro dá para ver o rio, o Centro e a barragem.", t:"Do alto do morro dá para ver o rio, o Centro e a barragem. Uma paisagem também conta história. Este binóculo é um objeto do jogo.", b:"Achei! Vou guardar na estante.", where:"Mirante do Morro do Major", g:"objeto", src:"Vista descrita na ficha do Morro do Major, na plataforma CircuitoBR, consultada em 22/12/2026.", imagem:"Desenho do jogo. Não é peça de museu." }
 };
-const ESTANTE_ITENS = ["pena","barro","torrao","entrada","livro","binoculo"], PRATELEIRAS = [["pena","barro","torrao"],["entrada","livro","binoculo"]];
+const ESTANTE_ITENS = ["pena","barro","torrao","entrada","livro","binoculo"], PAPEIS = ["regiao"], ITEM_MAPA = "regiao", PRATELEIRAS = [["pena","barro","torrao"],["entrada","livro","binoculo"]];
 const svg36 = h=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">'+h+'</svg>';
 const ICO_CIDADE = {
+  regiao:svg36(D("M3 8 L13 5 V29 L3 32z",M.creme)+D("M13 5 L23 8 V32 L13 29z",sombra("creme"))+D("M23 8 L33 5 V29 L23 32z",M.creme)+D("M6 13 L13 10 L20 14 L18 22 L9 24z",M["folha-viva"])+D("M20 14 L30 11 L30 21 L18 22z",M.ouro)+T("M6 13 L13 10 L20 14 L30 11 V21 L18 22 L9 24z M20 14 L18 22",M["mata-escura"],1.3)),
   pena:svg36('<g transform="rotate(32 18 18)">'+D("M18 3 Q27 11 23 25 L18 31 L13 25 Q9 11 18 3z",M.fuligem)+D("M18 3 Q27 11 23 25 L18 31z",M.grafite)+T("M18 7 V35",M["cinza-claro"],1.4)+T("M18 14 l5 -3 M18 19 l5.500 -3 M18 24 l5 -3 M18 14 l-5 -3 M18 19 l-5.500 -3 M18 24 l-5 -3",M.chumbo,1)+'</g>'),
   entrada:svg36('<g transform="rotate(-14 18 18)">'+D("M3 10 H33 V15.500 A2.800 2.800 0 0 0 33 21 V26 H3 V21 A2.800 2.800 0 0 0 3 15.500z",M["fachada-ocre"])+R(3,10,30,2,sombra("fachada-ocre"))+R(24,12,1.4,12,M.creme)+D("M10 13.500 L18 18 L10 22.500z",M.creme)+R(27,14,3,8,M.creme)+'</g>'),
   livro:svg36(D("M5 7 L25 4 V29 L5 32z",M["fachada-rosa"])+D("M25 4 L31 7 V31 L25 29z",M.creme)+D("M5 32 L25 29 L31 31 L11 34z",sombra("creme"))+D("M5 7 L9 6.400 V31.400 L5 32z",escuro("fachada-rosa"))+'<text x="17" y="21" text-anchor="middle" font-family="Bricolage Grotesque, Arial" font-weight="800" font-size="9" fill="'+M.branco+'">300</text>'),
@@ -566,7 +579,7 @@ const CONTORNO = { vw:340, vh:203, rotulo:"Contorno de Santana de Parnaíba com 
   path:"M328 134.2 L327.1 130.9 L321.2 124.4 L320.7 120.9 L320.9 117.2 L320.5 114.6 L316.9 108.8 L316 103.3 L316.3 100.7 L315.7 99.1 L315.7 95 L312.9 92.7 L313.1 87.2 L311.5 84.4 L308.2 82.4 L307.6 79.6 L305.9 76.7 L302.3 75.6 L299.8 73 L298.3 70.4 L297.4 66.1 L293 67.2 L291.5 68.5 L289.1 69 L287.9 74.3 L287.9 76.7 L286 77.6 L283.2 75.9 L282.2 73.3 L280.4 71.1 L277.6 71.1 L275.4 69 L274.3 66.9 L273 66.7 L272 64.4 L266.5 64.7 L264.2 64.3 L257.7 65 L253.3 61.4 L249.4 60.8 L244.7 61.9 L242.9 60.5 L241.3 57.6 L236.1 55.4 L237.8 53.7 L237.9 50.6 L235.5 49.7 L236.6 47 L236.3 45.4 L237.1 42.6 L238.7 41.2 L235.4 38.3 L234.5 34.9 L232.1 35.5 L230.5 32.6 L227.3 31.9 L225.2 30.7 L223.6 29 L222.1 29.9 L219.3 27.7 L216.2 27.5 L215.2 26.8 L213.4 28.1 L214.1 30.1 L212.6 31.6 L212.9 32.9 L207.4 31.5 L202 33.6 L198.6 32.8 L196.4 33.3 L193.6 33 L192.8 31.5 L189.6 30.9 L187.7 29.6 L187.6 27.5 L184.1 26.2 L182.4 27.5 L179.3 23.9 L178.8 22.6 L175.9 22.7 L175.3 20.6 L178.1 18.7 L176.4 14.5 L172.8 18.2 L170 19.4 L165.6 18.8 L163.3 17.5 L157.6 18.5 L156.8 15.5 L154.1 15.2 L151.2 12.1 L147.6 12 L146.6 13.6 L147.6 15.5 L146.4 17.7 L142.4 17.4 L141.4 18.2 L140.2 21.4 L138.8 20.3 L135.9 21.3 L132.6 20.9 L128.8 22.9 L126.7 27.4 L125.4 29 L123 28.8 L121.1 30 L122.2 31.7 L126.7 32.8 L131.5 32 L135.4 34.4 L136.2 36.2 L134.8 37.8 L129.6 40 L128 41.6 L126.8 44.7 L127 46.7 L122.8 49.7 L121.2 48.6 L117 49.5 L115.8 48.9 L111.9 49.7 L110.1 49.3 L107.8 51.5 L105.7 61.2 L103.3 63.5 L101.9 68.8 L100.7 70.6 L95 72.1 L90.3 76.2 L88.7 76.7 L82.2 81.2 L79.7 82.1 L75.3 82.4 L74.2 78.6 L71.4 78.6 L69 76.7 L67.2 76.5 L64.5 78.3 L61.6 79.1 L59.4 78.5 L53 79.1 L50.5 79.9 L48.6 81.2 L45.4 81.2 L40.4 80.5 L37.6 81.1 L30.5 80.7 L28 83.3 L23.5 84 L18.3 85.7 L12 85.3 L14.1 87.5 L17.7 88.5 L19.9 93.1 L22.9 95.3 L24.8 94.9 L26.4 93.3 L30.5 93.1 L33.8 95.8 L35 97.8 L36.8 97.9 L39.6 100 L41 99.5 L47.7 101 L45.6 103.6 L47.7 106.4 L46 108.7 L46.1 112.3 L43.7 113.6 L43.3 117.5 L44.6 118.3 L47 121.3 L46.4 127 L44.8 132 L39.3 138.3 L39 139.7 L40.6 142.4 L43.4 145.4 L43.7 147 L39.8 150.6 L38.1 153.7 L39.3 156.4 L42 156.1 L44.2 157.7 L44.8 159.8 L46.8 164 L48.6 165.7 L50.1 171.1 L53.4 174.9 L56.5 177.6 L57.7 180.2 L57.8 182.6 L60.8 187.1 L66.8 189.1 L72.9 188.9 L74.6 190.3 L76.7 190.5 L79.1 187.4 L79.1 185.5 L81.3 184 L84.5 184.3 L88.7 185.9 L94.7 182.3 L97.5 182.9 L99.5 181 L102.2 180.4 L105.5 181.3 L106.9 180.8 L109.3 176.9 L108.1 174.4 L110.6 169.6 L113.5 168 L118.8 166.2 L121 163.5 L119.9 161.1 L121 158.6 L123.1 158.6 L124.2 155.3 L130.8 157.3 L132.4 156.9 L135.6 158.8 L136.3 160.9 L139.5 158.5 L142.3 158.9 L143.8 160.2 L146.4 161.1 L148.2 160.1 L151.2 159.8 L153.3 160.1 L154.7 161.8 L156.8 161.2 L161.3 162.5 L163.2 162.4 L168.9 160.1 L171.3 161.2 L175.3 161.9 L176 164.4 L178.4 166.2 L183.6 166 L186.1 165.1 L188.9 165.1 L191.3 166.3 L194.5 166.6 L196.5 165.9 L197.2 163.7 L200.2 158.6 L199.7 157 L204.4 155.6 L210.2 155.7 L209.8 151.1 L210.6 148.6 L210.6 142.1 L213.4 141.2 L214.6 139.6 L218.9 139.2 L220.9 138.4 L222.9 136.4 L223.8 140.5 L222.9 144.5 L223.3 147.4 L225 149.9 L226.9 149.5 L235.5 146 L237.9 147 L238.1 148.3 L240.1 148.9 L241.7 151.4 L244.6 151.5 L246.3 154 L251.9 154.5 L254.9 155.4 L258.3 155.4 L261.7 153.5 L263.5 151.1 L267 153.8 L270.3 152.7 L272.8 154.1 L275.4 154.5 L276.6 153.4 L279.1 154 L281.4 156.4 L282.8 156.3 L285.6 153.8 L289.2 153.1 L292.2 153.2 L293.2 152.2 L297.2 151.2 L298.6 152.1 L300.6 150.5 L302.4 153.1 L306.2 153.8 L308.2 155.4 L308.5 157.9 L312 156.1 L314.1 157.7 L317.5 156.4 L319.2 152.8 L318.9 150.6 L319.7 147.9 L319.3 146.7 L319.9 143.8 L321.5 141.5 L325.1 140 L327.5 135.8 Z" };
 /* o Largo e o Morro ficam a menos de 400 metros um do outro: no mapa do município, o pino é um só */
 const MURAL = [{ k:"mirante", t:"Onde ficava a pousada?", art:"mirante", pin:"centro", d:"Morro do Major" }, { k:"parede", t:"De que é feita esta parede?", art:"parede", pin:"centro", d:"Rua do Meio" }, { k:"largo", t:"De quem era esta casa?", art:"casa1860", pin:"centro", d:"Casa do Largo" }, { k:"barragem", t:"Para onde foi a cachoeira?", art:"barragem", pin:"barragem", d:"Barragem Edgard de Souza", cond:"Abre depois do Morro do Major", livre:()=>livre("barragem") }, { k:"praca", t:"Quem chega, quem recebe", art:"praca", pin:"centro", d:"Praça 14 de Novembro", cond:"Abre depois de duas missões", livre:()=>livre("praca") }, { k:"guia", t:"O que você mostraria a quem chega?", art:"rota", pin:"", d:"Monte e apresente a sua rota", cond:"Abre depois de duas missões" }];
-const PINS = [{ id:"base", n:"Base de pesquisa", place:"base", lb:"Base" }, { id:"largo", n:"Largo da Matriz", place:"largo", lb:"Largo da Matriz", m:"largo", steps:[0,1,2,3,4], extras:["torrao","livro"] }, { id:"meio", n:"Rua do Meio", place:"meio", lb:"Rua do Meio", m:"parede", steps:[0,1,2], extras:["barro"] }, { id:"mirante", n:"Morro do Major", place:"mirante", lb:"Morro do Major", m:"mirante", steps:[0,1,2], extras:["binoculo"] }, { id:"barragem", n:"Barragem Edgard de Souza", place:"barragem", lb:"Barragem", m:"barragem", steps:[0,1,2] }, { id:"praca", n:"Praça 14 de Novembro", place:"praca", lb:"Praça do coreto", m:"praca", steps:[0,1,2], extras:["pena"] }, { id:"baixo", n:"Rua de Baixo", place:"baixo", lb:"Rua de Baixo", m:"praca", steps:[], extras:["entrada"] }];
+const PINS = [{ id:"base", n:"Base de pesquisa", place:"base", lb:"Base" }, { id:"largo", n:"Largo da Matriz", place:"largo", lb:"Largo da Matriz", m:"largo", steps:[0,1,2,3,4], extras:["torrao","livro"] }, { id:"meio", n:"Rua do Meio", place:"meio", lb:"Rua do Meio", m:"parede", steps:[0,1,2], extras:["barro"] }, { id:"mirante", n:"Morro do Major", place:"mirante", lb:"Morro do Major", m:"mirante", steps:[0,1,2], extras:["binoculo"] }, { id:"barragem", n:"Barragem Edgard de Souza", place:"barragem", lb:"Barragem", m:"barragem", steps:[0,1,2] }, { id:"praca", n:"Praça 14 de Novembro", place:"praca", lb:"Praça 14 de Novembro", m:"praca", steps:[0,1,2], extras:["pena"] }, { id:"baixo", n:"Rua de Baixo", place:"baixo", lb:"Rua de Baixo", m:"praca", steps:[], extras:["entrada"] }];
 
 /* ===== missão: De quem era esta casa? =====
    0 achar a base · 1 a caixa da arquivista · 2 a placa · 3 as três caixas e a ata de 1888 · 4 a descoberta de 1860, o cuidado e o carimbo ===== */
@@ -737,15 +750,17 @@ const VIAJANTES = [
   { ano:"1820", art:()=>pedraSVG(26,38,1.15), f:"Veio procurar minérios. Atravessou uma ponte de madeira e dormiu na vila.", w:"" },
   { ano:"1887", quando:"folheto de 1887", art:()=>chapeuSVG(26,34,1,M.palha,SEP.esc), f:"Foi a Pirapora como romeiro. Num folheto, disse que a Matriz era uma das mais belas igrejas da província.", w:"A Matriz que ele viu é a nova, com planta de 1882. Alguém veio antes." },
   { ano:"1925", art:()=>oculosSVG(26,37,1.1), f:"Veio de automóvel, que ainda era coisa de turista e de gente rica.", w:"O automóvel só apareceu bem depois. Alguém veio antes." } ];
+/* a lista não muda de lugar: cada toque certo numera o viajante e mostra a data na linha que já estava reservada */
 function ordemDosViajantes(){
-  let n = 0; const ord = jogo.shuffled(3), Q = ["Quem chegou primeiro?","E depois dele?","Pronto. Os três estão em ordem."];
-  jogo.open(jogo.mascMini("curioso","Três viajantes")+'<p class="qtext" id="vjQ" aria-live="polite">'+Q[0]+'</p><div class="opts" id="vjO">'+ord.map((k,i)=>'<button class="opt" data-v="'+k+'"'+(i?'':' data-focus')+' style="display:flex;align-items:center;gap:12px;text-align:left"><svg viewBox="0 0 52 44" width="52" height="44" aria-hidden="true" style="flex:none">'+R(0,0,52,44,SEP.ceu)+VIAJANTES[k].art()+'</svg><span>'+VIAJANTES[k].f+'</span></button>').join("")+'</div><div id="fb" aria-live="polite"></div>');
-  const g = id=>document.getElementById(id), poe = k=>{ const b = jogo.panel.querySelector('[data-v="'+k+'"]'); b.disabled = true; b.classList.remove("was-bad"); b.classList.add("is-right"); b.querySelector("span").innerHTML = '<b>'+(k+1)+'º, '+(VIAJANTES[k].quando||'em '+VIAJANTES[k].ano)+'.</b> '+VIAJANTES[k].f; g("vjO").appendChild(b); };
-  jogo.panel.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{
-    const k = +b.dataset.v; if(k!==n){ SFX.erro(); b.classList.add("was-bad"); g("fb").innerHTML = '<div class="fb er"><b>Ainda não.</b>'+VIAJANTES[k].w+'</div>'; return; }
-    SFX.item(); jogo.panel.querySelectorAll(".was-bad").forEach(x=>x.classList.remove("was-bad")); const livres = [...jogo.panel.querySelectorAll("[data-v]:not([disabled])")].filter(x=>x!==b); poe(n++); if(n===2) poe(n++);
-    g("vjQ").textContent = Q[Math.min(2,n===1?1:2)];
-    if(n<3){ g("fb").innerHTML = '<div class="fb ok"><b>Isso mesmo.</b>'+(VIAJANTES[k].quando ? 'A viagem está num '+VIAJANTES[k].quando : 'Ele veio em '+VIAJANTES[k].ano)+'.</div>'; livres[0].focus({preventScroll:true}); return; }
+  let n = 0, ord; do ord = jogo.shuffled(3); while(ord.join("")==="012"); const Q = ["Quem chegou primeiro?","E depois dele?","E por último?","Pronto. Você achou a ordem."];
+  jogo.open(jogo.mascMini("curioso","Três viajantes")+'<p class="qtext" id="vjQ" aria-live="polite">'+Q[0]+'</p><div class="opts" id="vjO">'+ord.map((k,i)=>'<button class="opt vj" data-v="'+k+'"'+(i?'':' data-focus')+'><span class="vj-n" aria-hidden="true"></span><svg viewBox="0 0 52 44" width="52" height="44" aria-hidden="true">'+R(0,0,52,44,SEP.ceu)+VIAJANTES[k].art()+'</svg><span class="vj-t"><b class="vj-q">Quando?</b>'+VIAJANTES[k].f+'</span></button>').join("")+'</div><div id="fb" class="vj-fb" aria-live="polite"></div>');
+  const g = id=>document.getElementById(id), bs = [...jogo.panel.querySelectorAll("[data-v]")];
+  bs.forEach(b=>b.onclick=()=>{
+    const k = +b.dataset.v, v = VIAJANTES[k]; if(k<n) return;
+    if(k!==n){ SFX.erro(); b.classList.add("was-bad"); g("fb").innerHTML = '<div class="fb er"><b>Ainda não.</b>'+v.w+'</div>'; return; }
+    SFX.item(); n++; bs.forEach(x=>x.classList.remove("was-bad")); b.classList.add("is-right"); b.setAttribute("aria-disabled","true");
+    b.querySelector(".vj-n").textContent = n; b.querySelector(".vj-q").textContent = n+"º, "+(v.quando||"em "+v.ano); g("vjQ").textContent = Q[n];
+    if(n<3){ g("fb").innerHTML = '<div class="fb ok"><b>Isso mesmo.</b>'+(v.quando ? 'A viagem está num '+v.quando : 'Ele veio em '+v.ano)+'.</div>'; return; }
     g("fb").innerHTML = '<div class="fb ok"><b>Isso mesmo.</b>Faz tempo que chega gente aqui. E alguém sempre recebeu.</div>'+CONT("Continuar");
     botao("", ()=>jogo.unlockCard("bonifacio1820", ()=>jogo.advance())); g("nx").focus({preventScroll:true}); g("nx").scrollIntoView({block:"nearest"});
   });
@@ -838,8 +853,8 @@ function parado(){
   if(conheceu() && !PLACES.largo.hot.includes(PARA_MEIO)) PLACES.largo.hot.push(PARA_MEIO, NA_CAMARA);
   /* a praça e a Rua de Baixo abrem depois de duas missões */
   if(livre("praca") && !PLACES.largo.hot.includes(PARA_PRACA)) PLACES.largo.hot.push(PARA_PRACA, PARA_BAIXO);
-  /* a banda: esperar no banco do coreto */
-  if(L.place==="praca" && !sumiu("banda") && !BANDA && L.idle>5000 && Math.abs(L.x-BANCO_X)<80) BANDA = { t:null };
+  /* a banda: esperar em frente ao coreto ou no banco ao lado */
+  if(L.place==="praca" && !sumiu("banda") && !BANDA && L.idle>3000 && noCoreto(60)) BANDA = { t:null };
   /* quem espia? parar em frente à janela de treliça */
   if(L.place==="meio" && !sumiu("espia") && !OLHOS && L.idle>4000 && Math.abs(L.x-ESPIA_XY[0])<80) OLHOS = { t:null };
   /* a revoada: só depois da missão, para não contar antes o que havia no rio */
@@ -871,7 +886,8 @@ function MESA(){
   const mostra = m=>{
     const c = CAIXAS[m], os = ORDEM.filter(o=>o!==m && livre(o)); if(falta1(m)) comeca(m);
     jogo.open(tit(c.de||"da")+c.n+'</span></h2>'+c.papel()+'<p class="qtext">'+c.pergunta+'</p><p style="margin-top:6px">'+(falta1(m) ? "Próximo passo: "+c.passos[passoDe(m)].g.replace(/^./,x=>x.toLowerCase())+"." : c.fim)+'</p>'
-      +'<div class="row">'+os.map(o=>'<button class="btn sec" data-cx="'+o+'">Ver a caixa '+daCaixa(o)+'</button>').join("")+(jogo.S.done ? '<button class="btn sec" id="verRes">Ver resultado</button>' : '')+'<button class="btn" id="nx" data-focus>Fechar</button></div>');
+      +'<div class="row">'+(jogo.S.done ? '<button class="btn sec" id="verRes">Ver resultado</button>' : '')+'<button class="btn" id="nx" data-focus>Fechar</button></div>'
+      +(os.length ? '<div class="cx-outras"><p id="cxO">Outras caixas</p><div role="group" aria-labelledby="cxO" style="grid-template-columns:repeat('+Math.min(os.length,4)+',1fr)">'+os.map(o=>'<button type="button" class="chip" data-cx="'+o+'" aria-label="Ver a caixa '+daCaixa(o)+'">'+CAIXAS[o].n.replace(/^./,x=>x.toUpperCase())+'</button>').join("")+'</div></div>' : ''));
     const vr = document.getElementById("verRes"); if(vr) vr.onclick = ()=>{ jogo.close(); jogo.result(); };
     botao(); jogo.panel.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>mostra(b.dataset.cx)); jogo.DISMISS = true;
   };
@@ -907,7 +923,7 @@ const CASAS = [
     vaos:[J(42,58,56,88,{...verde,folha:"vidro"}),J(134,58,56,88,{...verde,folha:"vidro"}),PT(234,56,130,verde),J(334,58,56,88,{...verde,folha:"vidro"}),J(424,58,56,88,{...verde,folha:"vidro"})] },
   { x:4350, nome:"Casa do Artesão", W:420, H:176, cor:"fachada-rosa", cob:"reta", ht:24, base:["lisa","fachada-rosa",36], vaos:[PT(40,48,122),J(132,58,48,66,{folha:"vidro"}),PT(226,48,122),J(322,58,48,66,{folha:"vidro"})] }
 ];
-const LARGO_W = 5080, PARA_MEIO = { x:2365, vai:"meio", vx:200, lb:"Rua do Meio" }, NA_CAMARA = { x:3386, fala:"camara", lb:"Antiga Câmara" }, PARA_PRACA = { x:1230, vai:"praca", vx:200, lb:"Praça do coreto" }, PARA_BAIXO = { x:4213, vai:"baixo", vx:200, lb:"Rua de Baixo" };
+const LARGO_W = 5080, PARA_MEIO = { x:2365, vai:"meio", vx:200, lb:"Rua do Meio" }, NA_CAMARA = { x:3386, fala:"camara", lb:"Antiga Câmara" }, PARA_PRACA = { x:1230, vai:"praca", vx:200, lb:"Praça 14 de Novembro" }, PARA_BAIXO = { x:4213, vai:"baixo", vx:200, lb:"Rua de Baixo" };
 function serraEMata(){
   hillBand(40,-250,120,M.serra,.25); hillBand(120,-150,90,M.mata,.45);
   for(let x=Math.floor(V0/90)*90;x<V1+60;x+=90){ const r = ((x*31)%97+97)%97; copa(x+r*.4,-170-r*.7,36+r*.16,r%2?M["mata-escura"]:M.mata,M["folha-viva"]); }
@@ -1048,6 +1064,7 @@ function coreto(x, b, luzes){
 }
 /* a banda: a tarde escurece, a luz do coreto acende e as notas sobem. Com movimento reduzido, tudo aparece parado */
 let BANDA = null;
+const noCoreto = folga=>L.x>CORETO_X-150-folga && L.x<BANCO_X+folga;
 function bandaNoCoreto(now, camada){
   const t = now-BANDA.t, f = jogo.reduced ? 1 : Math.min(1,t/900)*Math.max(0,Math.min(1,(5600-t)/500));
   if(camada==="noite"){ ctx.globalAlpha = .42*f; rect(V0,-1200,V1-V0,1200,M.fuligem); ctx.globalAlpha = 1; return; }
@@ -1067,7 +1084,7 @@ function drawPraca(now){
   if(visto(3620,3920)) ruaFundo(3636,268,["fachada-creme","fachada-rosa","cal"],["cal","fachada-azul","fachada-amarela"]);
   for(const c of PRACA) if(visto(c.x-20,c.x+c.W+20)) casa(c.x,0,c);
   if(visto(4400,5400)){ arvore(4560,-8,300); arvore(4760,-8,260); }
-  if(BANDA){ if(BANDA.t==null){ BANDA.t = now; SFX.banda(); } if(Math.abs(L.x-BANCO_X)>260) BANDA = null; }
+  if(BANDA){ if(BANDA.t==null){ BANDA.t = now; SFX.banda(); } if(!noCoreto(260)) BANDA = null; }
   if(BANDA) bandaNoCoreto(now,"noite");
   rua(); if(visto(CORETO_X-180,CORETO_X+200)) coreto(CORETO_X,8,!!BANDA);
   if(visto(BANCO_X-60,BANCO_X+60)) banco(BANCO_X,14);
@@ -1266,7 +1283,7 @@ function drawBarragem(now){
   for(let x=Math.floor(V0/70)*70;x<V1;x+=70){ const q = ((x*29)%61+61)%61; el(x+q,28+q*.3,5,2.5,sombra("trilha")); arr(4,j=>el(x+((q*7+j*31)%70),78+j*62+q*.5,24,5,M["folha-viva"])); }
   if(visto(200,520)) placa(400,14,"Barragem","Edgard de Souza");
 }
-const PLACES = { praca:{ name:"Praça 14 de Novembro", mission:"praca", W:PRACA_W, start:200, ground:()=>0, pousos:POUSOS_C, hot:[
+const PLACES = { praca:{ name:"Praça 14 de Novembro", chega:"O coreto fica mais à frente.", mission:"praca", W:PRACA_W, start:200, ground:()=>0, pousos:POUSOS_C, hot:[
   { x:980, step:0 }, { x:1720, step:1 }, { x:3200, step:2 }, { x:110, vai:"largo", vx:1230, lb:"Largo da Matriz" }, { x:CORETO_X, fala:"samba", lb:"Coreto" },
   { x:PENA_XY[0], y:PENA_XY[1], extra:"pena", quieto:true }, { x:BANCO_X, y:-30, fala:"banda", quieto:true } ] },
   baixo:{ name:"Rua de Baixo", mission:"praca", W:BAIXO_W, start:200, ground:()=>0, pousos:LAMP_B.map(x=>[x,-268]).concat([[470,-284],[780,-284],[1140,-226],[1420,-218]]), hot:[
@@ -1293,7 +1310,7 @@ return {
   DICAS:{ objetivo:{ say:()=>etapa()===0 ? "Entre na casa do CEMIC. Toque em Ir até lá." : "Toque em Ir até lá para seguir a missão.", hl:"#goBtn" }, desk:"Na mesa fica a caixa da missão.", board:"Toque no quadro para ver a missão." },
   /* missão, álbum, segredos, estante e carimbo */
   QUIZ, QUIZ_T, ROTA, FICHA, BNCC, CARD_BNCC, FIM,
-  passo, FIM_CENA:"Missão concluída!", CAPS, CARDS, ART, ALB_ICO, SEC_CAP, SECRET_INFO, SEC_DICA, DICA_NO_ALBUM:true, ITEMS, ESTANTE_ITENS, PRATELEIRAS, ICO_CIDADE, STAMPS
+  passo, FIM_CENA:"Missão concluída!", CAPS, CARDS, ART, ALB_ICO, SEC_CAP, SECRET_INFO, SEC_DICA, DICA_NO_ALBUM:true, ITEMS, ESTANTE_ITENS, PAPEIS, ITEM_MAPA, PRATELEIRAS, ICO_CIDADE, STAMPS
 };
 };
 /* o cartão de Santana na ligação entre as cidades; o motor lê sem abrir o pacote */
