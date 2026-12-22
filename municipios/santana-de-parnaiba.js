@@ -429,9 +429,9 @@ const CARDS = [
   { id:"casa1860", cap:3, ano:"1860", grau:"documento", t:"A casa do Largo", ti:"A casa do Largo",
     f:"Um testamento deixou a casa do Largo para uso de cinco pessoas que o dono escravizava.", v:"Um testamento, de 1860.", n2:"Não prova que o Anhanguera morou nela.",
     diz:"Num testamento, Francisco de Paula Barros deixou a casa do Largo para uso de cinco pessoas que ele escravizava, até o fim da vida delas. Depois, a casa ficaria para Santa Ana, a padroeira. Uma das pessoas era Valério de Paula Barros, criança em 1860, que morreu em 1927.",
-    doc:"Testamento n.º 685, de 1860, 3.º Ofício da Família e Sucessões, São Paulo. A conferir: falta ler o original.",
+    doc:"Testamento n.º 685, de 1860, 3.º Ofício da Família e Sucessões, São Paulo. Foram os moradores que contaram do testamento. Depois, ele foi achado. A conferir: falta ler o original.",
     nao:"Não prova que o Anhanguera morou nela. Também não diz quem levantou as paredes.",
-    src:"Temporalidades (UFMG), v. 9, n. 2, 2017: https://periodicos.ufmg.br/index.php/temporalidades/article/download/5837/pdf/19202. O testamento foi achado por Maria Regina da Cunha Rodrigues em 1959 (Revista de História, n.º 48).",
+    src:"Temporalidades (UFMG), v. 9, n. 2, 2017: https://periodicos.ufmg.br/index.php/temporalidades/article/download/5837/pdf/19202. O testamento foi achado por Maria Regina da Cunha Rodrigues em 1959 (Revista de História, n.º 48). Sobre o relato dos moradores e a busca de 1959: Benedito, Unifesp, 2015: https://repositorio.unifesp.br/items/3fb8b184-c708-4e64-8520-4dcadc9bf1ea.",
     q:{ q:"Para quem o testamento de 1860 deixou a casa?", o:["Cinco pessoas escravizadas","O Anhanguera","A Prefeitura"], c:0, w:{ 1:"Não há documento de que o Anhanguera morou nela.", 2:"O testamento não fala em Prefeitura." } } },
   { id:"ata1888", cap:3, ano:"1888", grau:"documento", t:"A ata da liberdade", ti:"A ata da liberdade",
     f:"Os vereadores registraram a lei que acabou com a escravidão e uma festa no dia 27.", v:"Uma ata da Câmara de Parnaíba, de 1888.", n2:"Não diz como ficou a vida das pessoas libertadas.",
@@ -617,7 +617,7 @@ function separar(){
   jogo.caixas({ tag:"Três caixas", q:"Em que caixa vai esta frase?", caixas:["Tem documento","Conta a tradição","Ainda não se sabe"], frases:[
     ["Em 1860, um testamento deixou a casa para uso de cinco pessoas escravizadas",0,"Um testamento de 1860 conta isso. Testamento é documento."],
     ["Em 1888, a Câmara registrou o fim da escravidão",0,"Está na ata da Câmara, escrita naquele ano."],
-    ["O Anhanguera morou aqui",1,"Muita gente conta. O estudo que procurou não achou documento disso."],
+    ["O Anhanguera morou aqui",1,"Muita gente conta. Em 1959, o órgão do patrimônio procurou e não achou documento disso."],
     ["A casa é do tempo dos bandeirantes",1,"É o que se conta. Falta um documento com a data da construção."],
     ["O nome de quem levantou as paredes",2,"Ainda não achamos esses nomes."] ] },
     ()=>jogo.unlockCard("ata1888", ()=>{ jogo.advance(); jogo.tipShow("caderno"); }));
