@@ -120,6 +120,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{ outline:3px solid var(
 .selo svg{ width:16px; height:16px; flex:none; }
 .selo.doc{ background:var(--folha); color:var(--verde); }
 .selo.relato{ background:var(--alerta-fundo); color:var(--alerta); }
+.selo.objeto{ background:var(--nevoa); color:var(--mata); }
 .rv-br{ position:absolute; width:26px; height:26px; opacity:0; pointer-events:none; }
 .rv-br path{ fill:var(--sol); }
 .rv .fig.brilha .rv-br{ animation:rv-brilho .7s ease-out forwards; }
@@ -259,7 +260,7 @@ button.obj:focus-visible{ outline:3px solid var(--sol); outline-offset:2px; }
   .hud .hbtn{ padding:0 12px; font-size:16px; }
   .hud .hbtn.eng-h{ flex:none; }
   .goal.min{ flex:none; padding:0; border-radius:50%; width:54px; height:54px; justify-content:center; }
-  .goal.min span{ display:none; }
+  .goal.min span{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); } /* some da tela, mas o leitor de tela ainda lê */
 }
 @media (prefers-reduced-motion: reduce){ .tg::after{ transition:none; } .hud .hbtn:hover{ transform:none; } }
 /* v8 V4: álbum de figurinhas (componente Album) */
@@ -267,7 +268,7 @@ button.obj:focus-visible{ outline:3px solid var(--sol); outline-offset:2px; }
 .alb-cab{ display:flex; align-items:center; gap:12px; }
 .alb-cab > svg{ flex:none; width:52px; height:52px; }
 .panel .alb-cab h2{ flex:1; margin:0; font-size:32px; color:var(--branco); }
-.alb-cab .serif{ color:var(--sol); font-size:36px; }
+.panel .alb-cab .serif{ color:var(--sol); font-size:36px; }
 .alb-tot{ flex:none; font:800 16px/1 var(--fonte); background:var(--sol); color:var(--sobre-sol); padding:9px 13px; border-radius:var(--raio-pill); }
 .eng{ flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; background:var(--mata); border:2px solid var(--nevoa); color:var(--branco); cursor:pointer; }
 .eng:hover{ border-color:var(--sol); }
@@ -318,7 +319,7 @@ button.obj:focus-visible{ outline:3px solid var(--sol); outline-offset:2px; }
   .alb-cab{ gap:8px; }
   .alb-cab > svg{ display:none; }
   .panel .alb-cab h2{ font-size:24px; }
-  .alb-cab .serif{ font-size:27px; }
+  .panel .alb-cab .serif{ font-size:27px; }
   .alb-tot{ font-size:14px; padding:8px 10px; }
   .aba{ padding:0 8px; gap:0; }
   .aba .i, .aba[aria-selected="true"] .lg{ display:none; }
@@ -339,7 +340,22 @@ button.obj:focus-visible{ outline:3px solid var(--sol); outline-offset:2px; }
   .mini.vazia p{ font-size:12.5px; }
   .mini.vazia .q{ font-size:20px; }
   .alb-rod{ margin-top:12px; gap:8px; }
+  /* a figurinha cresce com o texto em vez de cortar */
+  .mini{ aspect-ratio:auto; min-height:calc((100vw - 96px)*4/9); } /* três por linha, na proporção 3:4 */
+  .mini.cheia{ height:100%; }
+  .mini .arte{ height:auto; aspect-ratio:5/3; }
+  .mini .tt{ flex:none; -webkit-line-clamp:5; }
 }
+@media (max-width:359px){
+  .alb-cab{ flex-wrap:wrap; }
+  .panel .alb-cab h2{ flex:1 1 100%; }
+  .alb-tot{ margin-right:auto; }
+  .alb-grade{ grid-template-columns:repeat(2,1fr); }
+  .mini{ min-height:calc((100vw - 88px)*2/3); }
+  .cx-caixas{ grid-template-columns:1fr !important; }
+  .cx-caixas .cx{ min-height:56px; }
+}
+@media (max-width:480px){ .lk[data-ficha]{ display:inline-block; margin:10px 0; } }
 @media (prefers-reduced-motion: reduce){ .alb-pag.entra{ animation:none; } .mini.cheia:hover{ transform:none; } }
 /* v8 V3: Arquivo de fontes */
 .arq-cab{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
@@ -357,7 +373,7 @@ button.obj:focus-visible{ outline:3px solid var(--sol); outline-offset:2px; }
 .arq-it.fechado{ background:var(--branco); border:2px dashed var(--linha); color:var(--pedra); cursor:default; }
 .arq-n{ flex:none; min-width:34px; font:800 15px/1 var(--fonte); font-stretch:75%; color:var(--mata); }
 .arq-det{ background:var(--branco); border:2px solid var(--linha); border-radius:var(--raio-md); padding:16px; max-height:min(60vh,520px); overflow:auto; }
-.arq-det:focus{ outline:none; }
+.arq-det:focus, .panel h2[tabindex="-1"]:focus{ outline:none; }
 .arq-tag{ font:700 14px/1.2 var(--fonte); color:var(--verde); }
 .panel .arq-tit{ font-size:24px; color:var(--tinta); margin:4px 0 8px; }
 .arq-vazio{ margin:0; color:var(--pedra); }
@@ -407,7 +423,7 @@ button.obj:focus-visible{ outline:3px solid var(--sol); outline-offset:2px; }
 .pq-balao{ position:relative; background:var(--areia); color:var(--tinta); border-radius:var(--raio-md); padding:10px 14px; font:500 18px/1.35 var(--fonte); }
 .pq-carimbo{ position:absolute; right:-6px; top:-58px; border:4px solid var(--verde); color:var(--verde); background:var(--branco); border-radius:var(--raio-sm); padding:6px 12px; font-size:26px; transform:rotate(-12deg); display:none; }
 .pq.ok .pq-carimbo{ display:block; animation:fig-carimba .5s ease-out both; }
-dl.arq{ margin:10px 0 0; } dl.arq dt{ font-weight:700; font-size:15px; margin-top:8px; } dl.arq dd{ margin:2px 0 0; font-size:16px; line-height:1.45; }
+dl.arq{ margin:10px 0 0; } dl.arq dt{ font-weight:700; font-size:15px; margin-top:8px; } dl.arq dd{ margin:2px 0 0; font-size:16px; line-height:1.45; overflow-wrap:anywhere; }
 @keyframes fig-carimba{ 0%{ transform:scale(2.4) rotate(-12deg); opacity:0; } 60%{ transform:scale(.92) rotate(-12deg); opacity:1; } 100%{ transform:scale(1) rotate(-12deg); opacity:1; } }
 @keyframes pq-balanca{ 0%,100%{ transform:translateX(0); } 20%{ transform:translateX(-8px); } 40%{ transform:translateX(8px); } 60%{ transform:translateX(-5px); } 80%{ transform:translateX(5px); } }
 @media (max-width:639px){ .panel .pq-q{ font-size:23px; } .pq-op{ font-size:18px; } .pq-ara{ width:60px; height:60px; } .pq-ara svg{ width:60px; height:60px; } .rv-bts .rv-f{ min-height:48px; } }
@@ -474,6 +490,20 @@ dl.arq{ margin:10px 0 0; } dl.arq dt{ font-weight:700; font-size:15px; margin-to
 .opt[disabled]{ cursor:default; }
 .opt[data-q][disabled]{ opacity:.55; }
 .opt.is-right{ border-color:var(--estado-ok-borda); background:var(--estado-ok-fundo); color:var(--estado-ok-texto); }
+/* separar em caixas */
+.cx-frase{ position:relative; z-index:3; margin-top:12px; padding:12px 14px; background:var(--branco); color:var(--tinta); border:3px solid var(--mata-funda); border-radius:var(--raio-md); box-shadow:0 4px 0 var(--mata-funda); cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+.cx-frase:focus-visible{ outline:3px solid var(--link-foco); outline-offset:2px; }
+.cx-frase p{ margin:4px 0 0; font:700 19px/1.3 var(--fonte); }
+.cx-frase.solta{ cursor:grabbing; } .cx-frase.guardada{ cursor:default; box-shadow:none; background:var(--papel); }
+.cx-n{ font:700 14px/1 var(--fonte); color:var(--texto-2); }
+.cx-caixas{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px; }
+.cx{ display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:6px; min-height:96px; padding:10px 6px; background:var(--superficie-alt); color:var(--texto); border:3px solid var(--borda-marca); border-top-width:9px; border-radius:var(--raio-1); font:700 16px/1.2 var(--fonte); text-align:center; cursor:pointer; }
+.cx:hover, .cx.alvo{ background:var(--sol); color:var(--sobre-sol); }
+.cx:focus-visible{ outline:3px solid var(--link-foco); outline-offset:2px; }
+.cx[disabled]{ cursor:default; } .cx[disabled]:not(.is-right):hover{ background:var(--superficie-alt); color:var(--texto); }
+.cx.is-right{ border-color:var(--estado-ok-borda); background:var(--estado-ok-fundo); color:var(--estado-ok-texto); }
+.cx.was-bad{ border-color:var(--estado-erro-borda); background:var(--estado-erro-fundo); color:var(--estado-erro-texto); border-style:dashed; border-top-style:solid; }
+.cx-p{ display:flex; gap:3px; min-height:18px; }
 .fb{ margin-top:14px; border-radius:var(--raio-1); padding:12px 14px; border:2px solid; }
 .fb.ok{ background:var(--estado-ok-fundo); color:var(--estado-ok-texto); border-color:var(--estado-ok-borda); }
 .fb.al{ background:var(--estado-aviso-fundo); color:var(--estado-aviso-texto); border-color:var(--estado-aviso-borda); }
@@ -540,6 +570,7 @@ input[type=text]{ width:100%; min-height:48px; border:2px solid var(--borda-camp
 .small{ font-size:14px; }
 .credits{ margin-top:14px; padding-top:12px; border-top:1px solid var(--divisoria); font-size:14px; }
 [hidden]{ display:none !important; }
+.hud.passeio{ flex-wrap:nowrap; } .hud.passeio .goal{ flex:1 1 0; min-width:0; } .hud.passeio .goal span{ white-space:normal; }
 .pad{ position:absolute; left:0; right:0; bottom:calc(64px + env(safe-area-inset-bottom,0px)); display:flex; justify-content:space-between; align-items:center; padding:0 2px; pointer-events:none; }
 .padb{ pointer-events:auto; min-width:72px; min-height:72px; border-radius:50%; border:2px solid var(--acao-2-borda); background:var(--acao-2-fundo); color:var(--acao-2-texto); font:700 26px/1 var(--fonte); cursor:pointer; touch-action:none; }
 .padb.act{ border-radius:var(--raio-botao); background:var(--acao-fundo); border-color:var(--acao-fundo); color:var(--acao-texto); font-size:20px; padding:0 22px; }
@@ -573,7 +604,7 @@ input[type=text]{ width:100%; min-height:48px; border:2px solid var(--borda-camp
 @media (prefers-reduced-motion: reduce){ .tut-hl{ animation:none; } }
 @media (max-height:480px){ .tut{ display:flex; align-items:center; gap:10px; padding:6px 10px; } .tut .speaker{ flex:1; } .tut .speaker svg{ display:none; } .tut .row{ margin-top:0; flex-wrap:nowrap; } }
 .goal{ cursor:pointer; }
-@media (max-width:480px){ .goal.min{ flex:1 1 0; flex-basis:0; } .goal.min small{ display:none; } .goal.min span{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .hud:has(.goal.min) .hbtn{ flex:0 0 auto; } }
+@media (max-width:480px){ .goal.min{ flex:1 1 0; flex-basis:0; } .goal.min span{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .hud:has(.goal.min) .hbtn{ flex:0 0 auto; } }
 .sndb{ position:absolute; z-index:1; left:8px; bottom:calc(8px + env(safe-area-inset-bottom,0px)); width:48px; height:48px; border-radius:50%; border:2px solid var(--acao-2-borda); background:var(--acao-2-fundo); color:var(--acao-2-texto); font-size:20px; line-height:1; cursor:pointer; }
 .txg .panel, .txg .tut, .txg .goal, .txg .hint{ zoom:1.15; }
 .ico{ display:inline-block; flex:0 0 auto; vertical-align:middle; }
@@ -585,6 +616,18 @@ input[type=text]{ width:100%; min-height:48px; border:2px solid var(--borda-camp
 .nv[aria-disabled="true"]{ border:2px dashed var(--borda-campo); background:var(--superficie-alt); cursor:default; }
 .nv[aria-disabled="true"] .vt{ color:var(--texto); }
 .nv .soon{ align-self:flex-start; padding:1px 10px; border-radius:var(--raio-botao); background:var(--superficie-painel); color:var(--texto); border:1px solid var(--borda-campo); font:700 14px/1.5 var(--fonte); }
+/* escolha da cidade: dois cartões iguais, ligados por uma linha */
+.cids{ display:flex; align-items:stretch; margin-top:14px; }
+.cids > .nv{ flex:1 1 0; min-width:0; align-items:center; text-align:center; position:relative; }
+.cids .nv svg.selo-c{ position:absolute; top:8px; right:8px; width:44px; height:44px; }
+.cids .nv > svg:first-child{ width:96px; height:96px; }
+.cids .nv .soon{ align-self:center; }
+.cid-liga{ flex:0 0 170px; display:flex; align-items:center; text-align:center; font:700 15px/1.25 var(--fonte); position:relative; }
+.cid-liga::before{ content:""; position:absolute; left:0; right:0; top:50%; border-top:3px solid var(--borda-marca); }
+.cid-liga span{ position:relative; background:var(--superficie-painel); padding:8px 6px; margin:0 28px; }
+@media (max-width:560px){ .cids{ flex-direction:column; } .cids > .nv{ flex:0 0 auto; min-height:176px; } .cid-liga{ flex:0 0 auto; justify-content:center; padding:12px 0; } .cid-liga span{ margin:0; } .cid-liga::before{ left:50%; right:auto; top:0; bottom:0; border-top:0; border-left:3px solid var(--borda-marca); } }
+.start .hero.dupla{ gap:8px; } .start .hero.dupla h1{ margin-left:6px; }
+@media (max-width:480px){ .start .hero.dupla svg{ width:68px; height:68px; flex-basis:68px; } }
 /* ===== E7: Guia Mirim, apresentação, modo projetor, certificado e ficha ===== */
 .gm-feito{ display:flex; gap:14px; align-items:center; }
 .gm-feito h2, .gm-feito h3{ margin:0; }
@@ -607,6 +650,12 @@ input[type=text]{ width:100%; min-height:48px; border:2px solid var(--borda-camp
 .gm-mv .btn{ padding:0 14px; font-size:15px; }
 .gm-rev li{ padding:10px 12px; border-left:4px solid var(--verde); background:var(--superficie-alt); border-radius:0 var(--raio-1) var(--raio-1) 0; display:flex; flex-direction:column; gap:4px; }
 .gm-mini{ margin-top:10px; padding:12px; background:var(--superficie-alt); border-radius:var(--raio-1); }
+.gm-lado{ margin:16px 0 0; font:700 18px/1.2 var(--fonte); }
+.gm-lado + .opts{ margin-top:8px; }
+.gm-rev .gm-esc li{ display:block; padding:0; border:0; background:none; }
+.gm-esc{ margin:4px 0 0; padding:0; list-style:none; display:grid; gap:4px; }
+.apr-esc{ font:500 clamp(20px,2.8vw,38px)/1.3 var(--fonte); }
+.apr-esc .gm-esc{ gap:10px; margin:0 0 20px; }
 .gm-mini > b{ display:block; font:700 18px/1.2 var(--fonte); margin-top:4px; }
 .gm-ab[aria-pressed="true"]{ background:var(--selo-fundo); box-shadow:inset 0 0 0 2px var(--borda-marca); }
 .gm-ab[aria-pressed="true"]::before{ content:"✓ "; color:var(--verde); font-weight:700; }
@@ -624,6 +673,7 @@ input[type=text]{ width:100%; min-height:48px; border:2px solid var(--borda-camp
 .apr-rel{ font:700 28px/1 var(--fonte); min-width:3.2em; text-align:center; font-variant-numeric:tabular-nums; }
 .apr-rel.fim{ background:var(--sol); color:var(--mata-funda); border-radius:8px; padding:4px 8px; }
 .apr-body{ flex:1 1 auto; overflow:auto; padding:clamp(16px,4vw,56px); outline:none; }
+.apr-body:focus-visible{ outline:3px solid var(--link-foco); outline-offset:-6px; }
 .apr-body h1{ font:800 clamp(34px,6vw,80px)/1.05 var(--fonte); color:var(--verde); margin:6px 0 18px; text-transform:none; }
 .apr-k{ font:700 clamp(18px,2.4vw,30px)/1.2 var(--fonte); color:var(--tinta); margin:0; }
 .apr-abre{ font:700 clamp(26px,4vw,52px)/1.2 var(--fonte); margin:0 0 20px; }
@@ -652,7 +702,8 @@ input[type=text]{ width:100%; min-height:48px; border:2px solid var(--borda-camp
 #printArea{ display:none; }
 .priv{ margin:12px 0 0; padding-left:20px; display:grid; gap:8px; }
 .priv li{ line-height:1.4; }
-.lk{ background:none; border:0; padding:4px 0; min-height:24px; color:var(--verde); font:inherit; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.lk{ background:none; border:0; padding:4px 0; min-height:24px; color:var(--verde); font:inherit; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; position:relative; }
+.lk::before{ content:""; position:absolute; inset:-10px 0; } /* área de toque de 48 px, sem mudar o desenho */
 .cert-prev, .ficha-prev{ margin-top:12px; border:1px solid var(--linha); border-radius:var(--raio-1); overflow:hidden; background:var(--branco); }
 .cert{ width:190mm; min-height:270mm; box-sizing:border-box; padding:16mm 14mm; border:2.5mm solid var(--verde); color:var(--tinta); font-family:var(--fonte); display:flex; flex-direction:column; gap:6mm; background:var(--branco); }
 .cert-top{ display:flex; gap:8mm; align-items:center; }
@@ -692,6 +743,8 @@ input[type=text]{ width:100%; min-height:48px; border:2px solid var(--borda-camp
 @media print{
   @page{ size:A4; margin:0; }
   #printArea.pa-cert{ padding:10mm; }
+  /* largura da folha inteira: sem ela o Safari estica o certificado e corta a borda */
+  #printArea.pa-a4{ box-sizing:border-box; width:210mm; }
   html, body{ background:var(--branco) !important; height:auto !important; overflow:visible !important; }
   body > *:not(#printArea){ display:none !important; }
   #printArea{ display:block !important; }
@@ -701,17 +754,18 @@ input[type=text]{ width:100%; min-height:48px; border:2px solid var(--borda-camp
 </style>
 </head>
 <body>
-<div id="app">
+<div id="app" role="main">
   <canvas id="map" aria-label="Mapa da cidade. Toque ou clique no chão para andar; use as setas do teclado para andar um passo." role="img"></canvas>
   <div class="hud" id="hud" hidden>
     <div class="goal" aria-live="polite"><i aria-hidden="true">!</i><small class="sr">Objetivo: </small><span id="goalText"></span></div>
-    <button class="hbtn sec" id="goBtn" type="button" aria-label="Caminhar até o objetivo">Ir até lá</button>
+    <button class="hbtn sec" id="goBtn" type="button" aria-label="Ir até lá: caminhar até o objetivo">Ir até lá</button>
     <button class="hbtn" id="bookBtn" type="button">Álbum <span id="bookCount"></span></button>
     <button class="hbtn sec eng-h" id="engHud" type="button" aria-label="Configurações"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   </div>
   <div class="hint" id="hint" hidden>Toque no chão ou use WASD e as setas para andar</div>
   <div class="pad" id="pad" hidden><button class="padb" id="padL" type="button" aria-label="Andar para a esquerda">◀</button><button class="padb act" id="actBtn" type="button" hidden>Interagir</button><button class="padb" id="padR" type="button" aria-label="Andar para a direita">▶</button></div>
   <button class="sndb" id="sndBtn" type="button" hidden></button>
+  <div class="sr" id="cenaSr" aria-live="polite"></div>
   <div class="tutveil" id="tutVeil" hidden></div>
   <div class="tut" id="tut" hidden></div>
   <div class="overlay" id="ov" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
@@ -737,9 +791,10 @@ function loadComum(){ try{ const d = JSON.parse(localStorage.getItem(KEY_COMUM))
 function saveComum(){ const c = {}; COMUM.forEach(k=>{ if(S[k]!==undefined) c[k]=S[k]; }); const t = JSON.stringify(c); if(t===COMUM_TXT) return; try{ localStorage.setItem(KEY_COMUM, t); COMUM_TXT = t; }catch(e){} }
 function freshState(){ return { items:[], secrets:{}, view:"lateral", nivel:"f2", som:true, tutorial:false, tutorialCentro:false, survey:[], mode:"walk", turma:"", apelido:"", avatar:0, ava:null, guia:null, proj:false, transf:null, started:false, scene:null, steps:Object.fromEntries(MISSOES.map(k=>[k,0])), posBy:{}, pre:[], post:[], stamps:STAMPS.map(()=>false), cards:{}, done:false }; }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} saveComum(); }
-function load(){ try{ const r = localStorage.getItem(KEY); if(r){ const d = JSON.parse(r); if(d && typeof d === "object"){ const st = Object.assign(freshState(), d); if(d.tutorialCentro===undefined && d.steps && d.steps[INICIO]>=1) st.tutorialCentro = true;
+function load(){ try{ const r = localStorage.getItem(KEY); if(r){ const d = JSON.parse(r); if(d && typeof d === "object"){ const st = Object.assign(freshState(), d); /* missão que chegou depois desta partida começa do zero */ MISSOES.forEach(k=>{ if(st.steps && st.steps[k]===undefined) st.steps[k] = 0; }); if(d.tutorialCentro===undefined && d.steps && d.steps[INICIO]>=1) st.tutorialCentro = true;
   if(d.tips===undefined){ st.tips = {}; if(st.tutorialCentro) Object.assign(st.tips, { objetivo:true, ir:true, interagir:true, caderno:true }); if(st.tutorial) Object.assign(st.tips, { board:true, desk:true, shelf:true }); } return st; } } }catch(e){} return null; }
-function clearSave(){ try{ localStorage.removeItem(KEY); localStorage.removeItem(KEY_COMUM); COMUM_TXT = ""; }catch(e){} }
+/* apaga só a cidade pedida. Código, apelido e personagem ficam enquanto outra cidade ainda tiver partida */
+function clearSave(id){ try{ localStorage.removeItem(id ? CIDADES[id].cartao.chave : KEY); if(!VARIAS || !IDS.some(temPartida)){ localStorage.removeItem(KEY_COMUM); COMUM_TXT = ""; localStorage.removeItem(KEY_CID); } }catch(e){} }
 
 /* ---------- mapa ---------- */
 const TW = 64, TH = 32, EH = 20;
@@ -791,18 +846,27 @@ const SFX = {
   item(){ tone(523,0.11,"triangle",0.18); tone(659,0.11,"triangle",0.18,0.11); tone(784,0.22,"triangle",0.18,0.22); },
   vira(){ tone(1046,0.09,"triangle",0.14); tone(1568,0.16,"sine",0.1,0.05); },
   carimbo(){ tone(140,0.12,"square",0.12,0,70); tone(880,0.12,"triangle",0.1,0.08); },
-  erro(){ tone(330,0.12,"sine",0.1); tone(262,0.18,"sine",0.1,0.1); }
+  erro(){ tone(330,0.12,"sine",0.1); tone(262,0.18,"sine",0.1,0.1); },
+  asa(){ for(let k=0;k<3;k++) tone(210-k*20,0.05,"triangle",0.07,k*0.07,120); },
+  chave(){ tone(1320,0.05,"square",0.05); tone(1760,0.07,"triangle",0.1,0.06); tone(180,0.09,"square",0.09,0.2,110); },
+  /* água caindo: ruído grave que cresce e some em 5 segundos */
+  cachoeira(){ const a = audio(); if(!a) return; try{ const n = a.sampleRate*5, b = a.createBuffer(1,n,a.sampleRate), d = b.getChannelData(0), s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime; let v = 0;
+    for(let i=0;i<n;i++){ v = v*.96+(Math.random()*2-1)*.04; d[i] = v*5; } s.buffer = b; f.type = "lowpass"; f.frequency.value = 1100; g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.22,t+1.6); g.gain.setValueAtTime(0.22,t+3.4); g.gain.linearRampToValueAtTime(0.0001,t+5);
+    s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); }catch(e){} },
+  /* banda de coreto: melodia curta feita para o jogo, com o bumbo marcando */
+  banda(){ [392,523,659,523,587,494,392,440,523,659,784,659,587,523].forEach((f,k)=>{ tone(f,0.32,"triangle",0.15,k*0.34); tone(f/2,0.26,"square",0.025,k*0.34); if(k%2===0) tone(95,0.18,"sine",0.26,k*0.34,48); }); }
 };
 const L = { place:null, x:200, tx:null, fx:200, dir:1, walk:0, cam:0, held:0 };
 
 /* ===== a cidade =====
    Vem de um pacote em municipios/, carregado antes deste script. O motor entrega as ferramentas em KIT e recebe
-   textos, lugares, missões, desenhos e o personagem. Nada aqui dentro sabe qual cidade é. */
+   textos, lugares, missões, desenhos e o personagem. Nada aqui dentro sabe qual cidade é.
+   ?cidade=nome-do-pacote escolhe a cidade; sem o parâmetro, ou com nome desconhecido, vale a última partida ou a escolha do aluno. */
 const KIT = {
   M, key, TW, TH, ctx, EH, reduced, L, P, HELD, SELO, panel, SFX, rng, grid, poly, circ, iso, flagBR, flagSP, el, tom, rect, drawPerson, playerFig,
   findSecret, say, giveItem, save, open, close, openBoard, openRegiao, unlockCard, mark, inBase, goBase, setGoal, quiz, tipShow, tutEvent, celebrate,
   mascMini, ico, esc, shuffled, challenge, advance, stamp, sceneDone, cardState, situation, modoOpts, avaPessoa, chooseMode, travelTo, openShelf,
-  zoomBox, nuvens, hillBand, arvore, palmeira, bloco, pg, flagMast, txt, ln, poste, copa, capim, mourao, eucaL, cil, hasItem,
+  zoomBox, caixas, beginPlace, guiaIntro, result, nuvens, hillBand, arvore, palmeira, bloco, pg, flagMast, txt, ln, poste, copa, capim, mourao, eucaL, cil, hasItem,
   get SC(){ return SC; },
   get VIEW(){ return VIEW; },
   get S(){ return S; },
@@ -810,17 +874,57 @@ const KIT = {
   get DISMISS(){ return DISMISS; }, set DISMISS(v){ DISMISS = v; },
   get STEPS(){ return STEPS; }
 };
-const PACOTE = Object.values(window.MUNICIPIOS || {})[0];
+const CIDADES = window.MUNICIPIOS || {}, PEDIDA = (/[?&]cidade=([a-z0-9-]+)/.exec(location.search)||[])[1];
+/* ligação entre as cidades: cada pacote traz um cartao com nome, chave da partida, mãe, filhas, frase e convites.
+   Com um pacote só, nada disto aparece e o jogo abre direto na cidade. */
+const KEY_CID = "guia-mirim-cidade-v1", IDS = Object.keys(CIDADES).filter(id=>CIDADES[id].cartao), VARIAS = IDS.length>1;
+const lePartida = id=>{ try{ return JSON.parse(localStorage.getItem(CIDADES[id].cartao.chave)) || {}; }catch(e){ return {}; } };
+const temPartida = id=>{ const d = lePartida(id); return !!(d.started || d.done); };
+/* terminou: fez a rota com certificado e respondeu às perguntas do fim */
+const terminou = id=>{ const d = lePartida(id); return !!(d.done && d.guia && d.guia.feito); };
+const ULTIMA = (()=>{ try{ return JSON.parse(localStorage.getItem(KEY_CID)) || {}; }catch(e){ return {}; } })();
+const POR_LINK = Object.prototype.hasOwnProperty.call(CIDADES, PEDIDA), COM_PARTIDA = VARIAS ? IDS.filter(temPartida) : [];
+/* chegou agora, vindo da escolha ou do convite: entra direto, sem código nem personagem */
+const VEM = VARIAS && !POR_LINK && ULTIMA.vem && IDS.includes(ULTIMA.id);
+const MEU = POR_LINK ? PEDIDA : VEM ? ULTIMA.id : COM_PARTIDA.includes(ULTIMA.id) ? ULTIMA.id : COM_PARTIDA[0] || Object.keys(CIDADES)[0];
+/* abertura geral, com os dois personagens: ninguém começou ainda, ou as cidades com jogo já terminaram */
+let GERAL = VARIAS && !POR_LINK && !VEM && !COM_PARTIDA.length;
+const TODAS = VARIAS && !POR_LINK && !VEM && IDS.every(terminou);
+function lembraCidade(id, vem){ try{ localStorage.setItem(KEY_CID, JSON.stringify(vem ? { id, vem:true } : { id })); return true; }catch(e){ return false; } }
+/* endereço do jogo sem a cidade pedida; o resto (como ?teste=1) segue */
+const endereco = mais=>{ const q = location.search.replace(/^\?/,"").split("&").filter(x=>x && !/^(cidade|professor|abertura)=/.test(x)).concat(mais||[]); return location.pathname+(q.length?"?"+q.join("&"):""); };
+function irCidade(id){ location.href = lembraCidade(id, true) ? endereco() : endereco(["cidade="+id]); }
+/* o personagem da outra cidade só é desenhado na abertura e na passagem */
+const FORA = {};
+const mascDe = (id, e, px)=>(id===MEU ? mascote : (FORA[id] = FORA[id] || CIDADES[id](KIT)).mascote)(e, "", px);
+const PACOTE = CIDADES[MEU];
 if(!PACOTE){ document.getElementById("app").textContent = "Não achei o pacote da cidade. Confira se a pasta municipios está junto deste arquivo."; return; }
+/* o que a cidade pode deixar de fora enquanto ainda não tem missão, base ou visão de cima */
+const nada = ()=>null, texto = ()=>"";
+const SEM = { QUIZ:[], QUIZ_T:null, CAPS:{}, CARDS:[], ART:texto, DADOS:{}, ALB_ICO:{}, CAP_DIVISAS:0, ARVORE:null, MISSION_SCENES:[], MURAL:[], STAMPS:[], STAMP_ITEM:{},
+  passo:nada, SIT_TAG:"", SIT_ART:{}, ITEMS:{}, ESTANTE_ITENS:[], PAPEIS:[], PRATELEIRAS:[], ICO_CIDADE:{}, MONTAGEM:null, pendenteNaBase:nada, mesaDados:texto,
+  SEC_CAP:{}, SECRET_INFO:{}, SEC_DICA:{}, CHAPEU:null, PINS:[], REGIAO:[], IMG:{}, openLogo:nada, OBJETOS:{}, SOLIDOS_CIDADE:[], pisoIso:nada, detalheIso:nada,
+  ordemIso:(x,y,soma)=>soma, cenaIso:nada, desenhaExtraIso:nada, janelaBaseIso:nada, logosBaseIso:nada, logoIso:nada, AMB_P:{}, GROUND_BOTTOM:{}, sobreLugar:nada,
+  janelaBaseL:nada, logosBaseL:nada, logoL:nada, runExtra:nada, parado:nada, entardecer:nada, cochilo:nada, chegadaIso:nada, offerEgg:nada, montado:nada,
+  FICHA:null, BNCC:[], CARD_BNCC:{}, FIM:null, SO_LATERAL:false, PASSEIO:"",
+  /* a sala da base pode ter outro arranjo (BASE), outra mesa (MESA abre no lugar do observatório) e outras dicas */
+  BASE:null, MESA:null, MESA_NOME:"Mesa do observatório", DICAS:{}, FIM_CENA:"Bairro concluído!", DICA_NO_ALBUM:false,
+  /* o que vai em cima da mesa, no lugar do computador; e como a cidade conta que há coisa escondida, sem marcador */
+  mesaL:null, OCULTO_META:null, OCULTO_FALA:"",
+  /* quando o aluno escolhe a ordem das missões: devolve o id da que está em andamento, ou null */
+  emCurso:null,
+  /* final com rota de três lados (lados, lado de cada figurinha, escolhas por lugar e quando abre). Sem ROTA, o Guia Mirim segue com as frases de abertura */
+  ROTA:null };
 const {
-  NOME, TITULO, CHAMADA, ABERTURA, CHAVE, INICIO, PERSONAGEM, mascote, QUIZ, QUIZ_T, CAPS, CARDS, ART, DADOS, ALB_ICO, CAP_DIVISAS, ARVORE,
+  SO_LATERAL, PASSEIO, NOME, TITULO, CHAMADA, ABERTURA, CHAVE, INICIO, PERSONAGEM, mascote, QUIZ, QUIZ_T, CAPS, CARDS, ART, DADOS, ALB_ICO, CAP_DIVISAS, ARVORE,
   MISSION_SCENES, MURAL, STAMPS, STAMP_ITEM, passo, SIT_TAG, SIT_ART, ITEMS, ESTANTE_ITENS, PAPEIS, PRATELEIRAS, ICO_CIDADE, ITEM_MESA, ITEM_MAPA,
   FIG_ESTANTE, MONTAGEM, pendenteNaBase, mesaDados, SEC_CAP, SECRET_INFO, SEC_DICA, CHAPEU, CONTORNO, PINS, MAPA_CIDADE, REGIAO, IMG, openLogo,
   SCENES, OBJETOS, SOLIDOS_CIDADE, pisoIso, detalheIso, ordemIso, cenaIso, desenhaExtraIso, janelaBaseIso, logosBaseIso, logoIso, PLACES,
   FIRST_PLACE, AMB_P, GROUND_BOTTOM, drawPlace, sobreLugar, janelaBaseL, logosBaseL, logoL, runExtra, parado, entardecer, cochilo, chegadaIso,
-  offerEgg, montado, FICHA, BNCC, CARD_BNCC, FIM
-} = PACOTE(KIT);
+  offerEgg, montado, FICHA, BNCC, CARD_BNCC, FIM, BASE, MESA, MESA_NOME, DICAS, FIM_CENA, DICA_NO_ALBUM, mesaL, OCULTO_META, OCULTO_FALA, emCurso, ROTA
+} = Object.assign(SEM, PACOTE(KIT));
 const MISSOES = [INICIO].concat(MISSION_SCENES);
+/* PASSEIO é o objetivo de uma cidade ainda sem missão: o aluno só anda pelo lugar, sem base, dicas de missão nem perguntas */
 
 
 /* ---------- estado e armazenamento ---------- */
@@ -1331,6 +1435,7 @@ function heldStep(){
   const tries = [m]; if(m[0]&&m[1]) tries.push([m[0],0],[0,m[1]]);
   for(const [dx,dy] of tries){ const nx=P.x+dx, ny=P.y+dy; if(walkable(nx,ny) && Math.abs(T[ny][nx].h-T[P.y][P.x].h)<=1){ GOAL=null; P.path=[[nx,ny]]; P.kb=true; return; } }
 }
+document.getElementById("goBtn").hidden = !!PASSEIO; document.getElementById("hud").classList.toggle("passeio", !!PASSEIO);
 document.getElementById("goBtn").addEventListener("click", ()=>{ if(!locked) tutEvent("go"); if(VIEW==="lateral"){ if(!locked) goActive(); return; }
   if(SC.id==="base"){ if(locked) return; const m=MISSION_SCENES.find(k=>S.steps[k]<SCENES[k].steps.length); if(m){ beginMapIso(m); const c2=curStep(); if(c2>=0 && c2<STEPS.length){ const t=STEPS[c2].t; goTo(t[0],t[1]); } } else { const d=mesaIso(); goTo(d[0],d[1]); } return; }
   const cs=curStep(); if(!(cs>=0 && cs<STEPS.length) && !locked){ goBase(); return; } if(cs>=0 && cs<STEPS.length){ const t=STEPS[cs].t; goTo(t[0],t[1]); } });
@@ -1341,9 +1446,24 @@ holdBtn("padL",-1); holdBtn("padR",1);
 document.getElementById("actBtn").addEventListener("click", ()=>interact());
 const hud = document.getElementById("hud"), hint = document.getElementById("hint"), pad = document.getElementById("pad"), actBtn = document.getElementById("actBtn");
 let lastFocus = null;
+/* nome da janela para o leitor de tela: o título; sem título, a etiqueta de quem fala ou a primeira frase */
+function nomeDaJanela(){ for(const s of ["h1,h2","h3",".tag",".qtext","p"]){ const e=panel.querySelector(s), t=e && e.textContent.replace(/\s+/g," ").trim(); if(t) return t; } return "Guia Mirim"; }
+/* janela aberta: o Tab dá a volta dentro dela, e o Esc aciona o botão de fechar quando ele existe */
+const focaveis = r=>[...r.querySelectorAll('button,input,select,textarea,a[href],[tabindex="0"]')].filter(e=>!e.disabled && e.tabIndex>=0 && e.getClientRects().length && getComputedStyle(e).visibility!=="hidden"
+  && !(e.type==="radio" && !e.checked && r.querySelector('input[type="radio"][name="'+e.name+'"]:checked')));
+window.addEventListener("keydown", e=>{
+  if(e.key!=="Tab" && e.key!=="Escape") return;
+  const apr=document.getElementById("apres"), r = !apr.hidden ? apr : ov.classList.contains("open") ? panel : null; if(!r) return;
+  if(e.key==="Escape"){ const b = r===panel && panel.querySelector("#nx"); if(b && !b.disabled && /^(Fechar|Voltar)/.test(b.getAttribute("aria-label")||b.textContent.trim())){ e.preventDefault(); e.stopImmediatePropagation(); b.click(); } return; }
+  const l=focaveis(r), a=document.activeElement; if(!l.length){ e.preventDefault(); return; }
+  const lado = e.shiftKey ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING;
+  if(r.contains(a) && l.some(x=>x!==a && (a.compareDocumentPosition(x)&lado))) return;
+  e.preventDefault(); l[e.shiftKey ? l.length-1 : 0].focus();
+}, true);
 function open(html, bottom, wide){
   if(!ov.classList.contains("open")) lastFocus = document.activeElement; DISMISS = false; L.auto = 0; RV_T.forEach(clearTimeout); RV_T=[]; ov.classList.remove("rv");
   panel.innerHTML = html; { const m = /data-expr="(\w+)"/.exec(html); MASC_NOW = m ? m[1] : "neutro"; } panel.classList.toggle("wide", !!wide); panel.classList.remove("alb-p","aj-p","est-p"); ov.classList.add("open"); ov.classList.toggle("bottom", !!bottom); locked = true; hint.hidden = true; if(typeof actBtn!=="undefined" && actBtn) actBtn.hidden = true;
+  ov.setAttribute("aria-label", nomeDaJanela());
   const f = panel.querySelector("[data-focus]") || panel.querySelector("button,input");
   ov.scrollTop = 0;
   if(f) setTimeout(()=>{ f.focus({preventScroll:true}); ov.scrollTop=0; }, 30);
@@ -1356,14 +1476,15 @@ function whenClosed(fn){ if(ov.classList.contains("open")) AFTER_CLOSE=fn; else 
 function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function setGoal(){
   const g = document.getElementById("goalText");
-  const cs = curStep();
-  if(typeof quizPending==="function" && quizPending()){ g.textContent="Quiz final: responda na mesa da base"; }
+  const f = foco(), cs = f ? S.steps[f] : curStep(), ST = f ? SCENES[f].steps : STEPS;
+  if(PASSEIO) g.textContent = PASSEIO;
+  else if(typeof quizPending==="function" && quizPending()){ g.textContent="Quiz final: responda na mesa da base"; }
   else if((VIEW==="lateral" && L.place==="base") || (VIEW!=="lateral" && SC.id==="base")){ const o = pendenteNaBase(); g.textContent = o ? o.g : "Escolha a próxima missão no quadro"; }
-  else if(cs>=0 && cs<STEPS.length) g.textContent = STEPS[cs].g;
-  else { const mid = VIEW==="lateral" ? (PLACES[L.place]||{}).mission : SC.id, fx = faltaMis(mid);
-    g.textContent = SC.name+" concluído: "+(fx ? (fx>1?"faltam "+fx+" descobertas":"falta 1 descoberta")+" por aqui" : "volte à base"); }
-  document.getElementById("bookCount").textContent = CARDS.filter(c=>cardState(c.id)===2).length + "/" + CARDS.length;
-  goalChanged(g.textContent); document.getElementById("bookBtn").hidden = !((S.items||[]).length);
+  else if(cs>=0 && cs<ST.length) g.textContent = ST[cs].g;
+  else { const mid = VIEW==="lateral" ? (PLACES[L.place]||{}).mission : SC.id, fx = faltaMis(mid), oc = ocultos(mid);
+    g.textContent = oc && OCULTO_META ? OCULTO_META(oc) : (SC.fim||SC.name+" concluído")+": "+(fx ? (fx>1?"faltam "+fx+" descobertas":"falta 1 descoberta")+" por aqui" : "volte à base"); }
+  document.getElementById("bookCount").textContent = CARDS.filter(c=>cardState(c.id)===2).length + "/" + VALEM.length;
+  goalChanged(g.textContent); document.getElementById("bookBtn").hidden = !((S.items||[]).length || cardsAbertos().length);
 }
 /* o motor pede o personagem por expressão e pose; quem é e como se desenha vem da cidade */
 const MASC_EXPR = Object.keys(PERSONAGEM.expr), MASC_POSES = Object.keys(PERSONAGEM.poses);
@@ -1375,6 +1496,39 @@ function mascImg(e){
   return MASC_IMG[e];
 }
 MASC_EXPR.forEach(mascImg);
+/* personagem que voa (PERSONAGEM.voa): a cena usa as poses dele, com os quadros de asa que ele tiver. A caixa é a que ele declara */
+const CENA_IMG = {};
+function mascCena(e, pose, quadro){
+  const k = e+"|"+pose+"|"+(quadro||0);
+  if(!CENA_IMG[k]){ const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(PERSONAGEM.cena(e, pose, quadro||0)); CENA_IMG[k] = im; }
+  return CENA_IMG[k];
+}
+const VOO = PERSONAGEM.voa ? { lugar:null, x:0, y:0, dir:1, pouso:null, t:0, parado:0, viu:null, tinha:false } : null;
+if(VOO){ for(let q=0;q<PERSONAGEM.voa.quadros;q++) mascCena("alegre","voando",q); mascCena("neutro","pousado"); mascCena("dormindo","pousado"); mascCena("neutro","olhando de lado"); }
+/* voa ao lado de quem anda; quando o aluno para, pousa no ponto livre mais perto que esteja na tela */
+function drawVoador(now, k){
+  const A = PERSONAGEM.voa, p = PLACES[L.place], g = p.ground, dt = Math.min(60, Math.max(0, now-VOO.t)); VOO.t = now;
+  const meia = vw/(2*k) - 60, topo = vh*LGF/k - A.folga;
+  if(VOO.lugar!==L.place){ VOO.lugar=L.place; VOO.x=L.x-90; VOO.y=-g(L.x)-A.altura; VOO.pouso=null; VOO.parado=0; }
+  VOO.parado = L.walk && !locked ? 0 : VOO.parado+dt;
+  if(!VOO.parado) VOO.pouso = null;
+  else if(!VOO.pouso && VOO.parado>A.espera){ let bd=1e9; for(const q of p.pousos||[]){ const d=Math.abs(q[0]-L.x); if(d>40 && d<bd && Math.abs(q[0]-L.cam)<meia && -q[1]<topo){ bd=d; VOO.pouso=q; } } }
+  const q = VOO.pouso, tx = q ? q[0] : L.x-90*L.dir, ty = q ? q[1] : -g(L.x)-A.altura, dx = tx-VOO.x, dy = ty-VOO.y;
+  const chega = reduced || !dt ? 1 : Math.min(1, dt/(q ? 260 : 320));
+  VOO.x += dx*chega; VOO.y += dy*chega;
+  if(Math.abs(dx)>6) VOO.dir = dx>0 ? 1 : -1;
+  const pousou = q && Math.hypot(tx-VOO.x, ty-VOO.y)<4; if(pousou){ VOO.x=tx; VOO.y=ty; }
+  /* perto de um escondido, olha para o lado dele; quem não vê a cena recebe o aviso em texto */
+  const esc1 = pousou && ocultoPerto(p, 260), olha = !!esc1;
+  if(olha && VOO.viu!==esc1){ VOO.viu = esc1; document.getElementById("cenaSr").textContent = "O "+PERSONAGEM.nome+" olha para o lado."; } else if(!olha && VOO.viu){ VOO.viu = null; document.getElementById("cenaSr").textContent = ""; }
+  if(!!q!==VOO.tinha){ VOO.tinha = !!q; SFX.asa(); }
+  const dorme = pousou && !olha && !locked && VOO.parado>A.sono, e = dorme ? "dormindo" : ov.classList.contains("open") ? MASC_NOW : pousou ? "neutro" : "alegre";
+  const pose = olha ? "olhando de lado" : pousou ? "pousado" : "voando", im = mascCena(e, pose, pousou || reduced ? 0 : Math.floor(now/A.batida)%A.quadros), [bx,by,bw,bh,px,py] = A.caixa;
+  if(!im.complete || !im.naturalWidth) return;
+  ctx.save(); ctx.translate(VOO.x, VOO.y + (pousou || reduced ? 0 : Math.sin(now/260)*5));
+  if(!pousou) ctx.rotate(Math.max(-.2, Math.min(.2, dx/600))); if(olha && esc1.x<VOO.x) ctx.scale(-1,1);
+  ctx.drawImage(im, (bx-px)*A.escala, (by-py)*A.escala, bw*A.escala, bh*A.escala); ctx.restore();
+}
 let MASC_NOW = "neutro";
 /* folha de modelo do personagem: abre com ?folha=1 */
 function mascFolha(){
@@ -1384,15 +1538,17 @@ function mascFolha(){
     +'<h3 style="margin-top:16px">Poses</h3><div class="ara-grade">'+MASC_POSES.map(p=>cel(mascote("neutro",p),p,PERSONAGEM.poses[p])).join("")+'</div>'
     +'<h3 style="margin-top:16px">No mapa (canvas, mesma figura)</h3><canvas id="araCv" width="700" height="110" style="width:100%;max-width:700px;height:auto;background:#EEF3EC;border-radius:12px"></canvas>'
     +'<div class="row"><button class="btn" id="nx" data-focus>Fechar</button></div>', false, true);
-  document.getElementById("nx").onclick = ()=>{ location.href = location.pathname; };
+  document.getElementById("nx").onclick = ()=>{ location.href = location.pathname+(PEDIDA ? "?cidade="+PEDIDA : ""); };
   const g = document.getElementById("araCv").getContext("2d");
   const pinta = ()=>MASC_EXPR.forEach((e,i)=>{ const im = mascImg(e), x = i*100; g.drawImage(im, x+4, 22, 72, 72); g.drawImage(im, x+62, 58, 34, 34); });
-  setTimeout(pinta, 150);
+  if(PERSONAGEM.folhaCena) PERSONAGEM.folhaCena(document.getElementById("araCv"), mascCena); else setTimeout(pinta, 150);
 }
 const CARD = Object.fromEntries(CARDS.map(c=>[c.id,c]));
+/* figurinha "presa" ainda está em pesquisa: tem espaço no álbum, mas não entra na conta nem na linha do tempo */
+const VALEM = CARDS.filter(c=>!c.presa);
 function cardState(id){ return (S.cards||{})[id]||0; }
 function setCard(id, v){ S.cards = Object.assign({}, S.cards||{}); if((S.cards[id]||0)<v) S.cards[id]=v; save(); }
-function capCount(cap){ const cs = CARDS.filter(c=>c.cap===cap); return [cs.filter(c=>cardState(c.id)===2).length, cs.length]; }
+function capCount(cap){ const cs = VALEM.filter(c=>c.cap===cap); return [cs.filter(c=>cardState(c.id)===2).length, cs.length]; }
 /* ===== v8 V2: figurinha (frente, verso, estados) e pergunta em tela própria.
    Frente: capítulo e número, arte, ano, título, uma frase e selo. Verso: quem prova isso em linguagem simples.
    Número de lei, artigo, nota e acervo só no Arquivo de fontes. Estado em S.cards: 1 nova, 2 entendida. ===== */
@@ -1479,14 +1635,14 @@ function arqEntrada(k){
   if(t==="c"){ const c = CARD[id]; return { ok:cardState(id)>=1, num:CARD_NUM[id], tag:"Figurinha "+CARD_NUM[id]+" · Capítulo "+c.cap, tit:c.t+", "+c.ano, selo:CAP_SELO[c.grau], ico:'',
     dl:[["O que o documento diz",c.diz],["Que documento é",c.doc],["O que ele não prova",c.nao],["Onde consultar",c.src],["Imagem","Desenho do jogo, feito a partir do documento. Não é foto do lugar."]] }; }
   const it = ITEMS[id], est = ESTANTE.includes(id);
-  return { ok:hasItem(id), tag:(est?"Objeto da estante":"Papel do Arquivo")+" · "+it.where, tit:it.n, selo:it.g==="relato"?"relato":"doc", ico:ico(id,28),
+  return { ok:hasItem(id), tag:(est?"Objeto da estante":"Papel do Arquivo")+" · "+it.where, tit:it.n, selo:it.g==="relato"||it.g==="objeto"?it.g:"doc", ico:ico(id,28),
     dl:[["O que se sabe",it.t],["Fontes",it.src],["Imagem", it.imagem || "Ícone Twemoji, licença CC BY 4.0."]] };
 }
 function openArquivo(sel, back){
   const grupos = [];
-  Object.keys(CAPS).forEach(cap=>grupos.push(["Capítulo "+cap+": "+CAPS[cap].t, CARDS.filter(c=>c.cap===+cap).map(c=>"c:"+c.id)]));
+  Object.keys(CAPS).forEach(cap=>grupos.push(["Capítulo "+cap+": "+CAPS[cap].t, VALEM.filter(c=>c.cap===+cap).map(c=>"c:"+c.id)]));
   grupos.push(["Objetos da estante", ESTANTE.filter(k=>ITEMS[k]).map(k=>"i:"+k)]);
-  grupos.push(["Papéis do Arquivo", PAPEIS.filter(k=>ITEMS[k]).map(k=>"i:"+k)]);
+  if(PAPEIS.length) grupos.push(["Papéis do Arquivo", PAPEIS.filter(k=>ITEMS[k]).map(k=>"i:"+k)]);
   if(Object.keys(DADOS).length) grupos.push(["Dados de "+NOME, Object.keys(DADOS).map(k=>"d:"+k)]);
   const todos = grupos.flatMap(g=>g[1]), achados = todos.filter(k=>arqEntrada(k).ok);
   const lista = grupos.map(([g,ks])=>'<h3 class="arq-g">'+esc(g)+'</h3><ul>'+ks.map(k=>{ const e=arqEntrada(k);
@@ -1533,7 +1689,14 @@ const GUIA_ABRE = ["Nossa {n} parada é…","Aqui o documento mostra que…","Is
 function guiaAbre(i,k){ return GUIA_ABRE[k].replace("{n}", GUIA_ORD[Math.min(i,GUIA_ORD.length-1)]); }
 function cardsAbertos(){ return CARDS.filter(c=>cardState(c.id)>=1); }
 function guiaS(){ if(!S.guia || typeof S.guia!=="object") S.guia = { rota:[], abre:[], feito:false, data:"" }; return S.guia; }
-function guiaPronta(){ const g=guiaS(); return g.rota.length===GUIA_N && g.rota.every(id=>CARD[id]) && g.abre.length===GUIA_N; }
+function guiaPronta(){ const g=guiaS(); return g.rota.length===GUIA_N && g.rota.every(id=>CARD[id]) && (ROTA ? g.rota.every((_,i)=>paradaPronta(i)) : g.abre.length===GUIA_N); }
+/* rota de três lados: g.esc guarda, em cada parada, a opção escolhida em cada pergunta */
+const ladoDe = id=>ROTA.lados.find(l=>l.k===ROTA.lado[id]);
+const opsDe = id=>ROTA.ops[ROTA.lugar[id]];
+function escolhasDe(i){ const g=guiaS(); if(!g.esc) g.esc=[]; return g.esc[i] || (g.esc[i]=[]); }
+function paradaPronta(i){ const e=escolhasDe(i); return ROTA.perg.every((_,q)=>Number.isInteger(e[q])); }
+const guiaAberta = ()=>ROTA ? ROTA.aberta() : cardsAbertos().length>=GUIA_N;
+const guiaLista = i=>{ const id=guiaS().rota[i]; return '<ul class="gm-esc">'+ROTA.perg.map((q,k)=>'<li><b>'+esc(q)+'</b> '+esc(opsDe(id)[k][escolhasDe(i)[k]])+'</li>').join("")+'</ul>'; };
 const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 function hojeExtenso(){ const d=new Date(); return d.getDate()+" de "+MESES[d.getMonth()]+" de "+d.getFullYear(); }
 function seloGuia(px){
@@ -1542,14 +1705,14 @@ function seloGuia(px){
 }
 function gmTopo(t){ return '<div class="gm-topo"><h2>'+t+'</h2><button type="button" class="gm-x" id="gmSair" aria-label="Sair da missão Guia Mirim"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\"/></svg></button></div>'; }
 function guiaPassos(at){
-  const ps = ["Escolher","Ordenar","Frases","Apresentar"];
+  const ps = ["Escolher","Ordenar",ROTA?"Paradas":"Frases","Apresentar"];
   return '<ol class="gm-passos" aria-label="Etapas da missão">'+ps.map((p,i)=>'<li'+(i===at?' aria-current="step" class="on"':'')+(i<at?' class="ok"':'')+'>'+(i+1)+'. '+p+'</li>').join("")+'</ol>';
 }
 /* entrada pelo caderno */
 function guiaBtns(){
   const g = guiaS();
   if(g.feito) return '<button type="button" class="btn sec" id="gmGo">Guia Mirim</button><button type="button" class="btn sec" id="gmCert">Certificado</button>';
-  return cardsAbertos().length>=GUIA_N ? '<button type="button" class="btn sec" id="gmGo">Missão Guia Mirim</button>' : '';
+  return guiaAberta() ? '<button type="button" class="btn sec" id="gmGo">Missão Guia Mirim</button>' : '';
 }
 function wireGuiaBox(){
   const a=document.getElementById("gmGo"); if(a) a.onclick=()=>{ close(); guiaIntro(); };
@@ -1557,9 +1720,9 @@ function wireGuiaBox(){
 }
 function guiaIntro(){
   const g = guiaS();
-  open('<div class="speaker">'+mascote("alegre","bandeirinha")+'<div><div class="who">Missão Guia Mirim</div><p>Guia de turismo conta a história de um lugar. Agora é sua vez: escolha '+GUIA_N+' figurinhas, monte o passeio e apresente para a turma.</p></div></div>'
+  open('<div class="speaker">'+mascote("alegre","bandeirinha")+'<div><div class="who">Missão Guia Mirim</div><p>'+(ROTA ? ROTA.intro : 'Guia de turismo conta a história de um lugar. Agora é sua vez: escolha '+GUIA_N+' figurinhas, monte o passeio e apresente para a turma.')+'</p></div></div>'
     + guiaPassos(-1)
-    + '<p class="small" style="margin:10px 0 0">Na apresentação, cada parada aparece em letra grande para o projetor. Você completa as frases falando, com o que o card mostra.</p>'
+    + '<p class="small" style="margin:10px 0 0">Na apresentação, cada parada aparece em letra grande para o projetor. Você '+(ROTA ? 'conta o resto falando, com o que a figurinha mostra.' : 'completa as frases falando, com o que o card mostra.')+'</p>'
     + '<div class="row"><button class="btn sec" id="gmVolta">Voltar ao álbum</button>'+(guiaPronta()?'<button class="btn sec" id="gmApr">Apresentar a mesma rota</button>':'')+'<button class="btn" id="gmIni" data-focus>'+(guiaPronta()?'Montar outra rota':'Começar')+'</button></div>', false, true);
   document.getElementById("gmVolta").onclick=()=>{ close(); openBook(); };
   document.getElementById("gmIni").onclick=()=>{ guiaEscolher(guiaPronta()? [] : g.rota.filter(id=>CARD[id] && cardState(id)>=1)); };
@@ -1568,17 +1731,24 @@ function guiaIntro(){
 function guiaEscolher(sel){
   sel = sel.slice(0,GUIA_N);
   const lista = cardsAbertos();
+  const cartao = c=>'<button type="button" class="gm-card" data-id="'+c.id+'" aria-pressed="'+sel.includes(c.id)+'"><span class="gm-ano">'+esc(c.ano)+'</span><span class="gm-t">'+esc(c.t)+'</span><span class="gm-cap">'+esc(CAPS[c.cap].t)+'</span></button>';
+  if(ROTA) sel = sel.filter((id,i)=>sel.findIndex(x=>ladoDe(x)===ladoDe(id))===i);
   open(gmTopo('Escolha '+GUIA_N+' figurinhas')+guiaPassos(0)
-    + '<p class="small" style="margin:8px 0 0">Elas viram as paradas do seu passeio guiado.</p>'
+    + '<p class="small" style="margin:8px 0 0">'+(ROTA ? 'Uma de cada lado: '+ROTA.lados.map(l=>l.n.toLowerCase()).join(", ").replace(/, ([^,]*)$/," e $1")+'.' : 'Elas viram as paradas do seu passeio guiado.')+'</p>'
     + '<p class="small" id="gmCont" aria-live="polite" style="margin:8px 0 0"></p>'
-    + '<div class="gm-grade" role="group" aria-label="Cards do álbum">'+lista.map(c=>'<button type="button" class="gm-card" data-id="'+c.id+'" aria-pressed="'+sel.includes(c.id)+'"><span class="gm-ano">'+esc(c.ano)+'</span><span class="gm-t">'+esc(c.t)+'</span><span class="gm-cap">'+esc(CAPS[c.cap].t)+'</span></button>').join("")+'</div>'
+    + (ROTA ? ROTA.lados.map(l=>'<h3 class="gm-lado" id="gmL'+l.k+'">'+esc(l.n)+'</h3><div class="gm-grade" role="group" aria-labelledby="gmL'+l.k+'">'+lista.filter(c=>ladoDe(c.id)===l).map(cartao).join("")+'</div>').join("")
+      : '<div class="gm-grade" role="group" aria-label="Cards do álbum">'+lista.map(cartao).join("")+'</div>')
     + '<div class="row"><button class="btn sec" id="gmVolta">Voltar</button><button class="btn" id="gmNx">Ordenar a rota</button></div>', false, true);
   const cont=document.getElementById("gmCont"), nx=document.getElementById("gmNx");
-  const upd=(msg)=>{ cont.textContent = msg || (sel.length+" de "+GUIA_N+" escolhidos."+(sel.length===GUIA_N?" Pronto para ordenar.":"")); nx.disabled = sel.length!==GUIA_N; nx.setAttribute("aria-disabled", String(sel.length!==GUIA_N)); };
+  const upd=(msg)=>{ const semLado = ROTA ? ROTA.lados.filter(l=>!sel.some(id=>ladoDe(id)===l)).map(l=>l.n.toLowerCase()) : [];
+    cont.textContent = msg || (ROTA ? (semLado.length ? "Falta escolher: "+semLado.join(", ").replace(/, ([^,]*)$/," e $1")+"." : "Os três lados estão na rota. Pronto para ordenar.") : sel.length+" de "+GUIA_N+" escolhidos."+(sel.length===GUIA_N?" Pronto para ordenar.":"")); nx.disabled = sel.length!==GUIA_N; nx.setAttribute("aria-disabled", String(sel.length!==GUIA_N)); };
   upd();
   panel.querySelectorAll(".gm-card").forEach(b=>b.onclick=()=>{
     const id=b.dataset.id, i=sel.indexOf(id);
     if(i>=0){ sel.splice(i,1); b.setAttribute("aria-pressed","false"); upd(); return; }
+    /* na rota de três lados, a nova escolha troca a do mesmo lado */
+    const j = ROTA ? sel.findIndex(x=>ladoDe(x)===ladoDe(id)) : -1;
+    if(j>=0){ panel.querySelector('.gm-card[data-id="'+sel[j]+'"]').setAttribute("aria-pressed","false"); sel.splice(j,1); }
     if(sel.length>=GUIA_N){ upd("Você já escolheu "+GUIA_N+". Tire um card para escolher outro."); return; }
     sel.push(id); b.setAttribute("aria-pressed","true"); upd();
   });
@@ -1588,19 +1758,33 @@ function guiaEscolher(sel){
 function guiaOrdenar(rota, foco){
   open(gmTopo('Ordene a rota')+guiaPassos(1)
     + '<p class="small" style="margin:8px 0 0">A rota é a ordem das paradas. Pode ser pelo tempo, do mais antigo ao mais novo, ou pelo caminho.</p>'
-    + '<ol class="gm-ordem">'+rota.map((id,i)=>{ const c=CARD[id]; return '<li><span class="gm-n">'+(i+1)+'</span><span class="gm-ot"><b>'+esc(c.t)+'</b><span class="small">'+esc(c.ano)+' · '+esc(CAPS[c.cap].t)+'</span></span>'
+    + '<ol class="gm-ordem">'+rota.map((id,i)=>{ const c=CARD[id]; return '<li><span class="gm-n">'+(i+1)+'</span><span class="gm-ot"><b>'+esc(c.t)+'</b><span class="small">'+esc(c.ano)+' · '+esc(ROTA ? ladoDe(id).n : CAPS[c.cap].t)+'</span></span>'
       + '<span class="gm-mv"><button type="button" class="btn sec" data-up="'+i+'"'+(i===0?' disabled':'')+' aria-label="Subir '+esc(c.t)+'">Subir</button><button type="button" class="btn sec" data-dn="'+i+'"'+(i===rota.length-1?' disabled':'')+' aria-label="Descer '+esc(c.t)+'">Descer</button></span></li>'; }).join("")+'</ol>'
     + '<p class="small" id="gmMsg" aria-live="polite" style="margin:6px 0 0"></p>'
-    + '<div class="row"><button class="btn sec" id="gmVolta">Trocar figurinhas</button><button class="btn" id="gmNx"'+(foco?'':' data-focus')+'>Escolher as frases</button></div>', false, true);
+    + '<div class="row"><button class="btn sec" id="gmVolta">Trocar figurinhas</button><button class="btn" id="gmNx"'+(foco?'':' data-focus')+'>'+(ROTA?'Montar as paradas':'Escolher as frases')+'</button></div>', false, true);
   const mover=(i,d)=>{ const r=rota.slice(); const j=i+d; [r[i],r[j]]=[r[j],r[i]]; guiaOrdenar(r, (d<0?"up":"dn")+":"+j);
     const m=document.getElementById("gmMsg"); if(m) m.textContent = CARD[r[j]].t+" agora é a parada "+(j+1)+"."; };
   panel.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>mover(+b.dataset.up,-1));
   panel.querySelectorAll("[data-dn]").forEach(b=>b.onclick=()=>mover(+b.dataset.dn,1));
   if(foco){ const [k,j]=foco.split(":"); let el=panel.querySelector('[data-'+k+'="'+j+'"]'); if(!el || el.disabled) el=panel.querySelector('[data-'+(k==="up"?"dn":"up")+'="'+j+'"]'); if(el) el.focus(); }
   document.getElementById("gmVolta").onclick=()=>guiaEscolher(rota);
-  document.getElementById("gmNx").onclick=()=>{ const g=guiaS(); const mesma = g.rota.join()===rota.join(); g.rota=rota.slice(); if(!mesma) g.abre=[]; save(); guiaFrase(0); };
+  document.getElementById("gmNx").onclick=()=>{ const g=guiaS(); const mesma = g.rota.join()===rota.join(); g.rota=rota.slice(); if(!mesma){ g.abre=[]; if(ROTA) g.esc=[]; } save(); guiaFrase(0); };
+}
+function guiaParada(i){
+  const g=guiaS(), id=g.rota[i], c=CARD[id], e=escolhasDe(i);
+  open(gmTopo('Parada '+(i+1)+' de '+GUIA_N)+guiaPassos(2)
+    + '<div class="gm-mini"><span class="gm-ano">'+esc(ladoDe(id).n)+' · '+esc(c.ano)+'</span><b>'+esc(c.t)+'</b><p class="small" style="margin:4px 0 0">'+esc(c.f)+'</p></div>'
+    + '<p class="small" style="margin:10px 0 0">'+esc(ROTA.lugares[ROTA.lugar[id]])+'. Escolha o que você quer contar. Não há resposta errada.</p>'
+    + ROTA.perg.map((q,k)=>'<h3 class="gm-lado" id="gmQ'+k+'">'+esc(q)+'</h3><div class="opts" role="group" aria-labelledby="gmQ'+k+'">'+opsDe(id)[k].map((o,n)=>'<button type="button" class="opt gm-ab" data-q="'+k+'" data-k="'+n+'" aria-pressed="'+(e[k]===n)+'">'+esc(o)+'</button>').join("")+'</div>').join("")
+    + '<div class="row"><button class="btn sec" id="gmVolta">'+(i?'Parada anterior':'Voltar à ordem')+'</button><button class="btn" id="gmNx">'+(i<GUIA_N-1?'Próxima parada':'Revisar a rota')+'</button></div>', false, true);
+  const nx=document.getElementById("gmNx"), upd=()=>{ const ok=paradaPronta(i); nx.disabled=!ok; nx.setAttribute("aria-disabled", String(!ok)); };
+  upd();
+  panel.querySelectorAll(".gm-ab").forEach(b=>b.onclick=()=>{ e[+b.dataset.q]=+b.dataset.k; save(); panel.querySelectorAll('.gm-ab[data-q="'+b.dataset.q+'"]').forEach(x=>x.setAttribute("aria-pressed", String(x===b))); upd(); });
+  document.getElementById("gmVolta").onclick=()=>{ if(i) guiaParada(i-1); else guiaOrdenar(g.rota); };
+  nx.onclick=()=>{ if(!paradaPronta(i)) return; if(i<GUIA_N-1) guiaParada(i+1); else guiaRevisar(); };
 }
 function guiaFrase(i){
+  if(ROTA) return guiaParada(i);
   const g=guiaS(), c=CARD[g.rota[i]], esc0=g.abre[i];
   open(gmTopo('Parada '+(i+1)+' de '+GUIA_N)+guiaPassos(2)
     + '<div class="gm-mini"><span class="gm-ano">'+esc(c.ano)+'</span><b>'+esc(c.t)+'</b><p class="small" style="margin:4px 0 0">'+esc(c.diz)+'</p><p class="small" style="margin:4px 0 0"><b>Documento:</b> '+esc(c.doc)+'</p></div>'
@@ -1618,7 +1802,7 @@ function guiaFrase(i){
 function guiaRevisar(){
   const g=guiaS();
   open(gmTopo('Sua rota')+guiaPassos(3)
-    + '<ol class="gm-rev">'+g.rota.map((id,i)=>{ const c=CARD[id]; return '<li><b>'+esc(c.ano)+' · '+esc(c.t)+'</b><span>'+esc(guiaAbre(i,g.abre[i]))+'</span></li>'; }).join("")+'</ol>'
+    + '<ol class="gm-rev">'+g.rota.map((id,i)=>{ const c=CARD[id]; return '<li><b>'+esc(c.ano)+' · '+esc(c.t)+'</b>'+(ROTA ? guiaLista(i) : '<span>'+esc(guiaAbre(i,g.abre[i]))+'</span>')+'</li>'; }).join("")+'</ol>'
     + '<p class="small" style="margin:10px 0 0">Combine com a turma: até 3 minutos, olhando para quem escuta. A tela mostra uma parada por vez.</p>'
     + '<div class="row"><button class="btn sec" id="gmVolta">Ajustar</button><button class="btn" id="gmNx" data-focus>Apresentar</button></div>', false, true);
   document.getElementById("gmVolta").onclick=()=>guiaFrase(GUIA_N-1);
@@ -1635,7 +1819,7 @@ function apresentar(){
   locked = true; hud.hidden = true; pad.hidden = true; hint.hidden = true; if(typeof actBtn!=="undefined" && actBtn) actBtn.hidden = true;
   box.hidden = false; box.innerHTML =
     '<div class="apr-top"><span class="apr-pos" id="aprPos"></span><button type="button" class="apr-tm" id="aprTm" aria-pressed="false">Cronômetro 3 min</button><span class="apr-rel" id="aprRel" role="timer" aria-live="off"></span><button type="button" class="apr-x" id="aprX">Sair</button></div>'
-    + '<div class="apr-body" id="aprBody" tabindex="-1"></div>'
+    + '<div class="apr-body" id="aprBody" tabindex="0"></div>'
     + '<div class="apr-nav"><button type="button" class="btn sec" id="aprAnt">Anterior</button><button type="button" class="btn" id="aprNx">Próxima</button></div>'
     + '<p class="apr-av" id="aprAv" aria-live="polite"></p>';
   document.getElementById("aprX").onclick = ()=>aprFechar(false);
@@ -1659,7 +1843,7 @@ function aprIr(d){
   if(i===0) body.innerHTML = '<div class="apr-capa">'+mascote("alegre","bandeirinha",160)+'<div><p class="apr-k">Rota do Guia Mirim de '+NOME+'</p><h1>'+g.rota.map(id=>esc(CARD[id].ano)).join(" → ")+'</h1><p class="apr-q">Guia: '+esc(S.apelido||"")+(S.turma?', turma '+esc(S.turma):'')+'</p></div></div>';
   else if(i<=GUIA_N){ const c=CARD[g.rota[i-1]];
     body.innerHTML = '<p class="apr-k">'+esc(c.ano)+'</p><h1>'+esc(c.t)+'</h1>'
-      + '<p class="apr-abre">'+esc(guiaAbre(i-1,g.abre[i-1]))+'</p>'
+      + (ROTA ? '<div class="apr-esc">'+guiaLista(i-1)+'</div>' : '<p class="apr-abre">'+esc(guiaAbre(i-1,g.abre[i-1]))+'</p>')
       + '<div class="apr-doc"><b>Documento</b>'+esc(c.doc)+'</div>'
       + '<div class="apr-nao"><b>O que o documento não prova</b>'+esc(c.nao)+'</div>'; }
   else body.innerHTML = '<div class="apr-capa">'+seloGuia(150)+'<div><p class="apr-k">Fim da rota</p><h1>Perguntas da turma</h1><p class="apr-q">Uma boa pergunta para começar: o que estes documentos não provam?</p></div></div>';
@@ -1688,12 +1872,18 @@ function aprFechar(fim){
 }
 function guiaFim(){
   const g=guiaS(), primeira=!g.feito; g.feito=true; g.data=hojeExtenso(); save(); mark("guia_concluida");
+  if(ROTA && primeira) return say(ROTA.fala, ()=>guiaFeito(true));
+  guiaFeito(primeira);
+}
+/* depois da rota de três lados vêm as perguntas; o certificado fica guardado no álbum */
+function guiaSegue(){ if(ROTA && quizPending()) promptQuiz(); else if(!conviteDoFim(openBook)) openBook(); }
+function guiaFeito(primeira){
   SFX.item(); celebrate();
-  open('<div class="gm-feito">'+seloGuia(96)+'<div><h2>Guia Mirim de '+NOME+'</h2><p style="margin:4px 0 0">'+(primeira?'Carimbo final no álbum. ':'')+'Você montou e apresentou uma rota com documentos.</p></div></div>'
+  open('<div class="gm-feito">'+seloGuia(96)+'<div><h2>Guia Mirim de '+NOME+'</h2><p style="margin:4px 0 0">'+(primeira?'Carimbo final no álbum. ':'')+'Você montou e apresentou uma rota '+(ROTA ? 'com história, cultura e turismo' : 'com documentos')+'.</p></div></div>'
     + '<p class="small" style="margin:12px 0 0">O certificado leva o apelido e a turma, sem nome completo. Dá para imprimir agora ou depois, pelo álbum.</p>'
-    + '<div class="row"><button class="btn sec" id="gmCad">Voltar ao álbum</button><button class="btn" id="gmCert" data-focus>Ver o certificado</button></div>');
-  document.getElementById("gmCad").onclick=()=>{ close(); openBook(); };
-  document.getElementById("gmCert").onclick=()=>guiaCert(openBook);
+    + '<div class="row"><button class="btn sec" id="gmCad">'+(ROTA && quizPending() ? 'Ir para as perguntas' : 'Voltar ao álbum')+'</button><button class="btn" id="gmCert" data-focus>Ver o certificado</button></div>');
+  document.getElementById("gmCad").onclick=()=>{ close(); guiaSegue(); };
+  document.getElementById("gmCert").onclick=()=>guiaCert(guiaSegue);
 }
 
 /* ---------- certificado e ficha: impressão por #printArea, só o documento vai para o papel ---------- */
@@ -1706,9 +1896,9 @@ function imprimir(html, cls){
 function certHTML(){
   const g=guiaS();
   return '<div class="cert"><div class="cert-top">'+seloGuia(150)+'<div><p class="cert-k">'+TITULO+'</p><h1>Certificado de Guia Mirim de '+NOME+'</h1></div></div>'
-    + '<p class="cert-txt">Este certificado registra que</p><p class="cert-nome">'+esc(S.apelido||"")+'</p><p class="cert-txt">da turma <b>'+esc(S.turma||"")+'</b>, montou e apresentou uma rota com documentos sobre a história e o território de '+NOME+':</p>'
+    + '<p class="cert-txt">Este certificado registra que</p><p class="cert-nome">'+esc(S.apelido||"")+'</p><p class="cert-txt">da turma <b>'+esc(S.turma||"")+'</b>, montou e apresentou uma rota '+(ROTA ? 'sobre a história, a cultura e o turismo' : 'com documentos sobre a história e o território')+' de '+NOME+':</p>'
     + '<ol class="cert-rota">'+g.rota.map(id=>'<li><b>'+esc(CARD[id].ano)+'</b> · '+esc(CARD[id].t)+'</li>').join("")+'</ol>'
-    + '<p class="cert-txt">Em cada parada, a rota mostrou o documento que prova o fato e o que ele não prova.</p>'
+    + '<p class="cert-txt">'+(ROTA ? ROTA.cert : 'Em cada parada, a rota mostrou o documento que prova o fato e o que ele não prova.')+'</p>'
     + '<div class="cert-pe"><span>'+NOME+', '+esc(g.data||hojeExtenso())+'</span><span>Professor(a): ______________________</span></div>'
     + '<p class="cert-rod">Jogo educativo do CircuitoBR. O jogo não pede nome completo e guarda os dados só neste aparelho.</p></div>';
 }
@@ -1716,7 +1906,7 @@ function guiaCert(back){
   if(!guiaPronta()){ back && back(); return; }
   open('<div class="row" style="margin-top:0"><button class="btn sec" id="ctVolta">Voltar</button><button class="btn" id="ctImp" data-focus>Imprimir</button></div><div class="cert-prev" role="document" aria-label="Certificado, prévia da folha A4">'+certHTML()+'</div>', false, true);
   document.getElementById("ctVolta").onclick=()=>{ close(); back && back(); };
-  document.getElementById("ctImp").onclick=()=>imprimir(certHTML(), "pa-cert");
+  document.getElementById("ctImp").onclick=()=>imprimir(certHTML(), "pa-cert pa-a4");
   encaixaPrev(".cert-prev",".cert");
 }
 /* v8 V8: ficha do professor (componente FichaProfessor). Uma folha A4, 2 colunas, corpo 13,5 px, nada abaixo de 11 px,
@@ -1730,9 +1920,9 @@ function fichaHTML(){
     ["Importa para "+NOME,"Não liga à cidade.","Liga de forma geral.","Dá um motivo concreto de hoje."],
     ["Comunicação","Lê a tela, passa do tempo.","Fala para a turma, perde tempo ou volume.","Clara, olha a turma, fecha em 3 min."]];
   return '<div class="ficha"><div class="fi-top"><div><small>'+TITULO+' · Fundamental II</small><h1>FICHA DO PROFESSOR</h1></div><p class="fi-priv">O jogo não usa internet e guarda só apelido e código de turma, neste aparelho. Ninguém escreve texto livre.</p></div>'
-    + '<div class="fi-cols"><div><h2>Aula de 50 minutos</h2><table>'+tr("5 min","Pré-teste (abre sozinho). Sem gabarito.")+tr("30 min",FICHA.missoes)+tr("10 min","Conversa com as perguntas abaixo.")+tr("5 min","Pós-teste com 1 pergunta nova. Resultado = indicador da turma.")+'</table>'
+    + '<div class="fi-cols"><div><h2>Aula de 50 minutos</h2><table>'+tr("5 min","Pré-teste (abre sozinho). Sem gabarito.")+(FICHA.aula ? FICHA.aula.map(l=>tr(l[0],l[1])).join("") : tr("30 min",FICHA.missoes)+tr("10 min","Conversa com as perguntas abaixo.")+tr("5 min","Pós-teste com 1 pergunta nova. Resultado = indicador da turma."))+'</table>'
     + '<p style="margin-top:6px"><b>Em 2 aulas:</b> 1ª, pré-teste e jogo. 2ª, rubrica, 15 min de Guia Mirim, apresentações de 3 min e pós-teste.</p>'
-    + '<h2>Missão Guia Mirim</h2><p>Abre com 3 figurinhas no álbum. O aluno escolhe 3, ordena a rota, escolhe uma frase de abertura por parada e apresenta no modo projetor. No fim: carimbo e certificado com apelido e turma.</p>'
+    + '<h2>Missão Guia Mirim</h2><p>'+(FICHA.guia || 'Abre com 3 figurinhas no álbum. O aluno escolhe 3, ordena a rota, escolhe uma frase de abertura por parada e apresenta no modo projetor. No fim: carimbo e certificado com apelido e turma.')+'</p>'
     + '<h2>Perguntas para a conversa</h2><ul>'+FICHA.perguntas.map(q=>'<li>'+q+'</li>').join("")+'</ul>'
     + '<h2>Avisos de visita</h2><div class="fi-aviso">'+FICHA.avisos+'</div></div>'
     + '<div><h2>Rubrica da apresentação</h2><table class="fi-rub"><tr><th>Critério</th><th>Começando</th><th>Chegando lá</th><th>Pronto</th></tr>'+RUB.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join("")+'</tr>').join("")+'</table>'
@@ -1751,8 +1941,8 @@ function openFicha(back){
 function encaixaPrev(a,b){ const box=panel.querySelector(a), d=box&&box.querySelector(b); if(!d) return; d.style.zoom=""; const k=Math.min(1,(box.clientWidth-2)/d.offsetWidth); d.style.zoom=String(k); }
 /* linha do tempo: todos os anos ficam na régua; o card só aparece depois de entendido */
 function openLinha(){
-  const cs = CARDS.slice().sort((a,b)=>anoN(a)-anoN(b)), ok2 = CARDS.filter(c=>c.cap===CAP_DIVISAS && cardState(c.id)===2).length;
-  const enc = ok2>=3 ? '<div class="row" style="justify-content:flex-start"><button type="button" class="btn" id="encGo">Desafio do encaixe</button></div>' : '<p class="small">Entenda 3 cards do capítulo '+CAP_DIVISAS+' para liberar o desafio do encaixe.</p>';
+  const cs = VALEM.filter(anoN).sort((a,b)=>anoN(a)-anoN(b)), ok2 = CARDS.filter(c=>c.cap===CAP_DIVISAS && cardState(c.id)===2).length;
+  const enc = ok2>=3 ? '<div class="row" style="justify-content:flex-start"><button type="button" class="btn" id="encGo">Desafio do encaixe</button></div>' : !CAP_DIVISAS ? '' : '<p class="small">Entenda 3 cards do capítulo '+CAP_DIVISAS+' para liberar o desafio do encaixe.</p>';
   open(mascMini("pensativo","Linha do tempo","caderno")+'<p style="margin:8px 0 0">De '+esc(cs[0].ano)+' a '+esc(cs[cs.length-1].ano)+'. Cada card entendido entra no seu ano.</p>'
     +'<ol class="linha">'+cs.map(c=>{ const ok = cardState(c.id)===2;
       return '<li class="'+(ok?'':'vazio')+'"><span class="l-ano">'+esc(c.ano)+'</span><span class="l-t">'+(ok?esc(c.t):'Card ainda não entendido')+'</span><span class="l-cap">Capítulo '+c.cap+'</span></li>'; }).join("")+'</ol>'
@@ -1834,7 +2024,7 @@ function situation(cfg, done){
 function challenge(cfg, done){
   if(!vigente(cfg)){ done && done(); return; }
   const order = cfg.o.map((t,i)=>i).sort(()=>Math.random()-0.5);
-  open(mascMini("pensativo","Desafio")+'<p class="qtext">'+esc(cfg.q)+'</p><div class="opts">'+order.map(i=>'<button class="opt" data-i="'+i+'">'+esc(cfg.o[i])+'</button>').join("")+'</div><div id="fb" aria-live="polite"></div>');
+  open(mascMini("pensativo",cfg.tag||"Desafio")+(cfg.arte||"")+'<p class="qtext">'+esc(cfg.q)+'</p><div class="opts">'+order.map(i=>'<button class="opt" data-i="'+i+'">'+esc(cfg.o[i])+'</button>').join("")+'</div><div id="fb" aria-live="polite"></div>');
   panel.querySelectorAll(".opt").forEach(b=>b.onclick = ()=>{
     const i = +b.dataset.i;
     if(i===cfg.c){
@@ -1849,6 +2039,39 @@ function challenge(cfg, done){
     }
   });
 }
+/* separar frases em caixas: uma frase por vez. Arrasta até a caixa ou toca nela; no teclado, cada caixa é um botão.
+   Errar explica e a frase continua ali. cfg: { tag, q, caixas:[nome], frases:[[texto, caixa certa, explicação]], nome: como chamar cada uma (Frase) } */
+function caixas(cfg, done){
+  const ord = shuffled(cfg.frases.length), tem = cfg.caixas.map(()=>0), nome = cfg.nome||"Frase", un = nome.toLowerCase(); let i = 0;
+  const PAPEL = '<svg viewBox="0 0 16 18" width="16" height="18" aria-hidden="true"><path d="M2 1h8l4 4v12H2z" fill="#FFFFFF" stroke="#0A2E1E" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 8h6M5 11h6" stroke="#0A2E1E" stroke-width="1.4"/></svg>';
+  const rot = (c,k)=>esc(c)+": "+(tem[k]===1 ? "1 "+un : tem[k]+" "+un+"s");
+  const show = ()=>{
+    const [texto, certa, porque] = cfg.frases[ord[i]], ult = i===ord.length-1; let errou = false;
+    open(mascMini("pensativo",cfg.tag)+'<p class="qtext">'+esc(cfg.q)+'</p>'
+      +'<div class="cx-frase" id="cxF" tabindex="-1" data-focus><span class="cx-n">'+nome+' '+(i+1)+' de '+ord.length+'</span><p>'+esc(texto)+'</p></div>'
+      +'<div class="cx-caixas" role="group" aria-label="Caixas"'+(cfg.caixas.length===3?'':' style="grid-template-columns:repeat('+cfg.caixas.length+',1fr)"')+'>'+cfg.caixas.map((c,k)=>'<button type="button" class="cx" data-k="'+k+'" aria-label="'+rot(c,k)+'"><span class="cx-t">'+esc(c)+'</span><span class="cx-p" aria-hidden="true">'+PAPEL.repeat(tem[k])+'</span></button>').join("")+'</div>'
+      +'<div id="fb" aria-live="polite"></div>');
+    const F = document.getElementById("cxF"), fb = document.getElementById("fb"), cxs = [...panel.querySelectorAll(".cx")]; let g = null;
+    const poe = k=>{
+      if(k!==certa){ errou = true; SFX.erro(); cxs[k].classList.add("was-bad"); fb.innerHTML = '<div class="fb er"><b>Ainda não.</b>'+esc(porque)+' Tente outra caixa.</div>'; return; }
+      indHit("des", !errou); tem[k]++; SFX.item(); F.classList.add("guardada"); F.onpointerdown = null;
+      cxs.forEach(b=>{ b.disabled = true; b.classList.remove("was-bad"); }); cxs[k].classList.add("is-right"); cxs[k].setAttribute("aria-label", rot(cfg.caixas[k],k)); cxs[k].querySelector(".cx-p").innerHTML = PAPEL.repeat(tem[k]);
+      { const sv = panel.querySelector(".speaker.smin svg"); if(sv){ sv.outerHTML = mascote("alegre"); MASC_NOW = "alegre"; } }
+      if(ult) HOP_PEND = true;
+      fb.innerHTML = '<div class="fb ok"><b>Isso mesmo.</b>'+esc(porque)+'</div><div class="row"><button class="btn" id="nx">'+(ult?'Continuar':'Próxima '+un)+'</button></div>';
+      const nx = document.getElementById("nx"); nx.focus({preventScroll:true}); nx.scrollIntoView({block:"nearest"}); nx.onclick = ()=>{ i++; if(i<ord.length) show(); else { close(); done && done(); } };
+    };
+    cxs.forEach((b,k)=>b.onclick=()=>poe(k));
+    /* arrastar: a frase segue o dedo e a caixa debaixo dele acende */
+    const alvo = e=>cxs.findIndex(b=>{ const r = b.getBoundingClientRect(); return e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom; });
+    const solta = ()=>{ g = null; F.style.transform = ""; F.classList.remove("solta"); cxs.forEach(b=>b.classList.remove("alvo")); };
+    F.onpointerdown = e=>{ g = { x:e.clientX, y:e.clientY }; try{ F.setPointerCapture(e.pointerId); }catch(_){} F.classList.add("solta"); };
+    F.onpointermove = e=>{ if(!g) return; F.style.transform = "translate("+(e.clientX-g.x)+"px,"+(e.clientY-g.y)+"px)"; const k = alvo(e); cxs.forEach((b,j)=>b.classList.toggle("alvo", j===k)); };
+    F.onpointerup = e=>{ if(!g) return; const k = alvo(e); solta(); if(k>=0) poe(k); };
+    F.onpointercancel = solta;
+  };
+  show();
+}
 function stamp(n, done){
   S.stamps[n] = true; save(); setGoal(); SFX.item();
   const s = STAMPS[n];
@@ -1861,14 +2084,14 @@ function albAnel(cap){ const [n,t] = capCount(cap), r = 13, C = 2*Math.PI*r;
     +(n?'<circle class="pr" cx="17" cy="17" r="'+r+'" fill="none" stroke-width="4" stroke-dasharray="'+(C*n/t).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 17 17)" stroke-linecap="round"/>':'')+'</svg><b>'+cap+'</b></span>'; }
 function albMini(c){
   const st = cardState(c.id), num = CARD_NUM[c.id];
-  if(!st) return '<li class="mini vazia"><span class="q">'+num+'</span><p>'+esc(c.pista||"Continue explorando para achar.")+'</p></li>';
+  if(!st) return '<li class="mini vazia"><span class="q">'+num+'</span><p>'+esc(c.presa ? "Em pesquisa" : c.pista||"Continue explorando para achar.")+'</p></li>';
   return '<li><button type="button" class="mini cheia'+(st===1?' nova':'')+'" data-fig="'+c.id+'" aria-label="Figurinha '+num+', '+esc(c.ano)+', '+esc(c.ti)+(st===1?'. Nova: falta responder a pergunta.':'. Colada no álbum.')+'">'
     +'<span class="n">'+num+'</span><span class="arte">'+ART(c.id)+'</span><span class="tx"><span class="ano'+(String(c.ano).length>4?' longo':'')+'">'+esc(c.ano)+'</span><span class="tt">'+esc(c.ti)+'</span></span></button></li>';
 }
 function albPagina(cap){
   const cs = CARDS.filter(c=>c.cap===cap).sort((a,b)=>CARD_NUM[a.id]<CARD_NUM[b.id]?-1:1), [n,t] = capCount(cap), pct = Math.round(n/t*100);
   const secs = Object.keys(SEC_CAP).filter(k=>SEC_CAP[k]===cap && SECRET_INFO[k]).map(k=>{ const f = S.secrets && S.secrets[k];
-    return '<li class="mini vazia brilha">'+(f?'<span class="si">'+ico(k,34)+'</span><p><b>'+esc(SECRET_INFO[k][1])+'</b></p>':'<span class="q" aria-hidden="true">✦</span><p>Segredo. Ninguém sabe onde está.</p>')+'</li>'; }).join("");
+    return '<li class="mini vazia brilha">'+(f?'<span class="si">'+ico(k,34)+'</span><p><b>'+esc(SECRET_INFO[k][1])+'</b></p>':'<span class="q" aria-hidden="true">✦</span><p>'+(DICA_NO_ALBUM ? "Segredo. "+esc(SEC_DICA[k]) : "Segredo. Ninguém sabe onde está.")+'</p>')+'</li>'; }).join("");
   return '<div class="alb-pt"><h3 class="bc">CAP. '+cap+' · '+esc(CAPS[cap].t.toUpperCase())+'</h3><span class="alb-c">'+n+' de '+t+'</span></div>'
     +(capAberto(cap)?'':'<p class="alb-abre">'+esc(CAPS[cap].abre)+'</p>')
     +'<ul class="alb-grade">'+cs.map(albMini).join("")+secs+'</ul>'
@@ -1884,7 +2107,7 @@ function openBook(){
   const aba = c=>{ const [n,t] = capCount(c);
     return '<button type="button" role="tab" class="aba" id="aba'+c+'" data-cap="'+c+'" aria-controls="albPag" aria-selected="'+(c===ALB_CAP)+'" tabindex="'+(c===ALB_CAP?0:-1)+'" aria-label="Capítulo '+c+': '+esc(CAPS[c].t)+', '+n+' de '+t+'"'+(c===ALB_CAP?' data-focus':'')+'>'
       +'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+ALB_ICO[c]+'</svg>'+albAnel(c)+'<span class="lg">'+esc(CAPS[c].t)+'</span></button>'; };
-  open('<div class="alb"><div class="alb-cab">'+mascote("curioso","",52,true)+'<h2 class="bc">ÁLBUM DE <span class="serif">'+NOME+'</span></h2><span class="alb-tot">'+tot+' de '+CARDS.length+'</span>'
+  open('<div class="alb"><div class="alb-cab">'+mascote("curioso","",52,true)+'<h2 class="bc">ÁLBUM DE <span class="serif">'+NOME+'</span></h2><span class="alb-tot">'+tot+' de '+VALEM.length+'</span>'
     +'<button type="button" class="eng" id="engB" aria-label="Configurações">'+ENG_SVG+'</button><button type="button" class="eng" id="nx" aria-label="Fechar o álbum"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button></div>'
     +'<div class="alb-abas" role="tablist" aria-label="Capítulos do álbum">'+caps.map(aba).join("")+'</div>'
     +'<div class="alb-pag" role="tabpanel" id="albPag" aria-labelledby="aba'+ALB_CAP+'"></div></div>', false, true);
@@ -1919,10 +2142,10 @@ function openAjustes(back){
   const sw = (id, rot, on)=>'<div class="aj-it"><span id="'+id+'L">'+rot+'</span><button type="button" class="tg" role="switch" id="'+id+'" aria-checked="'+(!!on)+'" aria-labelledby="'+id+'L"></button></div>';
   const lk = (id, rot)=>'<button type="button" class="aj-it aj-lk" id="'+id+'"><span>'+rot+'</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
   open('<h2 class="bc">CONFIGURAÇÕES</h2><div class="aj">'
-    + sw("swSom","Som",S.som!==false) + sw("swTxg","Texto grande",S.txg) + sw("swProj","Modo projetor",S.proj) + sw("swVis","Visão de cima",VIEW!=="lateral")
+    + sw("swSom","Som",S.som!==false) + sw("swTxg","Texto grande",S.txg) + sw("swProj","Modo projetor",S.proj) + (SO_LATERAL ? '' : sw("swVis","Visão de cima",VIEW!=="lateral"))
     + (CHAPEU && S.hat ? sw("swHat",CHAPEU.nome,S.useHat) : '')
-    + ((playing && !inBase()) ? lk("baseGo","Ir para a base") : '')
-    + lk("avaT","Mudar quem explora") + (playing ? lk("tutAgain","Ver dicas de novo") : '') + lk("privB","Seus dados") + lk("fichaT","Para o professor")
+    + ((playing && !PASSEIO && !inBase()) ? lk("baseGo","Ir para a base") : '')
+    + lk("avaT","Mudar quem explora") + (playing && !PASSEIO ? lk("tutAgain","Ver dicas de novo") : '') + lk("privB","Seus dados") + (FICHA ? lk("fichaT","Para o professor") : '')
     + (TESTE ? lk("tcopy","Copiar dados do teste") : '')
     + '<div class="aj-it"><button type="button" class="aj-perigo" id="rst">Reiniciar o jogo</button></div></div>'
     + '<div class="row"><button class="btn" data-focus id="nx">'+(back?'Voltar':'Fechar')+'</button></div>');
@@ -1940,7 +2163,7 @@ function openAjustes(back){
   on("tutAgain", ()=>{ close(); tutStart(INICIO, true); });
   on("privB", ()=>{ close(); openPriv(me); });
   on("fichaT", ()=>{ close(); openFicha(me); });
-  on("rst", ()=>{ open('<h2>Reiniciar o jogo?</h2><p style="margin:8px 0 0">Você vai perder figurinhas, carimbos, itens, segredos e o progresso das missões. Não dá para desfazer.</p><div class="row"><button class="btn sec" id="rno" data-focus>Cancelar</button><button class="btn perigo" id="ryes">Reiniciar</button></div>'); document.getElementById("rno").onclick=()=>{ close(); me(); }; document.getElementById("ryes").onclick=()=>{ clearSave(); location.reload(); }; });
+  on("rst", ()=>{ if(outraPartida()){ close(); return recomeca(me); } open('<h2>Reiniciar o jogo?</h2><p style="margin:8px 0 0">Você vai perder figurinhas, carimbos, itens, segredos e o progresso das missões. Não dá para desfazer.</p><div class="row"><button class="btn sec" id="rno" data-focus>Cancelar</button><button class="btn perigo" id="ryes">Reiniciar</button></div>'); document.getElementById("rno").onclick=()=>{ close(); me(); }; document.getElementById("ryes").onclick=()=>{ clearSave(); location.reload(); }; });
   on("tcopy", ()=>{ const tc=document.getElementById("tcopy").firstChild;
     const txt=testText(), ok=()=>{ tc.textContent="Dados copiados"; };
     const fb=()=>{ try{ const a=document.createElement("textarea"); a.value=txt; a.setAttribute("readonly",""); a.style.position="fixed"; a.style.opacity="0"; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); ok(); }catch(e){ tc.textContent="Não foi possível copiar"; } };
@@ -1958,12 +2181,14 @@ function chooseMode(q){
 function advance(){ S.steps[S.scene]++; save(); setGoal(); }
 function runStep(i){ SFX.act(); tutEvent("mission"); passo(S.scene, i); }
 function faltaMis(m){ return PINS.filter(q=>q.m===m).flatMap(q=>q.extras||[]).filter(k=>ITEMS[k] && !hasItem(k)).length
-    + Object.values(PLACES).filter(p=>p.mission===m).flatMap(p=>p.hot).filter(h=>h.fala && !(S.secrets && S.secrets[h.fala])).length; }
+    + Object.values(PLACES).filter(p=>p.mission===m).flatMap(p=>p.hot).filter(h=>h.fala && !h.quieto && !(S.secrets && S.secrets[h.fala])).length; }
+/* quantas coisas sem marcador ainda faltam achar na missão */
+function ocultos(m){ return Object.values(PLACES).filter(p=>p.mission===m).flatMap(p=>p.hot).filter(h=>h.quieto && !achado(h)).length; }
 function sceneDone(){
   S.steps[S.scene] = STEPS.length; save(); setGoal();
   if(quizPending()){ goBase(); return; }
   const fx = faltaMis(S.scene);
-  open(mascFala("alegre", '<p>Bairro concluído! '+(fx ? 'Ainda tem coisa para descobrir por aqui. Quer explorar ou voltar à base?' : 'Quer explorar mais um pouco ou voltar à base?')+'</p>')+'<div class="row"><button class="btn sec" id="fica">Explorar aqui</button><button class="btn" id="vai" data-focus>Voltar à base</button></div>', true);
+  open(mascFala("alegre", '<p>'+FIM_CENA+' '+(OCULTO_FALA && ocultos(S.scene) ? (typeof OCULTO_FALA==="function" ? OCULTO_FALA() : OCULTO_FALA) : fx ? 'Ainda tem coisa para descobrir por aqui. Quer explorar ou voltar à base?' : 'Quer explorar mais um pouco ou voltar à base?')+'</p>')+'<div class="row">'+(OCULTO_FALA && ocultos(S.scene) ? '<button class="btn sec" id="vai">Voltar à base</button><button class="btn" id="fica" data-focus>Explorar aqui</button>' : '<button class="btn sec" id="fica">Explorar aqui</button><button class="btn" id="vai" data-focus>Voltar à base</button>')+'</div>', true);
   document.getElementById("fica").onclick=()=>{ close(); setGoal(); };
   document.getElementById("vai").onclick=()=>{ close(); goBase(); };
 }
@@ -1986,17 +2211,17 @@ function quiz(phase, done){
 function scoreOf(arr){ return arr.reduce((a,v,i)=>a+(v===QUIZ[i].c?1:0),0); }
 function result(){
   S.done = true; save(); locked = true;
-  const a = scoreOf(S.pre), b = scoreOf(S.post);
-  open('<div style="display:flex;gap:14px;align-items:center"><svg viewBox="0 0 96 96" width="84" height="84" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#1B7A3E"/><circle cx="48" cy="48" r="38" fill="none" stroke="#FFD700" stroke-width="3" stroke-dasharray="6 4"/>'+mascote("alegre","",0,true).replace('<svg ','<svg x="17" y="15" width="62" height="62" ')+'</svg><div><h2>Exploração de '+NOME+' completa</h2><p class="small" style="margin:4px 0 0">'+esc(S.apelido)+', turma '+esc(S.turma)+'</p></div></div>'
-   +'<h3 style="margin-top:16px">Indicador da turma</h3><p class="small" style="margin:4px 0 0">Quantas das '+QUIZ.length+' perguntas você acertou antes e depois de explorar. Não é nota: junto com os colegas, mostra o que a turma aprendeu.</p>'
-   +'<div class="score"><div><strong>'+a+'/'+QUIZ.length+'</strong>antes</div><div><strong>'+b+'/'+QUIZ.length+'</strong>depois</div></div>'
+  const a = S.pre.length ? scoreOf(S.pre) : null, b = scoreOf(S.post);
+  open('<div style="display:flex;gap:14px;align-items:center"><svg viewBox="0 0 96 96" width="84" height="84" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#1B7A3E"/><circle cx="48" cy="48" r="38" fill="none" stroke="#FFD700" stroke-width="3" stroke-dasharray="6 4"/>'+mascote("alegre","",0,true).replace('<svg ','<svg x="17" y="15" width="62" height="62" ')+'</svg><div><h2>'+(ROTA && !missoesFeitas() ? 'Guia Mirim de '+NOME : 'Exploração de '+NOME+' completa')+'</h2><p class="small" style="margin:4px 0 0">'+esc(S.apelido)+', turma '+esc(S.turma)+'</p></div></div>'
+   +'<h3 style="margin-top:16px">Indicador da turma</h3><p class="small" style="margin:4px 0 0">Quantas das '+QUIZ.length+' perguntas você acertou '+(a==null ? 'depois' : 'antes e depois')+' de explorar. Não é nota: junto com os colegas, mostra o que a turma aprendeu.</p>'
+   +'<div class="score">'+(a==null ? '' : '<div><strong>'+a+'/'+QUIZ.length+'</strong>antes</div>')+'<div><strong>'+b+'/'+QUIZ.length+'</strong>depois</div></div>'
    +(Number.isInteger(S.transf) ? '<div class="fb '+(S.transf===QUIZ_T.c?'ok':'er')+'" style="margin-top:0"><b>Pergunta nova: '+(S.transf===QUIZ_T.c?'você usou o que aprendeu.':'vale rever.')+'</b>'+esc(QUIZ_T.exp)+'</div>' : '')
    +'<h3 style="margin-top:18px">Agora é ver ao vivo</h3><p style="margin:4px 0 0">'+FIM.visita+'</p>'
    +'<div class="credits"><b>Fontes</b><br>'+FIM.fontes+'<br><br>Ícones: Twemoji, licença CC BY 4.0.<br><br>Desenvolvido por CircuitoBR.</div>'
    +'<h3 style="margin-top:18px">Para continuar explorando</h3><div class="opts">'+FIM.links.map(l=>'<a class="opt" href="'+l[0]+'" target="_blank" rel="noopener" style="text-decoration:none"><b>'+l[1]+'</b><br><span class="small">'+l[2]+'</span></a>').join("")+'</div>'
    +'<div class="row"><button class="btn sec" id="book2">Ver álbum</button><button class="btn sec" id="again">Jogar de novo</button><button class="btn" id="cexp" data-focus>Continuar explorando</button></div>');
   document.getElementById("cexp").onclick = ()=>{ close(); locked=false; goBase(); };
-  document.getElementById("again").onclick = ()=>{ clearSave(); location.reload(); };
+  document.getElementById("again").onclick = ()=>{ if(outraPartida()) return recomeca(result); clearSave(); location.reload(); };
   document.getElementById("book2").onclick = ()=>{ locked=false; close(); openBook(); const nx=document.getElementById("nx"); if(nx) nx.onclick = ()=>{ close(); result(); }; };
 }
 
@@ -2008,54 +2233,112 @@ function openPriv(back){
     + '<li><b>Onde fica:</b> só neste aparelho. O jogo não manda nada pela internet, nem para a escola, nem para o CircuitoBR.</li>'
     + '<li><b>O que o jogo não usa:</b> foto, câmera, microfone, localização, conversa com outras pessoas ou propaganda.</li>'
     + '<li><b>Ninguém vê o seu resultado</b> além de quem estiver com você neste aparelho. Não tem ranking.</li>'
-    + '<li><b>Para apagar tudo:</b> toque em “Começar de novo” na abertura ou em “Reiniciar o jogo” nas configurações do álbum.</li>'
+    + '<li><b>Para apagar tudo:</b> toque em “Começar de novo” na abertura ou em “Reiniciar o jogo” nas configurações do álbum.'+(VARIAS?' Se você jogou nas duas cidades, apague uma e depois a outra.':'')+'</li>'
     + '<li><b>Dúvidas?</b> Pergunte ao seu professor ou professora. Quem fez o jogo é o CircuitoBR.</li>'
     + '</ul>'
     + '<div class="row"><button class="btn" id="privOk" data-focus>Entendi</button></div>');
   document.getElementById("privOk").onclick=()=>{ close(); back && back(); };
 }
 /* ---------- início ---------- */
+const EXPLORE = "Explore a história das cidades e vire Guia Mirim.";
+const heroi = ()=>GERAL || TODAS ? '<div class="hero dupla">'+porMae(IDS).map(id=>mascDe(id,"neutro")).join("")+'<h1>Guia Mirim</h1></div>' : '<div class="hero">'+MASC_SVG+'<h1>'+TITULO+'</h1></div>';
+const linkFicha = ()=>GERAL ? ' Sou professor(a): ver a ficha de '+IDS.map(id=>'<button type="button" class="lk" data-ficha="'+id+'">'+esc(CIDADES[id].cartao.nome)+'</button>').join(" ou de ") : FICHA ? ' <button type="button" class="lk" id="profT">Sou professor(a): ver a ficha da aula</button>' : '';
 function levelScreen(){
-  open('<div class="start"><div class="hero">'+MASC_SVG+'<h1>'+TITULO+'</h1></div>'
+  open('<div class="start">'+heroi()
+   +(GERAL?'<p class="lead">'+EXPLORE+'</p>':'')
    +'<p class="lead" id="nvl">Escolha o seu nível para começar.</p>'
    +'<div class="niveis" role="group" aria-labelledby="nvl">'+Object.keys(NIVEIS).map(k=>{ const n=NIVEIS[k]; return '<button type="button" class="nv" data-n="'+k+'"'+(n.ativo?' data-focus':' aria-disabled="true"')+'><span class="vt">'+esc(n.rotulo)+'</span><span>'+esc(n.descricao)+'</span>'+(n.ativo?'':'<span class="soon">Em breve</span>')+'</button>'; }).join("")+'</div>'
-   +'<p class="small" style="margin:12px 0 0">Os códigos de turma são entregues pelo CircuitoBR às escolas participantes. <button type="button" class="lk" id="profT">Sou professor(a): ver a ficha da aula</button></p><p class="small" style="margin:4px 0 0"><button type="button" class="lk" id="privT">Seus dados no jogo</button></p></div>');
-  document.getElementById("profT").onclick=()=>openFicha(levelScreen);
+   +'<p class="small" style="margin:12px 0 0">Os códigos de turma são entregues pelo CircuitoBR às escolas participantes.'+linkFicha()+'</p><p class="small" style="margin:20px 0 6px"><button type="button" class="lk" id="privT">Seus dados no jogo</button></p></div>');
+  if(FICHA && !GERAL) document.getElementById("profT").onclick=()=>openFicha(levelScreen);
+  panel.querySelectorAll("[data-ficha]").forEach(b=>b.onclick=()=>{ if(b.dataset.ficha===MEU) openFicha(levelScreen); else location.href = endereco(["cidade="+b.dataset.ficha,"professor=1","abertura=1"]); });
   document.getElementById("privT").onclick=()=>openPriv(levelScreen);
   panel.querySelectorAll(".nv").forEach(b=>b.onclick=()=>{ const k=b.dataset.n; if(!NIVEIS[k].ativo) return; S.nivel=k; mark("nivel_escolhido", true); startScreen(false); });
 }
+/* quem já se identificou noutra cidade, neste aparelho, encontra turma e apelido preenchidos */
+let VEIO = null;
 function startScreen(saved){
-  open('<div class="start"><div class="hero">'+MASC_SVG+'<h1>'+TITULO+'</h1></div>'
-   +'<p class="lead">'+esc(CHAMADA)+'</p>'
+  open('<div class="start">'+heroi()
+   +'<p class="lead">'+esc(GERAL ? EXPLORE : CHAMADA)+'</p>'
    +(saved?'<div class="row" style="justify-content:flex-start"><button class="btn" id="cont" data-focus>Continuar de onde parei</button><button class="btn sec" id="restart">Começar de novo</button></div>':
-   '<label for="turma">Código da turma</label><input type="text" id="turma" maxlength="12" autocomplete="off" data-focus><div class="err" id="e1"></div>'
-   +'<label for="apelido">Apelido</label><input type="text" id="apelido" maxlength="20" autocomplete="off"><div class="help">Use um apelido, não o seu nome completo. <button type="button" class="lk" id="privT">Seus dados no jogo</button></div><div class="err" id="e2"></div>'
+   '<label for="turma">Código da turma</label><input type="text" id="turma" maxlength="12" autocomplete="off" aria-describedby="e1" data-focus><div class="err" id="e1" aria-live="polite"></div>'
+   +'<label for="apelido">Apelido</label><input type="text" id="apelido" maxlength="20" autocomplete="off" aria-describedby="apH e2"><div class="help" id="apH">Use um apelido, não o seu nome completo. <button type="button" class="lk" id="privT">Seus dados no jogo</button></div><div class="err" id="e2" aria-live="polite"></div>'
    +'<div class="row"><button class="btn" id="go">Continuar</button></div>')+'</div>');
   if(saved){
     document.getElementById("cont").onclick = ()=>{ close(); resume(); };
-    document.getElementById("restart").onclick = ()=>{ clearSave(); S = freshState(); levelScreen(); };
+    document.getElementById("restart").onclick = ()=>{ if(outraPartida()) return recomeca(()=>startScreen(true)); clearSave(); VEIO = null; S = freshState(); if(VARIAS && !POR_LINK) GERAL = true; titulo(); levelScreen(); };
     return;
   }
   const vwSel=()=> (panel.querySelector('input[name="vw"]:checked')||{}).value || "lateral";
   const t = document.getElementById("turma"), ap = document.getElementById("apelido");
+  if(VEIO){ t.value = VEIO.turma||""; ap.value = VEIO.apelido||""; }
   document.getElementById("privT").onclick=()=>{ const tv0=t.value, av0=ap.value; openPriv(()=>{ startScreen(false); document.getElementById("turma").value=tv0; document.getElementById("apelido").value=av0; }); };
-  t.oninput = ()=>{ document.getElementById("e1").textContent=""; };
-  ap.oninput = ()=>{ document.getElementById("e2").textContent=""; };
+  t.oninput = ()=>{ document.getElementById("e1").textContent=""; t.removeAttribute("aria-invalid"); };
+  ap.oninput = ()=>{ document.getElementById("e2").textContent=""; ap.removeAttribute("aria-invalid"); };
   document.getElementById("go").onclick = ()=>{
     const tv = t.value.trim(), av2 = ap.value.trim(); let ok = true;
-    if(!tv){ document.getElementById("e1").textContent="Digite o código da turma."; ok=false; }
-    if(!av2){ document.getElementById("e2").textContent="Digite um apelido."; ok=false; }
+    if(!tv){ document.getElementById("e1").textContent="Digite o código da turma."; t.setAttribute("aria-invalid","true"); ok=false; }
+    if(!av2){ document.getElementById("e2").textContent="Digite um apelido."; ap.setAttribute("aria-invalid","true"); ok=false; }
     if(!ok){ (tv?ap:t).focus(); return; }
     S.turma=tv; S.apelido=av2; const vw0=vwSel(); S.view=vw0; VIEW=vw0; save();
-    openMonta(()=>{ S.started=true; save(); mark("comecou"); intro(); });
+    openMonta(()=>{ if(GERAL){ mark("comecou"); return escolheCidade(); } S.started=true; save(); if(VARIAS) lembraCidade(MEU); mark("comecou"); intro(); });
   };
+}
+/* ---------- ligação entre as cidades: escolha no começo, convite no fim ---------- */
+const outraPartida = ()=>VARIAS && IDS.some(id=>id!==MEU && temPartida(id));
+const maesDe = id=>(CIDADES[id].cartao.mae||[]).filter(x=>IDS.includes(x)), filhasDe = id=>(CIDADES[id].cartao.filhas||[]).filter(x=>IDS.includes(x));
+/* da cidade-mãe para as filhas */
+function porMae(ids){ return ids.slice().sort((a,b)=>maesDe(a).length-maesDe(b).length); }
+const vizinhas = ()=>VARIAS ? maesDe(MEU).concat(filhasDe(MEU)) : [];
+const parentesco = id=>maesDe(id).length ? "a cidade-filha" : filhasDe(id).length ? "a cidade-mãe" : "";
+const cartaoCidade = (id, extra, fechada)=>{ const c = CIDADES[id].cartao; return '<button type="button" class="nv" data-cid="'+id+'"'+(fechada?' aria-disabled="true"':'')+'>'+mascDe(id,"neutro")+'<span class="vt">'+esc(c.nome)+'</span>'+(parentesco(id)?'<b>'+parentesco(id)+'</b>':'')+'<span>'+esc(c.frase)+'</span>'+(extra||'')+'</button>'; };
+const cartoes = extra=>{ const ids = porMae(IDS); return '<div class="cids" role="group" aria-labelledby="cidT">'+ids.map((id,i)=>{ const lig = i && CIDADES[id].cartao.ligacao; return (lig ? '<div class="cid-liga"><span>'+esc(lig)+'</span></div>' : '')+cartaoCidade(id, extra && extra(id)); }).join("")+'</div>'; };
+const ligaCartoes = ()=>panel.querySelectorAll("[data-cid]:not([aria-disabled])").forEach(b=>b.onclick=()=>irCidade(b.dataset.cid));
+function escolheCidade(){
+  open('<h2 id="cidT" tabindex="-1" data-focus>Por qual cidade começar?</h2>'+cartoes(), false, true);
+  /* a cidade desta página só emprestou o motor: a partida nasce na cidade escolhida */
+  try{ if(!temPartida(MEU)) localStorage.removeItem(KEY); }catch(e){}
+  ligaCartoes();
+}
+/* as cidades com jogo já terminaram: a abertura mostra os cartões com carimbo */
+function abreTodas(){
+  const carimbo = id=>'<span class="sr">Terminada</span><svg class="selo-c" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#1B7A3E"/><circle cx="48" cy="48" r="38" fill="none" stroke="#FFD700" stroke-width="5" stroke-dasharray="7 4"/><path d="M29 50l13 13 26-29" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  open('<div class="start">'+heroi()+'<p class="lead" id="cidT" tabindex="-1" data-focus style="outline:none">'+EXPLORE+'</p>'+cartoes(carimbo)+'<div class="row"><button class="btn sec" id="restart">Começar de novo</button></div></div>', false, true);
+  ligaCartoes();
+  document.getElementById("restart").onclick = ()=>recomeca(abreTodas);
+}
+/* convite na voz do personagem daqui; o Taperá e o Araçazinho só se encontram nesta passagem */
+const abertas = ()=>vizinhas().filter(id=>terminou(MEU) || temPartida(id));
+function convite(depois){
+  const ids = abertas(), mm = maesDe(MEU), ff = filhasDe(MEU), rot = id=>{ const m = mm.includes(id); return (m ? "Ir para a cidade-mãe" : "Ir para a cidade-filha")+((m?mm:ff).length>1 ? ": "+esc(CIDADES[id].cartao.nome) : ""); };
+  open(mascFala("alegre", '<p>'+esc((CIDADES[MEU].cartao.convites||{})[ids[0]])+'</p>')+'<div class="row"><button class="btn sec" id="ccFica">Continuar aqui</button>'+ids.map((id,i)=>'<button class="btn" data-ir="'+id+'"'+(i?'':' data-focus')+'>'+rot(id)+'</button>').join("")+'</div>', true);
+  document.getElementById("ccFica").onclick = ()=>{ close(); depois && depois(); };
+  panel.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>irCidade(b.dataset.ir));
+}
+/* no fim, o convite vem sozinho uma vez; depois fica no quadro da base */
+function conviteDoFim(depois){
+  if(S.convite || !terminou(MEU) || !vizinhas().some(id=>!terminou(id))) return false;
+  S.convite = true; save(); convite(depois); return true;
+}
+function outraCidade(back){
+  if(abertas().length) return convite(back);
+  open('<h2>Conhecer a outra cidade</h2><div class="cids">'+vizinhas().map(id=>cartaoCidade(id, '<span class="soon">Abre quando você terminar esta.</span>', true)).join("")+'</div><div class="row"><button class="btn" id="nx" data-focus>Voltar</button></div>');
+  document.getElementById("nx").onclick = ()=>{ close(); back && back(); };
+}
+/* começar de novo, quando há partida em mais de uma cidade: apaga só a escolhida */
+function recomeca(back){
+  open('<h2>Começar de novo</h2><p style="margin:8px 0 0">Qual cidade você quer começar de novo? A outra fica como está.</p><p class="small" style="margin:8px 0 0">Você vai perder figurinhas, carimbos, itens, segredos e o progresso das missões. Não dá para desfazer.</p><div class="opts">'+porMae(IDS).filter(temPartida).map(id=>'<button type="button" class="opt" data-rec="'+id+'">'+esc(CIDADES[id].cartao.nome)+'</button>').join("")+'</div><div class="row"><button class="btn sec" id="rno" data-focus>Cancelar</button></div>');
+  document.getElementById("rno").onclick = ()=>{ close(); back(); };
+  panel.querySelectorAll("[data-rec]").forEach(b=>b.onclick=()=>{ clearSave(b.dataset.rec); irCidade(b.dataset.rec); });
 }
 function switchView(v){
   S.view=v; save();
   if(v==="lateral"){ VIEW="lateral"; if(SC.id==="base"){ beginPlace("base"); return; } const m=S.scene||INICIO; const pid = S.lplace || (m===INICIO && S.steps[INICIO]>=1 ? "base" : placeForStep(m,S.steps[m])); beginPlace(pid); }
   else { VIEW="iso"; if(L.place==="base"){ goBase(); return; } beginMapIso(S.scene && SCENES[S.scene] ? S.scene : INICIO); }
 }
+/* com ROTA, as perguntas de antes vêm logo no começo; quem já tinha partida andando não responde a elas */
+const semComeco = ()=>!S.pre.length && Object.keys(S.steps).every(k=>!S.steps[k]);
 function intro(){
+  if(ROTA && QUIZ.length && semComeco()) return quiz("pre", intro);
   beginMap(INICIO); locked=true;
   say(ABERTURA, ()=>{ locked=false; tutStart(INICIO); });
 }
@@ -2085,10 +2368,13 @@ function resume(){
   setMapLabel();
   VIEW = S.view || "lateral";
   if(S.done){ if(VIEW==="lateral") beginPlace(S.lplace||"base"); else beginMapIso(S.scene||INICIO); return; }
-  const all = MISSION_SCENES.every(k=>S.steps[k]>=SCENES[k].steps.length);
+  if(PASSEIO){ beginPlace(S.lplace||FIRST_PLACE[INICIO]); return; }
+  if(ROTA && QUIZ.length && semComeco()){ intro(); return; }
+  if(emCurso && VIEW==="lateral" && S.lplace && emCurso() && emCurso()!==INICIO){ beginPlace(S.lplace); return; }
+  const all = MISSION_SCENES.length>0 && MISSION_SCENES.every(k=>S.steps[k]>=SCENES[k].steps.length);
   if(all){ goBase(); return; }
   if(S.steps[INICIO]<SCENES[INICIO].steps.length){ beginMap(INICIO); tutStart(INICIO); return; }
-  if(!S.pre.length){ beginMap(INICIO); quiz("pre", ()=>{ goBase(); setGoal(); }); return; }
+  if(QUIZ.length && !ROTA && !S.pre.length){ beginMap(INICIO); quiz("pre", ()=>{ goBase(); setGoal(); }); return; }
   if(VIEW==="lateral" && S.lplace){ beginPlace(S.lplace); return; }
   if(S.scene) beginMap(S.scene); else openCityMap();
 }
@@ -2111,7 +2397,7 @@ function giveItem(id, done){
 /* v8 V1: revelacao do item. 0 a 450 ms a figurinha sobe de costas; vira em 520 ms; 1000 ms brilhos, pulo e fala */
 const SELO_SVG = { doc:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13 M6.5 8.5h4 M6.5 11h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
   relato:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H7l-3 3v-3H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' };
-function seloHTML(g){ return g==="relato" ? '<span class="selo relato">'+SELO_SVG.relato+'Segundo moradores</span>' : '<span class="selo doc">'+SELO_SVG.doc+'Documento</span>'; }
+function seloHTML(g){ return g==="objeto" ? '<span class="selo objeto">Objeto do jogo</span>' : g==="relato" ? '<span class="selo relato">'+SELO_SVG.relato+'Segundo moradores</span>' : '<span class="selo doc">'+SELO_SVG.doc+'Documento</span>'; }
 const MALHA = '<svg class="fig__malha" viewBox="0 0 200 280" preserveAspectRatio="none" aria-hidden="true"><g stroke="#A9C7B4" stroke-width="1" fill="none"><path d="M0 40 L60 20 L120 50 L200 30"/><path d="M0 110 L50 90 L110 120 L200 95"/><path d="M0 190 L70 170 L130 200 L200 175"/><path d="M0 260 L60 240 L120 270 L200 250"/><path d="M40 0 L60 90 L50 180 L70 280"/><path d="M130 0 L120 100 L140 190 L125 280"/></g></svg>';
 function raiosSVG(){ let r=''; for(let i=0;i<14;i++){ const a=i*Math.PI/7, b=a+0.12; r+='<path d="M0 0 L'+(50*Math.cos(a)).toFixed(1)+' '+(50*Math.sin(a)).toFixed(1)+' L'+(50*Math.cos(b)).toFixed(1)+' '+(50*Math.sin(b)).toFixed(1)+'z"/>'; } return '<svg class="rv-raios" viewBox="-50 -50 100 100" aria-hidden="true">'+r+'</svg>'; }
 const BRILHO = (st,d)=>'<svg class="rv-br" style="'+st+';animation-delay:'+d+'s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8z"/></svg>';
@@ -2170,8 +2456,8 @@ function misSt(m){ return m.abrir ? m.st() : (S.steps[m.k]||0); }
 function misFeita(m){ return misSt(m)>=misTot(m); }
 function missoesFeitas(){ return MISSION_SCENES.every(k=>S.steps[k]>=SCENES[k].steps.length); }
 function missaoEst(m){
-  if(m.k==="guia") return guiaS().feito ? "feita" : (cardsAbertos().length>=GUIA_N ? "livre" : "tranc");
-  if(m.abrir && !m.livre()) return "tranc";
+  if(m.k==="guia") return guiaS().feito ? "feita" : (guiaAberta() ? "livre" : "tranc");
+  if(m.livre && !m.livre()) return "tranc";
   const t = misTot(m), st = misSt(m);
   if(st>=t) return "feita"; if(st>0) return "and";
   const prox = MISSOES.find(k=>(S.steps[k]||0)<SCENES[k].steps.length);
@@ -2198,7 +2484,7 @@ function openBoard(){
     + '<div class="mur-det" id="murDet" aria-live="polite"><p>Toque numa foto para ver a missão e ir até lá.</p></div>'
     + '<div class="mur-car"><span class="bc">Carimbos '+nc+' de '+STAMPS.length+'</span>'+STAMPS.map((st,i)=>'<span title="'+esc(S.stamps[i]?st.t:"Ainda não descoberto")+'">'+stampSVG(i+1,S.stamps[i])+'</span>').join("")+'</div>'
     + '<div class="mur-car"><span class="bc">Segredos '+ks.filter(k=>S.secrets&&S.secrets[k]).length+' de '+ks.length+'</span>'+ks.map(k=>{ const f = S.secrets && S.secrets[k]; return '<button type="button" class="seg" data-s="'+k+'" aria-label="'+esc(f?SECRET_INFO[k][1]:"Segredo ainda não achado")+'">'+(f?ico(k,48):stampSVG(0,false))+'</button>'; }).join("")+'</div>'
-    + '<div class="row"><button class="btn sec" id="exMapa">'+(hasItem(ITEM_MAPA)?"Mapa da região: visto":"Examinar o mapa da região")+'</button><button class="btn sec" id="toDesk">Mesa do observatório</button><button class="btn sec" id="toShelf">Estante</button><button class="btn" id="nx">Fechar</button></div>', false, true);
+    + '<div class="row">'+(REGIAO.length?'<button class="btn sec" id="exMapa">'+(hasItem(ITEM_MAPA)?"Mapa da região: visto":"Examinar o mapa da região")+'</button>':'')+'<button class="btn sec" id="toDesk">'+esc(MESA_NOME)+'</button><button class="btn sec" id="toShelf">Estante</button>'+(vizinhas().length?'<button class="btn sec" id="toCid">Conhecer a outra cidade</button>':'')+'<button class="btn" id="nx">Fechar</button></div>', false, true);
   const det = document.getElementById("murDet");
   panel.querySelectorAll(".pol").forEach(b=>b.onclick=()=>{
     const m = MURAL.find(x=>x.k===b.dataset.m), e = missaoEst(m);
@@ -2217,9 +2503,10 @@ function openBoard(){
     det.innerHTML = f ? '<h3 class="bc">'+esc(SECRET_INFO[k][1])+'</h3><p>'+esc(SECRET_INFO[k][2])+'</p>' : '<h3 class="bc">Segredo escondido</h3><p>Dica: '+esc(SEC_DICA[k])+'</p>';
     if(window.innerWidth<720) det.scrollIntoView({ block:"nearest", behavior: reduced?"auto":"smooth" }); });
   document.getElementById("nx").onclick=close;
-  document.getElementById("exMapa").onclick=()=>openRegiao(0, ()=>openBoard());
+  if(REGIAO.length) document.getElementById("exMapa").onclick=()=>openRegiao(0, ()=>openBoard());
   document.getElementById("toDesk").onclick=()=>{ close(); openDesk(); };
   document.getElementById("toShelf").onclick=()=>{ close(); openShelf(); };
+  if(vizinhas().length) document.getElementById("toCid").onclick=()=>{ close(); outraCidade(openBoard); };
   requestAnimationFrame(murFios);
   DISMISS = true; tutEvent("interact"); tutEvent("board"); boardTour();
 }
@@ -2248,6 +2535,8 @@ function travelTo(p){
 }
 const QUANTAS = ["nenhuma missão","a missão","as duas missões","as três missões","as quatro missões","as cinco missões","as seis missões","as sete missões","as oito missões"];
 function openDesk(){
+  if(MESA && quizPending()) return promptQuiz();
+  if(MESA){ MESA(); DISMISS = true; tutEvent("interact"); tutEvent("desk"); return; }
   const allMain = missoesFeitas() && PROPRIAS.every(misFeita), D = mesaDados();
   const ck = MISSOES.map(k=>MURAL.find(m=>m.k===k)).concat(PROPRIAS).map(m=>[m.t, misFeita(m)]);
   open('<h2 class="bc">MESA DO <span class="serif">observatório</span></h2>'
@@ -2291,13 +2580,20 @@ function openShelf(){
   document.getElementById("nx").onclick = close;
   DISMISS = true; tutEvent("interact"); tutEvent("shelf");
 }
-function quizPending(){ return !S.done && missoesFeitas() && PROPRIAS.every(misFeita); }
+function quizPending(){ return !PASSEIO && QUIZ.length>0 && !S.done && (ROTA ? !!(S.guia && S.guia.feito) : missoesFeitas()) && PROPRIAS.every(misFeita); }
 function promptQuiz(){
-  open(mascFala("alegre", '<p>Missões completas! Falta o quiz final, com as perguntas do começo. Leva poucos minutos.</p>')+'<div class="row"><button class="btn sec" id="later">Depois</button><button class="btn" id="qnow" data-focus>Fazer o quiz agora</button></div>', true);
+  open(mascFala("alegre", '<p>'+(ROTA ? (S.pre.length ? 'Rota pronta! Agora responda de novo às perguntas do começo, e a uma nova.' : 'Rota pronta! Agora responda a cinco perguntas, e a uma nova.') : 'Missões completas! Falta o quiz final, com as perguntas do começo. Leva poucos minutos.')+'</p>')+'<div class="row"><button class="btn sec" id="later">Depois</button><button class="btn" id="qnow" data-focus>Fazer o quiz agora</button></div>', true);
   document.getElementById("later").onclick=()=>{ close(); setGoal(); };
   document.getElementById("qnow").onclick=()=>{ close(); quiz("post", result); };
 }
-function goBase(){ if(VIEW==="lateral") beginPlace("base", PLACES.base.start); else { BASE_LAST=null; beginMapIso("base"); } if(quizPending()) promptQuiz(); }
+function goBase(){ if(VIEW==="lateral") beginPlace("base", PLACES.base.start); else { BASE_LAST=null; beginMapIso("base"); } if(quizPending()) promptQuiz(); else if(ROTA && ROTA.aberta() && !guiaS().feito && !guiaS().aviso) promptRota(); else conviteDoFim(setGoal); }
+/* o final abriu: o convite aparece uma vez, na volta à base. Depois ele fica no quadro */
+function promptRota(){
+  guiaS().aviso = true; save();
+  open(mascFala("alegre", '<p>'+ROTA.convite+'</p>')+'<div class="row"><button class="btn sec" id="later">Explorar mais</button><button class="btn" id="rtGo" data-focus>Montar a rota</button></div>', true);
+  document.getElementById("later").onclick=()=>{ close(); setGoal(); };
+  document.getElementById("rtGo").onclick=()=>{ close(); guiaIntro(); };
+}
 
 /* ================= TUTORIAL GUIADO, DICA, MARCADOR DE DESTINO E REGISTRO DE TESTE ================= */
 const FINE = !!(window.matchMedia && window.matchMedia("(pointer: fine)").matches);
@@ -2358,6 +2654,9 @@ const TIPS = {
   desk:{ say:"Toque na mesa para ver os números da cidade.", target:"desk" },
   shelf:{ say:"Na estante ficam os itens que você coletar.", target:"shelf", ok:true }
 };
+/* dica da cidade: só a frase, ou a frase e o que ela destaca; a frase pode depender do passo */
+for(const k in DICAS) Object.assign(TIPS[k], typeof DICAS[k]==="string" ? { say:DICAS[k] } : DICAS[k]);
+function dito(s){ return tq(typeof s.say==="function" ? s.say() : s.say); }
 const TUT = { cur:null, t0:0, fora:0, dist:0, hole:null, after:null, wait:null, tour:0, play0:0, at0:0, went:false, get on(){ return !!this.cur; } };
 function inBase(){ return VIEW==="lateral" ? L.place==="base" : SC.id==="base"; }
 function noInicio(){ return VIEW==="lateral" ? L.place===FIRST_PLACE[INICIO] : SC.id===INICIO; }
@@ -2373,7 +2672,7 @@ function tipShow(id, after){
   if(TUT.cur===id) return true;
   if(TUT.cur){ if(TUT.after){ if(after) after(); return false; } tipDone("trocada"); }
   TUT.cur=id; TUT.t0=performance.now(); TUT.after=after||null; TUT.wait=null; TUT.hole=null; TUT.tour=0;
-  const s = TIPS[id]; tutText.textContent = tq(s.say); tutOk.hidden = !s.ok; tutUnmark();
+  const s = TIPS[id]; tutText.textContent = dito(s); tutOk.hidden = !s.ok; tutUnmark();
   if(s.hl){ const e=document.querySelector(s.hl); if(e){ e.hidden=false; e.classList.add("tut-hl"); } }
   if(id==="objetivo") goalOpen(true);
   SFX.talk(); return true;
@@ -2387,12 +2686,13 @@ function tipDone(fim){
 function tutEnd(){ if(!TUT.cur) return; S.tipsOff=true; S.tutorialCentro=true; S.tutorial=true; save(); tipDone("pulou"); }
 /* nomes antigos mantidos para os pontos do jogo que disparam as dicas */
 function tutStart(kind, replay){
+  if(PASSEIO) return;
   if(replay){ S.tips={}; S.tipsOff=false; save(); if(TUT.cur) tipClear(); }
   TUT.play0=performance.now(); TUT.at0=0; TUT.went=false;
   if(kind==="base" && !replay) tipShow("board"); else tipShow(inBase() ? "board" : "objetivo");
 }
 function tutEvent(ev){
-  if(ev==="go"){ TUT.went=true; if(TUT.cur==="ir") tipDone(); return; }
+  if(ev==="go"){ TUT.went=true; if(TUT.cur==="ir" || (TUT.cur==="objetivo" && TIPS.objetivo.hl==="#goBtn")) tipDone(); return; }
   if(ev==="mission"){ if(TUT.cur==="interagir" || TUT.cur==="objetivo" || TUT.cur==="ir") tipDone(); else if(!tipSeen("interagir")) tipMark("interagir"); return; }
   if(ev==="book"){ if(TUT.cur==="caderno") tipDone(); return; }
   if(ev==="board" || ev==="desk"){ if(TUT.cur===ev) TUT.wait=ev; else if(ev==="desk" && !tipSeen("desk")) tipMark("desk"); return; }
@@ -2412,7 +2712,7 @@ function boardTour(){
   if(TUT.cur!=="board") return;
   const i = Math.min(TUT.tour||0, BOARD_TOUR.length-1), s = BOARD_TOUR[i], last = i===BOARD_TOUR.length-1;
   const c = document.createElement("div"); c.className="coach";
-  c.innerHTML = mascFala("neutro", '<p aria-live="polite">'+esc(tq(s.say))+'</p>', "apontando")+(last ? '' : '<div class="row"><button class="btn" id="coachNx" type="button">Continuar</button></div>');
+  c.innerHTML = mascFala("neutro", '<p aria-live="polite">'+esc(dito(s))+'</p>', "apontando")+(last ? '' : '<div class="row"><button class="btn" id="coachNx" type="button">Continuar</button></div>');
   panel.appendChild(c);
   const t = panel.querySelector(s.hl); if(t){ t.classList.add("tut-hl"); setTimeout(()=>{ if(t.isConnected) t.scrollIntoView({ block:"center" }); }, 80); }
   if(!last) document.getElementById("coachNx").onclick = ()=>{ TUT.tour=i+1; c.remove(); panel.querySelectorAll(".tut-hl").forEach(e=>e.classList.remove("tut-hl")); boardTour(); };
@@ -2436,13 +2736,13 @@ function tutTick(){
     if(!S.tipsOff){
       const am = atMission(); if(!am) TUT.at0=0; else if(!TUT.at0) TUT.at0=now;
       if(inBase()){
-        if(!TUT.cur){
+        if(!TUT.cur && !(VIEW==="lateral" && activeHot())){
           if(!tipSeen("board")) tipShow("board");
           else if(!tipSeen("desk") && !(ITEM_MESA && hasItem(ITEM_MESA)) && S.stamps.some(Boolean)) tipShow("desk");
           else if(!tipSeen("shelf") && (S.items||[]).length>=4) tipShow("shelf");
         }
       } else if(VIEW==="lateral" && am && now-TUT.at0>1500 && !tipSeen("interagir") && (!TUT.cur || (TIPS[TUT.cur].ok && !TUT.after))) tipShow("interagir");
-      else if(noInicio() && S.steps[INICIO]===0 && !TUT.cur && !tipSeen("ir") && !TUT.went && !am){ if(!TUT.play0) TUT.play0=now; if(now-TUT.play0>15000) tipShow("ir"); }
+      else if(!PASSEIO && noInicio() && S.steps[INICIO]===0 && !TUT.cur && !tipSeen("ir") && !TUT.went && !am){ if(!TUT.play0) TUT.play0=now; if(now-TUT.play0>15000) tipShow("ir"); }
     }
   }
   const vis = !!TUT.cur && playing && !ov.classList.contains("open");
@@ -2481,7 +2781,7 @@ function tutTarget(){
 /* objetivo em uma linha no celular: abre quando muda e ao toque, recolhe depois de 7 s */
 let GOAL_TXT = "", GOAL_T = 0;
 const goalEl = document.querySelector(".goal");
-function goalOpen(o){ clearTimeout(GOAL_T); goalEl.classList.toggle("min", !o); goalEl.setAttribute("aria-expanded", String(o)); if(o) GOAL_T = setTimeout(()=>goalOpen(TUT.cur==="objetivo"), 7000); }
+function goalOpen(o){ clearTimeout(GOAL_T); if(PASSEIO){ goalEl.classList.remove("min"); return; } goalEl.classList.toggle("min", !o); goalEl.setAttribute("aria-expanded", String(o)); if(o) GOAL_T = setTimeout(()=>goalOpen(TUT.cur==="objetivo"), 7000); }
 function goalChanged(t){ if(t===GOAL_TXT) return; GOAL_TXT=t; goalOpen(true); }
 goalEl.setAttribute("role","button"); goalEl.tabIndex = 0;
 goalEl.addEventListener("click", ()=>goalOpen(goalEl.classList.contains("min")));
@@ -2549,7 +2849,7 @@ function openRegiao(i, back){
   const svg = '<svg viewBox="0 0 '+G.vw+' '+G.vh+'" style="width:100%;height:auto;max-height:60vh;display:block" role="img" aria-label="Mapa com os limites dos municípios: '+esc(G.t)+'"><rect width="'+G.vw+'" height="'+G.vh+'" rx="10" fill="#EFE9DC"/>'
     + G.m.map(m=>'<path d="'+m.d+'" fill="'+(m.n===NOME?"#FFD700":"#EEF3EC")+'" stroke="#1B7A3E" stroke-width="1.4" stroke-linejoin="round"/>').join("") + num + '</svg>';
   const lista = '<ol style="margin:8px 0 0;padding-left:22px;columns:2;column-gap:18px;font-size:15px">'+G.m.map(m=>'<li>'+(m.n===NOME?'<b>'+NOME+'</b>':esc(m.n))+'</li>').join("")+'</ol>';
-  open('<div style="display:flex;align-items:center;justify-content:space-between;gap:14px"><div><div class="tag">Mapa da região: '+(i+1)+' de '+REGIAO.length+'</div><h2>'+esc(G.t)+'</h2><p class="small" style="margin:2px 0 8px">'+esc(G.s)+'. '+NOME+' aparece em amarelo.</p></div>'+(IMG[G.id]?'<img src="'+IMG[G.id]+'" alt="Logo: '+esc(G.t)+'" style="height:68px;width:auto;flex:0 0 auto">':'')+'</div><div class="boardgrid"><div>'+svg+'</div><div>'+lista+'<p class="small" style="margin:10px 0 0">Limites: malha municipal do IBGE. '+esc(G.f)+'</p></div></div>'
+  open('<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px"><div style="flex:1 1 180px"><div class="tag">Mapa da região: '+(i+1)+' de '+REGIAO.length+'</div><h2>'+esc(G.t)+'</h2><p class="small" style="margin:2px 0 8px">'+esc(G.s)+'. '+NOME+' aparece em amarelo.</p></div>'+(IMG[G.id]?'<img src="'+IMG[G.id]+'" alt="Logo: '+esc(G.t)+'" style="height:68px;width:auto;flex:0 0 auto">':'')+'</div><div class="boardgrid"><div>'+svg+'</div><div>'+lista+'<p class="small" style="margin:10px 0 0">Limites: malha municipal do IBGE. '+esc(G.f)+'</p></div></div>'
     +'<div class="row"><button class="btn sec" id="rgO">'+(i===0 ? "Ver "+o.art+" "+esc(o.t)+" ▶" : "◀ Ver "+o.art+" "+esc(o.t))+'</button><button class="btn" id="nx" data-focus>Fechar mapa</button></div>', false, true);
   DISMISS = true;
   document.getElementById("rgO").onclick = ()=>openRegiao((i+1)%REGIAO.length, back);
@@ -2569,16 +2869,23 @@ if(TESTE) window.__dbg = fn => { try{ return eval(fn); }catch(e){ return "ERRO "
 /* ================= VISÃO LATERAL ================= */
 let VIEW = "lateral";
 PLACES.base = { name:"Base de pesquisa", mission:INICIO, W:1300, start:1180, ground:()=>0, hot:[{x:300,base:"board",lb:"Quadro"},{x:710,base:"desk",lb:"Mesa do observatório"},{x:1035,base:"shelf",lb:"Estante"}] };
+Object.assign(PLACES.base, BASE);
 const GROUND_FRAC = 0.80;
 Object.values(PLACES).forEach(p=>{ p.hot = p.hot.filter(h=>!h.extra || ITEMS[h.extra]); });
 function placeForStep(m, st){ for(const id in PLACES){ const p=PLACES[id]; if(p.mission!==m) continue; if(p.hot.some(h=>h.step===st)) return id; } return FIRST_PLACE[m]; }
-function activeHot(){ const p=PLACES[L.place]; if(!p) return null; const st=S.steps[p.mission]; return p.hot.find(h=>h.step===st && h.step!=null && !h.egg) || null; }
+/* missão em andamento que não é a deste lugar; num lugar já concluído, quem manda é o que falta achar ali */
+function foco(){ const p = PLACES[L.place], c = emCurso && VIEW==="lateral" && p ? emCurso() : null; return c && c!==p.mission && (L.place==="base" || S.steps[p.mission]<SCENES[p.mission].steps.length) ? c : null; }
+function activeHot(){ const p=PLACES[L.place]; if(!p || foco()) return null; const st=S.steps[p.mission]; return p.hot.find(h=>h.step===st && h.step!=null && !h.egg) || null; }
+/* ponto quieto é um escondido: sem marcador e sem brilho. Some depois de achado */
+function achado(h){ return h.extra ? hasItem(h.extra) : !!(S.secrets && S.secrets[h.fala]); }
+function ocultoPerto(p, d){ return p.hot.find(h=>h.quieto && !achado(h) && Math.abs(h.x-L.x)<d) || null; }
 function nearHot(){
   const p=PLACES[L.place]; if(!p) return null;
   const a=activeHot(); if(a && Math.abs(L.x-a.x)<80) return a;
   const b=p.hot.find(h=>h.base && Math.abs(L.x-h.x)<90); if(b) return b;
   const x=p.hot.find(h=>h.extra && !hasItem(h.extra) && Math.abs(L.x-h.x)<80); if(x) return x;
-  const f=p.hot.find(h=>h.fala && Math.abs(L.x-h.x)<80); if(f) return f;
+  const v=p.hot.find(h=>h.vai && Math.abs(L.x-h.x)<60); if(v) return v;
+  const f=p.hot.find(h=>h.fala && !(h.quieto && achado(h)) && Math.abs(L.x-h.x)<80); if(f) return f;
   const e=p.hot.find(h=>h.egg); if(e && Math.abs(L.x-e.x)<90) return e;
   return null;
 }
@@ -2587,7 +2894,7 @@ function beginPlace(id, x){
   if(p.aPe && !S.posBy[p.mission]){ S.mode="walk"; S.posBy[p.mission]=[0,0]; }
   L.x = L.fx = (x!=null? x : (S.lx && S.lplace===id ? S.lx : p.start)); L.tx=null; L.cam=L.x; L.camY=p.ground(L.x)*0.85;
   S.lplace=id; S.lx=L.x; save();
-  playing=true; hud.hidden=false; pad.hidden=false; MARK=null; L.auto=0; TAP_OK_AT=performance.now()+300; setHint("Use ← → ou A e D, ou toque no chão. Perto de um ponto, aperte Interagir.");
+  playing=true; hud.hidden=false; pad.hidden=false; MARK=null; L.auto=0; TAP_OK_AT=performance.now()+300; setHint("Use ← → ou A e D, ou toque no chão."+(PASSEIO ? "" : " Perto de um ponto, aperte Interagir."));
   setGoal(); locked=false;
 }
 function interact(){
@@ -2596,6 +2903,7 @@ function interact(){
   const p=PLACES[L.place];
   if(h.egg){ offerEgg(); return; }
   if(h.base){ L.tx=null; SFX.act(); ({board:()=>openBoard(), desk:openDesk, shelf:openShelf})[h.base](); return; }
+  if(h.vai){ L.tx=null; SFX.act(); if(h.vai==="base") goBase(); else beginPlace(h.vai, h.vx); return; }
   if(h.extra){ L.tx=null;
     pegaExtra(h.extra); return; }
   if(h.fala){ L.tx=null; pegaExtra(h.fala); return; }
@@ -2619,9 +2927,11 @@ function updateL(dt){
 }
 function goActive(){
   const p=PLACES[L.place]; if(!p) return;
-  if(L.place==="base"){ const m=MISSION_SCENES.find(k=>S.steps[k]<SCENES[k].steps.length); if(m){ const pid=placeForStep(m,S.steps[m]); const h=PLACES[pid].hot.find(h=>h.step===S.steps[m]); beginPlace(pid, h?Math.max(60,h.x-200):null); const a=activeHot(); if(a){ L.tx=a.x; L.autoAct=!tutHold(); } } else { const o = pendenteNaBase(), k = o ? o.k : (!quizPending() && PROPRIAS.some(q=>q.livre() && !misFeita(q)) ? "board" : "desk"); L.tx = p.hot.find(h=>h.base===k).x; L.autoAct=!tutHold(); } return; }
-  const m=p.mission, st=S.steps[m];
-  if(st>=SCENES[m].steps.length){ goBase(); return; }
+  if(L.place==="base" && activeHot()){ L.tx=activeHot().x; L.autoAct=!tutHold(); return; }
+  if(L.place==="base"){ const m = emCurso ? emCurso() : (MISSION_SCENES.length ? MISSION_SCENES : MISSOES).find(k=>S.steps[k]<SCENES[k].steps.length); if(m){ const pid=placeForStep(m,S.steps[m]); const h=PLACES[pid].hot.find(h=>h.step===S.steps[m]); beginPlace(pid, h?Math.max(60,h.x-200):null); const a=activeHot(); if(a){ L.tx=a.x; L.autoAct=!tutHold(); } } else { const o = pendenteNaBase(), k = o ? o.k : (!quizPending() && PROPRIAS.some(q=>q.livre() && !misFeita(q)) ? "board" : "desk"); const h = p.hot.find(h=>(h.base||h.vai)===k); if(!h){ beginPlace(k); return; } L.tx = h.x; L.autoAct=!tutHold(); } return; }
+  const m = foco() || p.mission, st = S.steps[m];
+  /* missão feita: com parada visível por ver neste lugar, vai até ela antes de voltar à base */
+  if(st>=SCENES[m].steps.length){ const v = emCurso && p.hot.find(h=>h.fala && !h.quieto && !achado(h)); if(v){ L.tx=v.x; L.autoAct=!tutHold(); return; } goBase(); return; }
   const pid = placeForStep(m, st);
   if(pid!==L.place){ const h=PLACES[pid].hot.find(h=>h.step===st); beginPlace(pid, h? Math.max(60,h.x-200) : null); }
   const h=activeHot(); if(h){ L.tx=h.x; L.autoAct=!tutHold(); }
@@ -2683,10 +2993,12 @@ function drawBaseL(){
   /* mesa do observatório: tampo grosso, gaveteiro, monitor com gráfico, tablet, caneca, luminária e cadeira */
   rect(570,-136,300,14,M.madeira); rect(570,-122,300,6,tom(M.madeira,.76)); rect(586,-116,12,116,M["madeira-escura"]); rect(842,-116,12,116,M["madeira-escura"]);
   rect(760,-116,82,70,tom(M.madeira,.9)); rect(768,-104,66,24,M.madeira); rect(768,-74,66,22,M.madeira); el(801,-92,4,3,M.ouro); el(801,-63,4,3,M.ouro);
+  if(mesaL) mesaL(); else {
   rect(712,-150,16,14,M.chumbo); rect(700,-140,40,4,M.chumbo); rect(646,-246,148,100,M.grafite); rect(788,-246,6,100,tom(M.grafite,.8)); rect(654,-238,132,82,"#E3EFE5");
   for(const [bx,bh] of [[666,26],[690,46],[714,20],[738,58],[762,40]]) rect(bx,-162-bh,16,bh,"#1B7A3E"); ln(M.telha,2.5,664,-196,690,-212,714,-198,738,-228,770,-214);
   pg(M.grafite, 600,-136, 606,-166, 642,-166, 636,-136); rect(609,-163,30,24,M.ceu); rect(612,-158,14,3,M.branco); rect(612,-152,22,3,M.branco);
   rect(806,-158,18,22,M.branco); rect(806,-158,18,4,tom(M.branco,.84)); ctx.strokeStyle=M.branco; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(826,-147,6,-1.4,1.4); ctx.stroke(); rect(810,-152,10,3,M.telha);
+  }
   rect(846,-140,20,4,M.grafite); ln(M.grafite,4,856,-140,846,-196,866,-222); pg(M.ouro, 856,-228, 888,-214, 876,-200, 846,-214); el(872,-204,10,4,"rgba(255,215,0,.35)");
   rect(452,-104,90,10,M.pinho); rect(452,-174,12,74,M.pinho); rect(452,-174,12,6,tom(M.pinho,.8)); rect(460,-94,8,94,M.chumbo); rect(530,-94,8,94,M.chumbo); rect(450,-4,100,6,M.chumbo);
   /* estante: 3 prateleiras com os mesmos 9 lugares do painel */
@@ -2718,14 +3030,16 @@ function renderL(now){
   const g=p.ground;
   for(const a of (AMB_P[L.place]||[])) drawPerson(a.x,-g(a.x)+30,a.a,2.3,0);
   p.hot.forEach(h=>{ if(h.npc && S.steps[p.mission]<=h.step) drawPerson(h.x,-g(h.x)+30,h.npc,2.3,0); });
-  p.hot.forEach(h=>{ if(!(h.base || h.egg || (h.extra && !hasItem(h.extra)) || (h.fala && !(S.secrets && S.secrets[h.fala])))) return; const yy=-g(h.x)-(h.base?190:h.egg?250:120); circ(h.x,yy,15,"#FFFFFF"); ctx.strokeStyle="#1B7A3E"; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(h.x,yy,15,0,Math.PI*2); ctx.stroke(); ctx.fillStyle="#1B7A3E"; ctx.font="700 20px 'Bricolage Grotesque',Arial"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(h.base||h.egg?"i":"+",h.x,yy+1); if(h.lb){ const fs=Math.max(16,13/k); ctx.font="700 "+fs+"px 'Bricolage Grotesque',Arial"; const w=ctx.measureText(h.lb).width+16; rect(h.x-w/2,yy-30-fs,w,fs+10,"#FFFFFF"); ctx.fillStyle="#17231C"; ctx.fillText(h.lb,h.x,yy-25-fs/2); } });
+  const na=activeHot(); p.hot.forEach(h=>{ if(h.quieto || (h.vai && na && na.x===h.x) || !(h.base || h.vai || h.egg || (h.extra && !hasItem(h.extra)) || (h.fala && !(S.secrets && S.secrets[h.fala])))) return; const yy=-g(h.x)-(h.base||h.vai?190:h.egg?250:120); circ(h.x,yy,15,"#FFFFFF"); ctx.strokeStyle="#1B7A3E"; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(h.x,yy,15,0,Math.PI*2); ctx.stroke(); ctx.fillStyle="#1B7A3E"; ctx.font="700 20px 'Bricolage Grotesque',Arial"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(h.base||h.egg?"i":h.vai?"→":"+",h.x,yy+1); if(h.lb){ const fs=Math.max(16,13/k); ctx.font="700 "+fs+"px 'Bricolage Grotesque',Arial"; const w=ctx.measureText(h.lb).width+16; rect(h.x-w/2,yy-30-fs,w,fs+10,"#FFFFFF"); ctx.fillStyle="#17231C"; ctx.fillText(h.lb,h.x,yy-25-fs/2); } });
   if(L.place==="base" && quizPending()){ const b=reduced?0:Math.sin(now/260)*6, py=-250+b; ctx.fillStyle="#3C3F42"; ctx.beginPath(); ctx.moveTo(700,py+12); ctx.lineTo(710,py+30); ctx.lineTo(720,py+12); ctx.closePath(); ctx.fill(); circ(710,py,16,"#3C3F42"); circ(710,py,12,"#FFD700"); }
   const a=activeHot(); if(a){ const b = reduced?0:Math.sin(now/260)*6; const py=-g(a.x)-150+b; ctx.fillStyle="#3C3F42"; ctx.beginPath(); ctx.moveTo(a.x-10,py+12); ctx.lineTo(a.x,py+30); ctx.lineTo(a.x+10,py+12); ctx.closePath(); ctx.fill(); circ(a.x,py,16,"#3C3F42"); circ(a.x,py,12,"#FFD700");
+    /* porta que é o próximo passo: o nome dela fica em cima do pino */
+    if(a.lb){ const fs=Math.max(20,16/k); ctx.font="800 "+fs+"px 'Bricolage Grotesque',Arial"; const w=ctx.measureText(a.lb).width+22, y1=py-28-fs; ctx.textAlign="center"; ctx.textBaseline="middle"; rect(a.x-w/2-3,y1-3,w+6,fs+16,"#3C3F42"); rect(a.x-w/2,y1,w,fs+10,"#FFD700"); ctx.fillStyle="#17231C"; ctx.fillText(a.lb,a.x,y1+fs/2+6); }
     const sx = vw/2+(a.x-L.cam)*k; if(sx<24 || sx>vw-24){ const left = sx<24; ctx.save(); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.translate(left?30:vw-30, vh*LGF-110*k); if(left) ctx.scale(-1,1); const bb = reduced?0:Math.sin(now/220)*4; ctx.beginPath(); ctx.moveTo(16+bb,0); ctx.lineTo(-10+bb,-14); ctx.lineTo(-10+bb,14); ctx.closePath(); ctx.fillStyle="#FFD700"; ctx.fill(); ctx.lineWidth=3; ctx.lineJoin="round"; ctx.strokeStyle="#3C3F42"; ctx.stroke(); ctx.restore(); } }
   if(p.left && L.cam - vw/(2*k) < 260) arrowSign(40,-g(40),"← "+p.leftLabel,true);
   if(p.right && L.cam + vw/(2*k) > p.W-260) arrowSign(p.W-40,-g(p.W-40),p.rightLabel+" →",false);
   const riding = montado(), napping = cochilo();
-  const fyy=-g(L.fx)+30; if(napping){ /* desenhado depois do personagem */ } else drawMascL(L.fx, fyy, reduced?0:Math.sin(now/220)*3);
+  const fyy=-g(L.fx)+30; if(VOO && L.place!=="base") drawVoador(now, k); else if(napping){ /* desenhado depois do personagem */ } else drawMascL(L.fx, fyy, reduced?0:Math.sin(now/220)*3);
   if(!riding){ const bob = L.walk && !reduced ? Math.abs(Math.sin(L.walk/90))*-3 : 0; ctx.save(); ctx.translate(L.x,-g(L.x)+30); if(L.dir<0) ctx.scale(-1,1); drawPerson(0,0,playerFig({bike:S.mode==="bike" && !!p.bike, walk:L.walk||0, look:1}),2.3,bob); ctx.restore(); }
   if(napping){ SFX.snore(); const [nx,ny]=napping; drawMascL(nx, ny, reduced?0:Math.sin(now/700)*1.5, true); ctx.fillStyle="#17231C"; ctx.textAlign="center"; const zt=(now/600)%3; ctx.font="700 18px 'Bricolage Grotesque',Arial"; ctx.fillText("z",nx+24,ny-64-zt*4); ctx.font="700 24px 'Bricolage Grotesque',Arial"; ctx.fillText("z",nx+38,ny-84-zt*4); ctx.font="700 30px 'Bricolage Grotesque',Arial"; ctx.fillText("Z",nx+54,ny-108-zt*4); }
   drawMark(now, k);
@@ -2740,22 +3054,28 @@ cv.addEventListener("pointerdown", e=>{ if(VIEW!=="lateral" || locked || perform
   if((e.clientY-r.top) < vh*0.35) flashHint(tq("Toque no chão para andar."));
   L.tx=Math.max(10,Math.min(p.W-10,wx));
   /* tocar perto de qualquer ponto interativo leva ate ele e interage ao chegar */
-  const a=activeHot(); let best=null, bd=1e9;
-  for(const h of p.hot){ const tol = (h===a || h.base || h.egg) ? 90 : (h.extra && !hasItem(h.extra)) ? 80 : 0; if(!tol) continue; const d=Math.abs(L.tx-h.x); if(d<tol && d<bd){ best=h; bd=d; } }
+  const a=activeHot(), ty=((e.clientY-r.top)-vh*LGF)/k-(L.camY||0); let best=null, bd=1e9;
+  for(const h of p.hot){ const tol = (h===a || h.base || h.egg) ? 90 : h.quieto ? (achado(h) || Math.abs(ty-h.y)>45 ? 0 : 40) : h.vai ? 60 : (h.extra && !hasItem(h.extra)) ? 80 : 0; if(!tol) continue; const d=Math.abs(L.tx-h.x); if(d<tol && d<bd){ best=h; bd=d; } }
   L.autoAct = !!best; if(best) L.tx=best.x;
   markAt(L.tx, -p.ground(L.tx)+30); });
-window.addEventListener("keydown", e=>{ if(VIEW!=="lateral") return; if(["e","enter"," "].includes(e.key.toLowerCase()) && !locked && !actBtn.hidden){ e.preventDefault(); interact(); } });
+window.addEventListener("keydown", e=>{ if(VIEW!=="lateral") return; /* Enter num botão alcançado pelo Tab é do botão, mesmo perto de um ponto */ if(emCurso && e.key!=="e" && e.target.matches && e.target.matches("button:focus-visible") && e.target!==actBtn) return; if(["e","enter"," "].includes(e.key.toLowerCase()) && !locked && !actBtn.hidden){ e.preventDefault(); interact(); } });
 
-document.title = TITULO; cv.setAttribute("aria-label", "Mapa de "+NOME+". Toque ou clique no chão para andar; use as setas do teclado para andar um passo.");
+function titulo(){ document.title = GERAL || TODAS ? "Guia Mirim" : TITULO; }
+titulo(); cv.setAttribute("aria-label", "Mapa de "+NOME+". Toque ou clique no chão para andar; use as setas do teclado para andar um passo.");
 resize();
 requestAnimationFrame(frame);
 const saved = load(), comum = loadComum();
+if(!saved) VEIO = comum;
 /* a chave comum manda no que é do aluno; na primeira vez ela nasce do que já estava na partida, sem apagar nada */
 if(saved){ if(comum) Object.assign(saved, comum); S = saved; saveComum(); }
 S = saved || Object.assign(freshState(), comum); applyPrefs(); S = Object.assign(freshState(), loadComum());
-if(saved && (saved.started || saved.done)){ S = saved; if(saved.scene && SCENES[saved.scene]){ const id=saved.scene; loadScene(id); const pos=(saved.posBy&&saved.posBy[id])||SC.start; P.x=P.fx=pos[0]; P.y=P.fy=pos[1]; P.from=[P.x,P.y]; F.x=F.tx=P.x; F.y=F.ty=Math.min(H-1,P.y+1); } startScreen(true); } else { levelScreen(); }
+if(saved && (saved.started || saved.done)){ S = saved; if(saved.scene && SCENES[saved.scene]){ const id=saved.scene; loadScene(id); const pos=(saved.posBy&&saved.posBy[id])||SC.start; P.x=P.fx=pos[0]; P.y=P.fy=pos[1]; P.from=[P.x,P.y]; F.x=F.tx=P.x; F.y=F.ty=Math.min(H-1,P.y+1); } 
+  if(VARIAS && !TODAS) lembraCidade(MEU);
+  if(VEM){ close(); resume(); } else if(TODAS) abreTodas(); else startScreen(true); }
+else if(VEM && S.turma && S.apelido){ lembraCidade(MEU); S.started = true; save(); VIEW = S.view; intro(); }
+else { levelScreen(); }
 if(/[?&]folha=1(?:&|$)/.test(location.search)) mascFolha();
-if(/[?&]professor=1(?:&|$)/.test(location.search)) openFicha(()=>{ if(S.started) startScreen(true); else levelScreen(); });
+if(FICHA && /[?&]professor=1(?:&|$)/.test(location.search)) openFicha(()=>{ if(VARIAS && /[?&]abertura=1(?:&|$)/.test(location.search)) location.href = endereco(); else if(S.started) startScreen(true); else levelScreen(); });
 })();
 </script>
 </body>
