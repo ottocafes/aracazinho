@@ -774,6 +774,7 @@ input[type=text]{ width:100%; min-height:48px; border:2px solid var(--borda-camp
 <div id="printArea"></div>
 
 <script src="municipios/cajamar.js"></script>
+<script src="municipios/santana-de-parnaiba.js"></script>
 <script>
 (function(){
 "use strict";
@@ -910,7 +911,7 @@ const SEM = { QUIZ:[], QUIZ_T:null, CAPS:{}, CARDS:[], ART:texto, DADOS:{}, ALB_
   /* a sala da base pode ter outro arranjo (BASE), outra mesa (MESA abre no lugar do observatório) e outras dicas */
   BASE:null, MESA:null, MESA_NOME:"Mesa do observatório", DICAS:{}, FIM_CENA:"Bairro concluído!", DICA_NO_ALBUM:false,
   /* o que vai em cima da mesa, no lugar do computador; e como a cidade conta que há coisa escondida, sem marcador */
-  mesaL:null, OCULTO_META:null, OCULTO_FALA:"",
+  mesaL:null, OCULTO_META:null, OCULTO_FALA:"", SELO_RELATO:"Segundo moradores", RETOMADA:"3º e 4º ano entram como retomada.",
   /* quando o aluno escolhe a ordem das missões: devolve o id da que está em andamento, ou null */
   emCurso:null,
   /* final com rota de três lados (lados, lado de cada figurinha, escolhas por lugar e quando abre). Sem ROTA, o Guia Mirim segue com as frases de abertura */
@@ -921,7 +922,7 @@ const {
   FIG_ESTANTE, MONTAGEM, pendenteNaBase, mesaDados, SEC_CAP, SECRET_INFO, SEC_DICA, CHAPEU, CONTORNO, PINS, MAPA_CIDADE, REGIAO, IMG, openLogo,
   SCENES, OBJETOS, SOLIDOS_CIDADE, pisoIso, detalheIso, ordemIso, cenaIso, desenhaExtraIso, janelaBaseIso, logosBaseIso, logoIso, PLACES,
   FIRST_PLACE, AMB_P, GROUND_BOTTOM, drawPlace, sobreLugar, janelaBaseL, logosBaseL, logoL, runExtra, parado, entardecer, cochilo, chegadaIso,
-  offerEgg, montado, FICHA, BNCC, CARD_BNCC, FIM, BASE, MESA, MESA_NOME, DICAS, FIM_CENA, DICA_NO_ALBUM, mesaL, OCULTO_META, OCULTO_FALA, emCurso, ROTA
+  offerEgg, montado, FICHA, BNCC, CARD_BNCC, FIM, BASE, MESA, MESA_NOME, DICAS, FIM_CENA, DICA_NO_ALBUM, mesaL, OCULTO_META, OCULTO_FALA, SELO_RELATO, RETOMADA, emCurso, ROTA
 } = Object.assign(SEM, PACOTE(KIT));
 const MISSOES = [INICIO].concat(MISSION_SCENES);
 /* PASSEIO é o objetivo de uma cidade ainda sem missão: o aluno só anda pelo lugar, sem base, dicas de missão nem perguntas */
@@ -1928,7 +1929,7 @@ function fichaHTML(){
     + '<div><h2>Rubrica da apresentação</h2><table class="fi-rub"><tr><th>Critério</th><th>Começando</th><th>Chegando lá</th><th>Pronto</th></tr>'+RUB.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join("")+'</tr>').join("")+'</table>'
     + '<h2>Exemplo de "Pronto"</h2><div class="fi-anc">'+FICHA.exemplo+'</div>'
     + '<h2>BNCC (marque o que a aula cobriu)</h2><div class="fi-bncc">'+BNCC.map(k=>'<span'+(marc.has(k)?' class="on"':'')+'>'+k+'</span>').join("")+'</div>'
-    + '<p class="fi-nota">'+(rota.length?'Já marcadas pela rota de Guia Mirim deste aparelho. ':'')+'3º e 4º ano entram como retomada. Redação oficial de cada habilidade: BNCC, MEC.</p>'
+    + '<p class="fi-nota">'+(rota.length?'Já marcadas pela rota de Guia Mirim deste aparelho. ':'')+RETOMADA+' Redação oficial de cada habilidade: BNCC, MEC.</p>'
     + '<h2>Arquivo de fontes</h2><p>Cada figurinha tem, no jogo, a fonte completa (lei, data, acervo) no Arquivo, na estante da base. Use com a turma quando a pergunta for "como sabemos?".</p></div></div>'
     + '<div class="fi-pe"><span>'+TITULO+'</span><span>Versão 8 · 1 folha A4</span></div></div>';
 }
@@ -2397,7 +2398,7 @@ function giveItem(id, done){
 /* v8 V1: revelacao do item. 0 a 450 ms a figurinha sobe de costas; vira em 520 ms; 1000 ms brilhos, pulo e fala */
 const SELO_SVG = { doc:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13 M6.5 8.5h4 M6.5 11h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
   relato:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H7l-3 3v-3H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' };
-function seloHTML(g){ return g==="objeto" ? '<span class="selo objeto">Objeto do jogo</span>' : g==="relato" ? '<span class="selo relato">'+SELO_SVG.relato+'Segundo moradores</span>' : '<span class="selo doc">'+SELO_SVG.doc+'Documento</span>'; }
+function seloHTML(g){ return g==="objeto" ? '<span class="selo objeto">Objeto do jogo</span>' : g==="relato" ? '<span class="selo relato">'+SELO_SVG.relato+SELO_RELATO+'</span>' : '<span class="selo doc">'+SELO_SVG.doc+'Documento</span>'; }
 const MALHA = '<svg class="fig__malha" viewBox="0 0 200 280" preserveAspectRatio="none" aria-hidden="true"><g stroke="#A9C7B4" stroke-width="1" fill="none"><path d="M0 40 L60 20 L120 50 L200 30"/><path d="M0 110 L50 90 L110 120 L200 95"/><path d="M0 190 L70 170 L130 200 L200 175"/><path d="M0 260 L60 240 L120 270 L200 250"/><path d="M40 0 L60 90 L50 180 L70 280"/><path d="M130 0 L120 100 L140 190 L125 280"/></g></svg>';
 function raiosSVG(){ let r=''; for(let i=0;i<14;i++){ const a=i*Math.PI/7, b=a+0.12; r+='<path d="M0 0 L'+(50*Math.cos(a)).toFixed(1)+' '+(50*Math.sin(a)).toFixed(1)+' L'+(50*Math.cos(b)).toFixed(1)+' '+(50*Math.sin(b)).toFixed(1)+'z"/>'; } return '<svg class="rv-raios" viewBox="-50 -50 100 100" aria-hidden="true">'+r+'</svg>'; }
 const BRILHO = (st,d)=>'<svg class="rv-br" style="'+st+';animation-delay:'+d+'s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8z"/></svg>';

@@ -1414,5 +1414,5 @@ return {
 };
 /* o cartão de Cajamar na ligação entre as cidades; o motor lê sem abrir o pacote */
 window.MUNICIPIOS.cajamar.cartao = { nome:"Cajamar", chave:"aracazinho-cajamar-v6", mae:["santana-de-parnaiba"], filhas:[],
-  frase:"Os fornos de cal, o trem e o Morro da Placa.", ligacao:"Até 1958, era tudo um município só.",
-  convites:{} };
+  frase:"Os fornos de cal, o trem e o Morro da Placa.", ligacao:"Até 1958, as duas eram um município só.",
+  convites:{ "santana-de-parnaiba":"Sabia que Cajamar já foi parte de Santana de Parnaíba? Quer conhecer a cidade-mãe? O Taperá te espera lá." } };
