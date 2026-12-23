@@ -1314,6 +1314,8 @@ return {
 };
 };
 /* o cartão de Santana na ligação entre as cidades; o motor lê sem abrir o pacote */
-window.MUNICIPIOS["santana-de-parnaiba"].cartao = { nome:"Santana de Parnaíba", chave:"tapera-santana-de-parnaiba-v1", mae:[], filhas:["cajamar"],
+window.MUNICIPIOS["santana-de-parnaiba"].cartao = { nome:"Santana de Parnaíba", chave:"tapera-santana-de-parnaiba-v1", mae:[], filhas:["cajamar","pirapora-do-bom-jesus"],
   frase:"A vila antiga, o rio e a cachoeira que sumiu.",
-  convites:{ cajamar:"Santana tem filhas. Cajamar é uma delas, desde 1958. Quer voar até lá? O Araçazinho te mostra o caminho." } };
+  convites:{ cajamar:"Santana tem filhas. Cajamar é uma delas, desde 1958. Quer voar até lá? O Araçazinho te mostra o caminho.",
+    "pirapora-do-bom-jesus":"Os romeiros passavam por aqui para chegar a Pirapora. Quer ver onde o caminho termina?",
+    todas:"Santana tem duas filhas neste jogo: Cajamar e Pirapora. Qual você quer conhecer agora?" } };

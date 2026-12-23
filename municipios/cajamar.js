@@ -899,7 +899,7 @@ function runStepP(i){
               2:"Tijolo se faz com argila. Aqui a matéria-prima era o calcário." },
           ok:"Nos fornos, o calcário era aquecido em alta temperatura até virar cal. A exploração de calcário para obter cal marcou a região entre Caieiras e Cajamar.",
           src:"Fonte: Prefeitura de Cajamar, atrativos turísticos; Plano de Manejo do Parque Natural Municipal de Cajamar." },
-          ()=>stamp(3, ()=>say([["pensativo","Quem trabalhava em fornos assim? Num casamento de 1949, um morador do Vau Novo se disse forneiro."]], ()=>unlockCard("forneiro1949", sceneDone))));
+          ()=>stamp(3, ()=>say([["pensativo","Quem trabalhava em fornos assim? Num casamento de 1949, um morador do Vau Novo se disse forneiro."], ["alegre","Quer saber mais sobre estes fornos? A história continua em Pirapora."]], ()=>unlockCard("forneiro1949", sceneDone))));
       });
     }));
   } else if(i===6){
@@ -1413,6 +1413,8 @@ return {
 };
 };
 /* o cartão de Cajamar na ligação entre as cidades; o motor lê sem abrir o pacote */
-window.MUNICIPIOS.cajamar.cartao = { nome:"Cajamar", chave:"aracazinho-cajamar-v6", mae:["santana-de-parnaiba"], filhas:[],
-  frase:"Os fornos de cal, o trem e o Morro da Placa.", ligacao:"Até 1958, as duas eram um município só.",
-  convites:{ "santana-de-parnaiba":"Sabia que Cajamar já foi parte de Santana de Parnaíba? Quer conhecer a cidade-mãe? O Taperá te espera lá." } };
+window.MUNICIPIOS.cajamar.cartao = { nome:"Cajamar", chave:"aracazinho-cajamar-v6", mae:["santana-de-parnaiba"], filhas:[], irmas:["pirapora-do-bom-jesus"],
+  frase:"O trem da cal, o Boiódromo e o Morro da Placa.", ligacao:"Até 1958, as três eram um município só.",
+  convites:{ "santana-de-parnaiba":"Sabia que Cajamar já foi parte de Santana de Parnaíba? Quer conhecer a cidade-mãe? O Taperá te espera lá.",
+    "pirapora-do-bom-jesus":"Cajamar e Pirapora viraram município na mesma lei. Quer conhecer a cidade-irmã? O Pirá te espera lá.",
+    todas:"Cajamar tem uma cidade-mãe e uma cidade-irmã. Qual você quer conhecer agora?" } };
