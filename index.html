@@ -891,6 +891,26 @@ input[type=text]{ width:100%; min-height:48px; border:2px solid var(--borda-camp
 .gt .n, .gt .dorme .d{ display:none; } .gt .dorme .n{ display:block; } .gt-l{ display:flex; gap:18px; flex-wrap:wrap; font-weight:700; } .gt-l i{ display:inline-block; width:18px; height:18px; border-radius:5px; border:2px solid var(--mata-funda); vertical-align:-3px; margin-right:6px; background:var(--folha); } .gt-l .nt{ background:#1D3A6B; } .gt-r{ display:grid; grid-template-columns:104px 1fr; gap:10px; align-items:center; font-weight:800; line-height:1.15; } .gt-r .gt{ margin:3px 0; } .gt-r .gt > *{ min-height:46px; border-width:2px; } .gt-r .gt svg{ height:40px; }
 @media (max-width:599px), (max-height:480px){ .gt{ grid-template-columns:repeat(5,minmax(0,1fr)); } .gt > *{ min-height:56px; } .gt svg{ height:48px; } .gt-r{ grid-template-columns:78px 1fr; } .gt-r .gt{ grid-template-columns:repeat(10,minmax(0,1fr)); gap:2px; } .gt-r .gt > *{ min-height:32px; padding:0; } .gt-r .gt svg{ height:28px; } }
 .cmp.nova{ grid-template-columns:2fr 3fr; } .cmp.nova > div{ background:var(--folha); border-radius:var(--raio-md); padding:10px 14px; } .cmp.nova > .obs{ background:var(--mata-funda); color:var(--branco); } .cmp.nova b.g{ display:block; font:800 clamp(26px,3.4vw,40px)/1 var(--fonte); font-stretch:75%; text-transform:uppercase; } .cmp.nova .obs b.g{ color:var(--sol); } .cmp.nova svg{ max-height:96px; } .proj .cmp.nova b.g{ font-size:56px; }
+.cmp.nova.ps{ grid-template-columns:1fr 1.3fr; } .cmp.nova.ps > .voce{ background:var(--branco); border:3px dashed var(--pedra); padding:7px 11px; } .cmp.nova.ps:not(:has(.voce)){ grid-template-columns:1fr; } .ps-f{ font-size:14px; } .gt.gtm{ grid-template-columns:repeat(10,minmax(0,1fr)); gap:3px; margin:7px 0; } .gt.gtm > *{ min-height:42px; padding:0; border-width:2px; } .cmp .gt.gtm svg{ height:36px; margin:0; }
+@media (max-width:599px), (max-height:480px){ .cmp.nova.ps{ gap:6px; } .cmp.nova.ps > div{ padding:6px 8px; } .cmp.nova.ps b.g{ font-size:22px; } .cmp.nova.ps h3{ font-size:14px; } .cmp.nova.ps p{ font-size:14px; } .cmp.nova.ps .gt.gtm{ grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px; margin:4px 0; } .cmp.nova.ps .gt.gtm > *{ min-height:24px; } .cmp.nova.ps .gt.gtm svg{ height:22px; } }
+@media (max-height:480px) and (orientation:landscape){ .cmp.nova.ps .gt.gtm{ display:none; } .pal-f .cmp.nova.ps ~ .pal-l .pal-n{ font-size:14px; line-height:1.2; margin-top:3px; } .pal-f .cmp.nova.ps ~ .pal-l .ps-f{ font-size:12px; } .cmp.nova.ps{ grid-template-columns:1fr 1.7fr; } .cmp.nova.ps h3{ font-size:13px; } .cmp.nova.ps p{ font-size:13px; line-height:1.2; } }
+@media (max-width:599px){ .pal-f .cmp.nova.ps ~ .pal-l .pal-n{ line-height:1.25; } }
+/* tela final: capa, números, visita e fontes */
+.panel.fx-p{ padding:0; overflow:hidden; } .mesa-l:focus-visible{ outline:none; } .mesa-l:focus-visible i{ outline:4px solid var(--verde); outline-offset:3px; } .fx{ color:var(--tinta); } .fx-h{ position:relative; overflow:hidden; display:flex; align-items:center; gap:18px; padding:26px 28px 40px; background:var(--mata-funda); color:var(--branco); } .fx-sol{ position:absolute; left:-70px; top:50%; width:340px; height:340px; transform:translateY(-50%); border-radius:50%; background:repeating-conic-gradient(rgba(255,215,0,.26) 0 10deg,transparent 10deg 20deg); -webkit-mask:radial-gradient(circle,#000 20%,transparent 70%); mask:radial-gradient(circle,#000 20%,transparent 70%); }
+.fx-m{ position:relative; flex:0 0 132px; line-height:0; } .fx-m svg{ width:132px; height:132px; filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); } .fx-t{ position:relative; min-width:0; } .panel .fx-h h2{ color:var(--branco); font-size:clamp(34px,6.4vw,58px); line-height:.92; margin:2px 0 8px; } .panel .fx-h h2 .serif{ color:var(--sol); display:block; font-size:.92em; line-height:1; } .fx-s{ margin:0; font-weight:700; font-size:17px; } .fx-n{ margin:0; font-size:15px; color:var(--nevoa); }
+.fx-k{ list-style:none; display:flex; gap:10px; margin:-24px 24px 0; padding:0; position:relative; } .fx-k li{ flex:1; background:var(--sol); color:var(--mata-funda); border-radius:16px; padding:10px 8px; text-align:center; font-weight:700; font-size:15px; box-shadow:0 5px 0 #C9A800; } .fx-k b{ display:block; font:800 40px/1 var(--fonte); font-stretch:75%; }
+.fx section{ margin:26px 28px 0; } .fx h3{ font-size:28px; line-height:1; } .fx h3 .serif{ color:var(--verde); font-size:1.08em; } .fx-b{ display:grid; grid-template-columns:64px 1fr auto; align-items:center; gap:12px; margin-top:12px; font-weight:700; } .fx-bb{ display:flex; gap:6px; } .fx-bb i{ flex:1; height:22px; border-radius:7px; background:var(--linha); } .fx-b.an i.on{ background:var(--nevoa); } .fx-b.de i.on{ background:var(--verde); } .fx-b b{ font:800 30px/1 var(--fonte); min-width:52px; text-align:right; } .fx-b small{ font-size:16px; color:var(--pedra); } .fx-c .small{ margin:10px 0 0; color:var(--pedra); } .fx-c .fb{ margin-top:12px; }
+.fx-v{ display:flex; gap:16px; padding:18px; border-radius:18px; background:var(--folha); } .fx-v > span{ flex:0 0 52px; height:52px; border-radius:50%; background:var(--verde); color:var(--branco); display:grid; place-items:center; } .fx-v svg{ width:28px; height:28px; } .fx-v p{ margin:8px 0 0; }
+.fx-l{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 28px 0; } .fx-l a{ position:relative; display:block; padding:16px 46px 16px 16px; min-height:48px; border:3px solid var(--mata-funda); border-radius:16px; color:var(--mata-funda); text-decoration:none; background:var(--branco); } .fx-l a:hover{ background:var(--sol); } .fx-l b{ display:block; font-size:17px; line-height:1.15; } .fx-l span{ display:block; margin-top:4px; font-size:14px; color:var(--pedra); } .fx-l a:hover span{ color:var(--mata-funda); } .fx-l i{ position:absolute; right:16px; top:50%; transform:translateY(-50%); font:800 24px/1 var(--fonte); } .fx-r{ margin:20px 28px 0; }
+.panel .fx-f{ margin:30px 0 0; padding:28px; background:var(--mata-funda); color:var(--branco); } .fx-f h3{ color:var(--branco); font-size:32px; } .panel .fx-f h3 .serif{ color:var(--sol); } .fx-fp{ margin:8px 0 0; color:var(--nevoa); } .fx-g{ display:grid; grid-template-columns:1fr 1fr; gap:26px 30px; margin-top:20px; } .fx-gr h4{ display:flex; align-items:center; gap:8px; margin:0; padding-bottom:8px; border-bottom:2px solid var(--sol); color:var(--sol); font:800 17px/1.1 var(--fonte); } .fx-gr h4 svg{ width:22px; height:22px; flex:none; } .fx-gr ul{ list-style:none; margin:0; padding:0; } .fx-gr li{ padding:9px 0; border-bottom:1px solid rgba(255,255,255,.16); } .fx-gr li b{ display:block; font-size:15px; line-height:1.25; } .fx-gr li span{ display:block; font-size:14px; line-height:1.3; color:var(--nevoa); } .fx-cr{ margin:22px 0 0; font-size:13px; color:var(--nevoa); }
+@media (max-width:599px){ .fx-h{ padding:20px 18px 38px; gap:12px; } .fx-m{ flex-basis:92px; } .fx-m svg{ width:92px; height:92px; } .fx-k{ margin:-24px 14px 0; gap:8px; } .fx-k li{ font-size:13px; } .fx-k b{ font-size:32px; } .fx section{ margin:22px 18px 0; } .fx-l{ grid-template-columns:1fr; margin:14px 18px 0; } .fx-r{ margin:18px 18px 0; } .panel .fx-f{ margin-top:26px; padding:24px 18px; } .fx-g{ grid-template-columns:1fr; } .fx-v{ padding:14px; gap:12px; } .fx-v > span{ flex-basis:44px; height:44px; } }
+.mesa{ text-align:center; } .mesa h2{ margin:0; } .mesa .enc-p{ margin:2px 0 8px; font-size:17px; min-height:1.3em; } .mesa-m{ position:relative; max-width:620px; margin:0 auto; border:4px solid var(--mata-funda); border-radius:18px; overflow:hidden; line-height:0; } .mesa-m > svg{ width:100%; height:auto; display:block; }
+.mesa-l{ position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:2px; padding:0; min-width:64px; border:0; background:none; color:var(--mata-funda); font:800 14px/1.1 var(--fonte); cursor:pointer; } .mesa-l i{ width:54px; height:54px; border:3px dashed var(--mata-funda); border-radius:50%; background:rgba(255,255,255,.82); display:grid; place-items:center; transition:transform .15s; } .mesa-l i svg{ width:44px; height:44px; } .mesa-l span{ background:var(--branco); border-radius:8px; padding:3px 7px; max-width:112px; }
+.mesa-l:hover i, .mesa-l.perto i{ background:var(--sol); transform:scale(1.14); } .mesa-l.nao i{ opacity:.45; } .mesa-l.sim i{ background:var(--sol); border-style:solid; transform:scale(1.2); } .mesa-l.fora{ opacity:.55; }
+.mesa-os{ display:flex; justify-content:center; gap:10px; margin-top:12px; padding:10px; border-radius:16px; background:#C79A63; border-bottom:6px solid #8C6239; } .mesa-o{ flex:0 1 104px; min-width:0; min-height:84px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:6px 4px; border:3px solid transparent; border-radius:14px; background:var(--papel); color:var(--tinta); font:800 14px/1.1 var(--fonte); cursor:grab; touch-action:none; } .mesa-o svg{ width:52px; height:52px; pointer-events:none; } .mesa-o.on{ border-color:var(--mata-funda); background:var(--sol); } .mesa-o.indo{ position:relative; z-index:5; box-shadow:0 10px 22px rgba(10,46,30,.35); }
+.mesa-n{ margin:8px 0 0; font-size:13px; color:var(--suave,#4d5a52); } .mesa-f .qtext{ margin:12px 0 0; }
+@media (max-width:599px){ .mesa-m{ margin:0 -6px; } .mesa-l{ font-size:13px; } .mesa-l i{ width:48px; height:48px; } .mesa-l span{ max-width:92px; padding:2px 5px; } .mesa-os{ gap:6px; padding:8px 6px; } .mesa-o{ font-size:13px; } .mesa-o svg{ width:44px; height:44px; } }
+@media (max-height:480px) and (orientation:landscape){ .mesa{ display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:0 14px; align-items:start; } .mesa-m{ grid-column:1; grid-row:1 / span 3; width:100%; } .mesa-c, .mesa-os, .mesa-f, .mesa-n{ grid-column:2; } .mesa-os{ flex-wrap:wrap; margin-top:4px; padding:6px; gap:6px; } .mesa-o{ flex:0 1 74px; min-height:64px; } .mesa-o svg{ width:36px; height:36px; } .mesa h2{ font-size:22px; } .mesa .enc-p{ font-size:15px; } }
 .cmp{ display:grid; grid-template-columns:1fr 1fr; gap:14px; } .cmp > div{ min-width:0; } .cmp h3{ margin:0; font:800 17px/1.15 var(--fonte); } .cmp svg{ display:block; width:100%; height:auto; max-height:110px; margin:6px 0; } .cmp p{ font-size:16px; line-height:1.25; } .cmp + .pal-n{ margin-top:8px; font-size:14px; line-height:1.25; }
 @media (max-width:599px), (max-height:480px){ .cmp{ gap:10px; } .cmp h3{ font-size:16px; } .cmp svg{ max-height:74px; } } .proj .cmp h3, .proj .cmp p{ font-size:26px; } .proj .cmp svg{ max-height:200px; } .proj .cmp + .pal-n{ font-size:22px; }
 .vis-c{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; } .vis-c .pal-o{ max-width:none; } .vis-c small{ display:block; font-weight:500; font-size:15px; } .pal-o[disabled]{ opacity:.55; }
@@ -1058,7 +1078,7 @@ const KIT = {
   M, key, TW, TH, ctx, EH, reduced, L, P, HELD, SELO, panel, SFX, rng, grid, poly, circ, iso, flagBR, flagSP, el, tom, rect, drawPerson, playerFig,
   findSecret, say, giveItem, save, open, close, openBoard, openRegiao, unlockCard, mark, inBase, goBase, setGoal, quiz, tipShow, tutEvent, celebrate,
   mascMini, ico, esc, shuffled, challenge, advance, stamp, sceneDone, cardState, situation, modoOpts, avaPessoa, chooseMode, travelTo, openShelf,
-  palco, palLivre, palcoNovo, palcoFecha, palAceita, palPos, cena, aoLado, fundido, palpites:d=>palpites(d), olhares, anima, suave, sepia, encaixa:d=>encaixa(d), cabecaMasc:()=>cabecaMasc(), get PALCO(){ return PALCO; }, camAlvo, zoomBox, caixas, beginPlace, endereco:m=>endereco(m), guiaIntro, result, nuvem, nuvens, hillBand, arvore, palmeira, bloco, pg, flagMast, txt, ln, poste, copa, capim, mourao, eucaL, cil, hasItem,
+  palco, palLivre, palcoNovo, palcoFecha, palAceita, palPos, cena, aoLado, fundido, palpites:d=>palpites(d), olhares, anima, suave, sepia, encaixa:d=>encaixa(d), mesaMapa, cabecaMasc:()=>cabecaMasc(), get PALCO(){ return PALCO; }, camAlvo, zoomBox, caixas, beginPlace, endereco:m=>endereco(m), guiaIntro, result, nuvem, nuvens, hillBand, arvore, palmeira, bloco, pg, flagMast, txt, ln, poste, copa, capim, mourao, eucaL, cil, hasItem,
   /* só consulta: já existe partida nesta outra cidade? */
   jaJogou:id=>!!CIDADES[id] && temPartida(id),
   get SC(){ return SC; },
@@ -1287,7 +1307,7 @@ function drawPerson(cx,cy,a0,sc,bob,g){
   const look = a.look||0, cadeira = a.mob==="cadeira", sit = cadeira || a.sit;
   const hopY = (a.hop && HOP_T && now-HOP_T<440) ? -Math.sin(Math.PI*(now-HOP_T)/440)*8 : 0;
   g.save(); g.translate(cx,cy); g.scale(sc,sc);
-  g.fillStyle="rgba(23,35,28,.22)"; g.beginPath(); g.ellipse(cadeira?2:0,0,(cadeira?13:10)*bw,4,0,0,Math.PI*2); g.fill();
+  if(!a.semChao){ g.fillStyle="rgba(23,35,28,.22)"; g.beginPath(); g.ellipse(cadeira?2:0,0,(cadeira?13:10)*bw,4,0,0,Math.PI*2); g.fill(); }
   if(a.kid) g.scale(.74,.74);
   g.translate(0,hopY);
   const top = (sit?-32:-27)+bob, hy = top-13;        /* topo do tronco e centro da cabeça: cerca de 2,5 cabeças de altura */
@@ -1681,7 +1701,7 @@ window.addEventListener("keydown", e=>{
 }, true);
 function open(html, bottom, wide){
   if(!ov.classList.contains("open")) lastFocus = document.activeElement; DISMISS = false; L.auto = 0; RV_T.forEach(clearTimeout); RV_T=[]; ov.classList.remove("rv","rv-nasce");
-  panel.innerHTML = html; ritmo(!!panel.querySelector(".opt,.enc-v,.pq-op,input"), panel.textContent); { const m = /data-expr="(\w+)"/.exec(html); MASC_NOW = m ? m[1] : "neutro"; } panel.classList.toggle("wide", !!wide); panel.classList.remove("alb-p","aj-p","est-p","mt-p"); ov.classList.add("open"); ov.classList.toggle("bottom", !!bottom); locked = true; hint.hidden = true; if(typeof actBtn!=="undefined" && actBtn) actBtn.hidden = true;
+  panel.innerHTML = html; ritmo(!!panel.querySelector(".opt,.enc-v,.pq-op,input"), panel.textContent); { const m = /data-expr="(\w+)"/.exec(html); MASC_NOW = m ? m[1] : "neutro"; } panel.classList.toggle("wide", !!wide); panel.classList.remove("alb-p","aj-p","est-p","mt-p","mesa-p","fx-p"); ov.classList.add("open"); ov.classList.toggle("bottom", !!bottom); locked = true; hint.hidden = true; if(typeof actBtn!=="undefined" && actBtn) actBtn.hidden = true;
   ov.setAttribute("aria-label", nomeDaJanela());
   const f = panel.querySelector("[data-focus]") || panel.querySelector("button,input");
   ov.scrollTop = 0;
@@ -1712,8 +1732,20 @@ function palLivre(){
 }
 /* quem acompanha a pé fica ao lado, nunca atrás do personagem: do lado de trás, ou do outro se ali não couber */
 const mascAoLado = ()=>!(VOO && L.place!=="base") && !PULO;
+/* numa atividade, quem passeia pelo lugar continua ali; só dá licença quem está bem em cima do que o aluno usa, e aos poucos */
+function saiDaCena(x){ if(!(PALCO.on && PALCO.limpo)) return false; const g = PLACES[L.place].ground(x);
+  if((PALCO.alv||[]).some(o=>{ const ax = val(o.a.x), ay = val(o.a.y); return Math.abs(ax-x)<(o.a.w||0)/2+26 && ay+(o.a.h||0)/2>-g-70 && ay-(o.a.h||0)/2<-g+34; })) return true;
+  return (PALCO.evita ? PALCO.evita() : []).some(q=>x>q[0]-26 && x<q[2]+26 && q[3]>-g-70 && q[1]<-g+34); }
+const AMB_AL = {};
+function figurante(a, i, g, dt){ const k = L.place+i, alvo = saiDaCena(a.x) ? 0 : 1; let v = AMB_AL[k]==null ? alvo : AMB_AL[k]; v = reduced ? alvo : v+Math.max(-dt/260, Math.min(dt/260, alvo-v)); AMB_AL[k] = v; if(v<=.01) return; ctx.save(); ctx.globalAlpha *= v; drawPerson(a.x,-g(a.x)+30,a.a,2.3,0); ctx.restore(); }
+/* o lugar x tapa alguém, um objeto da atividade ou um ponto que o aluno ainda vai usar? */
+function tapa(x, r){ r = r||58; const p = PLACES[L.place]; if(!p) return false; const g = p.ground(x);
+  if((AMB_P[L.place]||[]).some(a=>Math.abs(a.x-x)<r && !saiDaCena(a.x))) return true;
+  if(!PALCO.on) return p.hot.some(h=>!h.quieto && Math.abs(h.x-x)<r && (h===activeHot() || ((h.fala || h.ao) && !achado(h))));
+  if((PALCO.alv||[]).some(o=>{ if(o.a.arrasta) return false; const ax = val(o.a.x), ay = val(o.a.y); return Math.abs(ax-x)<(o.a.w||0)/2+r*.62 && ay+(o.a.h||0)/2>-g-120; })) return true;
+  return (PALCO.evita ? PALCO.evita() : []).some(q=>x>q[0]-r*.62 && x<q[2]+r*.62 && q[3]>-g-110); }
 function mascLugar(){ const p = PLACES[L.place], d = L.dir||1, D = avaPessoa().mob==="cadeira" ? 88 : S.mode==="bike" && p.bike ? 104 : 74, l = [L.x-d*D, L.x+d*D], ok = x=>x>34 && x<p.W-34, f = PALCO.on && !PALCO.mundo && PALCO.foco, cabe = x=>!f || (x>=f.x0-10 && x<=f.x1+10);
-  const q = l.find(x=>ok(x) && cabe(x)); return q!=null ? q : l.find(ok)||l[0]; }
+  const q = l.find(x=>ok(x) && cabe(x) && !tapa(x,44)) || l.find(x=>ok(x) && cabe(x)); return q!=null ? q : l.find(ok)||l[0]; }
 let MASC_T = 0;
 function mascSegue(now){ const dt = Math.min(60,Math.max(0,now-MASC_T)); MASC_T = now; const a = mascLugar(); L.fx += (a-L.fx)*(reduced ? 1 : Math.min(1,dt/250)); }
 function camAlvo(c){
@@ -1776,12 +1808,15 @@ function elR(q){ const b = q.getBoundingClientRect(), a = appEl.getBoundingClien
 function cantoPasso(){ const h = canto && naCena() ? canto(L.place)||"" : ""; if(h){ const t = PALCO.on || hud.hidden ? "" : Math.round(hud.getBoundingClientRect().bottom-appEl.getBoundingClientRect().top+8)+"px"; if(cantoEl.style.top!==t) cantoEl.style.top = t; } if(h===CANTO_H) return; CANTO_H = h; cantoEl.innerHTML = h; cantoEl.hidden = !h; }
 /* atividade que só existe na cena de lado: quem joga na visão de cima entra nela e volta para a sua visão ao sair da missão */
 let EMPRESTA = false;
-/* dá um passo para o lado quando parou em cima de quem vai falar, e só então começa a conversa */
-function aoLado(x, fn, folga){ folga = folga||66; const d = L.x<=x ? -1 : 1, de = L.x, ate = x+d*folga; if(Math.abs(L.x-x)>=folga-12){ L.dir = -d; return fn(); } if(reduced){ L.x = ate; L.dir = -d; return fn(); }
+/* onde parar para falar com quem está em x. Quem já está ao lado fica onde está; quem parou em cima segue no sentido em que vinha: nunca anda para trás */
+function parada(x, folga){ const f = folga||66, W = PLACES[L.place].W; if(Math.abs(L.x-x)>=f*.66 && Math.abs(L.x-x)<=f+34) return L.x; const a = x+(Math.abs(L.x-x)<f*.66 ? (L.dir||1) : L.x<=x ? -1 : 1)*f; return a<20 || a>W-20 ? 2*x-a : a; }
+function aoLado(x, fn, folga){ folga = folga||66; const de = L.x, longe = Math.abs(de-x)>=folga*.66, ate = longe ? de : parada(x,folga), d = ate<=x ? -1 : 1; if(longe){ L.dir = -d; return fn(); } L.dir = ate>=de ? 1 : -1; if(reduced){ L.x = ate; L.dir = -d; return fn(); }
   locked = true; actBtn.hidden = true; const t0 = performance.now(); (function p(){ const t = Math.min(1,(performance.now()-t0)/220); L.x = de+(ate-de)*t; if(t<1) requestAnimationFrame(p); else { L.dir = -d; fn(); } })(); }
 /* quem vai falar com alguém para ao lado da pessoa, do lado de onde veio, sem passar por cima dela */
 const temGente = h=>!!(h.pessoa || h.gente || (AMB_P[L.place]||[]).some(a=>Math.abs(a.x-h.x)<30));
-function chegaAo(h, x){ x = x==null ? h.x : x; if(!temGente(h)) return x; const f = h.folga||66, d = Math.abs(L.x-x); if(d>=f-12 && d<=f+14) return L.x; const W = PLACES[L.place].W, a = x+(L.x<=x?-1:1)*f; return a<20 || a>W-20 ? 2*x-a : a; }
+function chegaAo(h, x){ if(x==null && h.para!=null) return Math.abs(L.x-h.para)<70 ? L.x : h.para; x = x==null ? h.x : x; return h.folga || temGente(h) ? parada(x, h.folga) : x; }
+/* quem só anda até um ponto do chão também não para em cima de ninguém */
+function semPisar(x){ const a = (AMB_P[L.place]||[]).find(q=>Math.abs(q.x-x)<44); if(!a) return x; const v = a.x+(L.x<=a.x?-1:1)*60; return v<20 || v>PLACES[L.place].W-20 ? x : v; }
 /* passagem de cena: a tela clareia, a cena troca no meio, e volta */
 let FUNDE = null;
 function fundido(meio, fim, cor){ if(reduced){ meio(); fim && fim(); return; } locked = true; FUNDE = { t:performance.now(), meio, fim, cor:cor||M.areia }; }
@@ -1917,7 +1952,7 @@ function drawVoador(now, k){
   if(Math.abs(dx)>6) VOO.dir = dx>0 ? 1 : -1;
   const pousou = q && Math.hypot(tx-VOO.x, ty-VOO.y)<4; if(pousou){ VOO.x=tx; VOO.y=ty; }
   /* perto de um escondido, olha para o lado dele; quem não vê a cena recebe o aviso em texto */
-  const esc1 = pousou && ocultoPerto(p, 260), olha = !!esc1;
+  const esc1 = pousou && (ocultoPerto(p, 260) || (!PALCO.on && VOO.parado>1200 && ocultoPerto(p, 1e4))) || null, olha = !!esc1;
   if(olha && VOO.viu!==esc1){ VOO.viu = esc1; document.getElementById("cenaSr").textContent = "O "+PERSONAGEM.nome+" olha para o lado."; } else if(!olha && VOO.viu){ VOO.viu = null; document.getElementById("cenaSr").textContent = ""; }
   if(!!q!==VOO.tinha){ VOO.tinha = !!q; SFX.asa(); }
   const dorme = pousou && !olha && !locked && VOO.parado>A.sono, e = dorme ? "dormindo" : (PALCO.on || ov.classList.contains("open")) ? MASC_NOW : pousou ? "neutro" : "alegre";
@@ -1933,7 +1968,9 @@ const PULO = PERSONAGEM.pula ? { lugar:null, x:0, y:0, dir:1, t:0, parado:0, viu
 if(PULO) for(const a of [["alegre","pulando"],["neutro","parado"],["neutro","no rio"],["dormindo","dormindo"],["neutro","olhando de lado"]]) mascCena(a[0],a[1]);
 function drawSaltador(now){ if(PULO.fora) return;
   const A = PERSONAGEM.pula, p = PLACES[L.place], g = p.ground, dt = Math.min(60, Math.max(0, now-PULO.t)); PULO.t = now;
-  const chao = x=>-g(x)+30, anda = !!L.walk && !locked, aoLado = ()=>{ const x = L.x-A.lado*L.dir; return x<30 || x>p.W-30 ? L.x+A.lado*L.dir : x; };
+  const chao = x=>-g(x)+30, anda = !!L.walk && !locked;
+  /* atrás de quem anda; parado, no primeiro lugar livre: não tapa pessoa, objeto nem ponto da missão */
+  const f0 = PALCO.on && !PALCO.mundo && PALCO.foco, cabe = x=>x>=30 && x<=p.W-30, aoLado = ()=>{ const l = [-1,1,-1.7,1.7,-2.4,2.4].map(k=>L.x+k*A.lado*L.dir); if(anda) return l.slice(0,2).find(cabe); const v = l.filter(x=>cabe(x) && (!f0 || (x>=f0.x0+20 && x<=f0.x1-20))); return v.find(x=>!tapa(x)) || l.slice(0,2).find(cabe); };
   if(PULO.lugar!==L.place || PULO.abre || Math.abs(L.x-PULO.x)>700){ PULO.lugar = L.place; PULO.salto = null; PULO.parado = 0; PULO.viu = null;
     const agua = !reduced && PULO.abre && p.entrada; PULO.abre = false; PULO.espera = agua ? A.entrada : 0;
     PULO.x = agua ? p.entrada[0] : aoLado(); PULO.y = agua ? p.entrada[1] : chao(PULO.x); }
@@ -1948,14 +1985,15 @@ function drawSaltador(now){ if(PULO.fora) return;
   else if(!PULO.salto && (alto || Math.abs(tx-PULO.x)>(anda ? 12 : 30))){
     const dur = alto ? A.dur*1.5 : A.dur, alvo = Math.max(30, Math.min(p.W-30, tx+(anda ? L.dir*0.32*dur : 0))), d = Math.max(-A.maior, Math.min(A.maior, alvo-PULO.x));
     PULO.salto = { x0:PULO.x, y0:PULO.y, x1:PULO.x+d, f:0, h:alto ? A.alto : A.altura, dur }; }
-  const q = PULO.salto;
+  /* parado há um instante, olha para o lado do escondido mais perto, mesmo longe */
+  const mira = esc1 || (!PALCO.on && PULO.parado>1200 ? ocultoPerto(p, 1e4) : null), q = PULO.salto;
   if(q){ q.f = Math.min(1, q.f+dt/q.dur); PULO.x = q.x0+(q.x1-q.x0)*q.f; const y1 = chao(q.x1); PULO.y = q.y0+(y1-q.y0)*q.f-Math.sin(Math.PI*q.f)*q.h;
     if(Math.abs(q.x1-q.x0)>4) PULO.dir = q.x1>q.x0 ? 1 : -1; if(q.f>=1){ PULO.x = q.x1; PULO.y = y1; PULO.salto = null; } }
-  const rio = PULO.espera>0, dorme = !q && !rio && !esc1 && !locked && PULO.parado>A.sono;
-  const e = dorme ? "dormindo" : (PALCO.on || ov.classList.contains("open")) ? MASC_NOW : q ? "alegre" : "neutro", pose = rio ? "no rio" : q ? "pulando" : esc1 ? "olhando de lado" : dorme ? "dormindo" : "parado";
+  const rio = PULO.espera>0, dorme = !q && !rio && !mira && !locked && PULO.parado>A.sono;
+  const e = dorme ? "dormindo" : (PALCO.on || ov.classList.contains("open")) ? MASC_NOW : q ? "alegre" : "neutro", pose = rio ? "no rio" : q ? "pulando" : mira ? "olhando de lado" : dorme ? "dormindo" : "parado";
   const im = mascCena(e, pose), [bx,by,bw,bh,px,py] = A.caixa; if(!im.complete || !im.naturalWidth) return;
   if(!rio){ const c = q ? 1-.45*Math.min(1,(chao(PULO.x)-PULO.y)/A.alto) : 1; el(PULO.x, chao(PULO.x)+2, 21*c, 6*c, "rgba(10,46,30,.2)"); }
-  ctx.save(); ctx.translate(PULO.x, PULO.y); if(q) ctx.rotate(PULO.dir*.22*Math.cos(Math.PI*q.f)); if(pose==="olhando de lado" && esc1.x<PULO.x) ctx.scale(-1,1);
+  ctx.save(); ctx.translate(PULO.x, PULO.y); if(q) ctx.rotate(PULO.dir*.22*Math.cos(Math.PI*q.f)); if(pose==="olhando de lado" && mira.x<PULO.x) ctx.scale(-1,1);
   ctx.drawImage(im, (bx-px)*A.escala, (by-py)*A.escala, bw*A.escala, bh*A.escala); ctx.restore(); L.masc = [PULO.x, PULO.y-94];
 }
 let MASC_NOW = "neutro";
@@ -2147,12 +2185,12 @@ function nasce(de){ const f = document.getElementById("rvFig"); if(!f || !ov.cla
 function guardaVoando(){ const f = document.getElementById("rvFig"), a = f && f.querySelector(".fig__arte"); if(!a || reduced) return; const r = elR(f), h = document.createElement("div"); h.className = "voa-fig"; h.setAttribute("aria-hidden","true"); h.innerHTML = a.innerHTML; const w = Math.min(150,r[2]-r[0]), x = (r[0]+r[2]-w)/2, y = (r[1]+r[3])/2-w*.4; h.style.cssText = "left:"+x+"px;top:"+y+"px;width:"+w+"px;height:"+w*.8+"px"; appEl.appendChild(h);
   requestAnimationFrame(()=>voa(h, [x,y,x+w,y+w*.8], caiFora(), 560, ()=>{ h.remove(); albumPula(); })); }
 /* puxa um cartão com o dedo ou o mouse até um dos lugares; soltar em cima vale como tocar no lugar */
-function arrastaFig(fig, onde){ if(!fig) return; let de = null, em = null; fig.classList.add("puxa");
+function arrastaFig(fig, onde){ if(!fig) return; let de = null, em = null, foi = false; fig.classList.add("puxa");
   const perto = e=>{ let m = null, d0 = 1e9; panel.querySelectorAll(onde).forEach(b=>{ const r = b.getBoundingClientRect(), dx = Math.max(r.left-e.clientX,0,e.clientX-r.right), dy = Math.max(r.top-e.clientY,0,e.clientY-r.bottom), d = Math.hypot(dx,dy); if(d<d0){ d0 = d; m = b; } }); return d0<34 ? m : null; };
   const marca = b=>{ if(b===em) return; if(em) em.classList.remove("perto"); em = b; if(em) em.classList.add("perto"); };
-  fig.onpointerdown = e=>{ if(e.button) return; de = [e.clientX,e.clientY]; try{ fig.setPointerCapture(e.pointerId); }catch(_){} fig.classList.add("indo"); e.preventDefault(); };
-  fig.onpointermove = e=>{ if(!de) return; fig.style.transform = "translate("+(e.clientX-de[0])+"px,"+(e.clientY-de[1])+"px) rotate(-2deg)"; marca(perto(e)); };
-  const solta = (e,vale)=>{ if(!de) return; de = null; const b = vale && perto(e); marca(null); fig.classList.remove("indo"); fig.style.transform = ""; if(b) b.click(); };
+  fig.onpointerdown = e=>{ if(e.button) return; foi = false; de = [e.clientX,e.clientY]; try{ fig.setPointerCapture(e.pointerId); }catch(_){} fig.classList.add("indo"); e.preventDefault(); };
+  fig.onpointermove = e=>{ if(!de) return; if(Math.hypot(e.clientX-de[0],e.clientY-de[1])>8) foi = true; fig.style.transform = "translate("+(e.clientX-de[0])+"px,"+(e.clientY-de[1])+"px) rotate(-2deg)"; marca(perto(e)); };
+  const solta = (e,vale)=>{ if(!de) return; de = null; const b = vale && foi && perto(e); marca(null); fig.classList.remove("indo"); fig.style.transform = ""; if(b) b.click(); };
   fig.onpointerup = e=>solta(e,true); fig.onpointercancel = e=>solta(e,false); }
 /* fim da missão: o aluno encaixa na linha do tempo as figurinhas que ganhou e responde uma pergunta só */
 function encaixa(done){
@@ -2175,6 +2213,24 @@ function encaixa(done){
       else { SFX.erro(); b.classList.add("errou"); b.disabled = true; document.getElementById("encM").textContent = (perg.w&&perg.w[k])||"Olhe de novo a figurinha."; } });
     const f = panel.querySelector(".pq-op"); if(f) f.focus({ preventScroll:true }); };
   passo1();
+}
+/* a mesa da base: cada objeto veio de um lugar da cidade. O aluno pega o que quiser e leva até o lugar dele no mapa; isso abre a missão daquele lugar.
+   o: { t, mapa (SVG 360x220), lugares:[{k,n,x,y}], objs:[{k,n,svg,certo,ok,dica}] }; certo é a lista de lugares que valem */
+function mesaMapa(o, fim){
+  let sel = o.objs.length===1 ? o.objs[0].k : null; const erros = {}, Ob = k=>o.objs.find(q=>q.k===k);
+  const tela = (msg, posto)=>{ const f = posto && Ob(posto.o);
+    open('<div class="mesa"><div class="mesa-c"><h2 class="bc">DE ONDE <span class="serif">veio?</span></h2><p class="enc-p" aria-live="polite">'+(msg||(sel ? "Leve até o lugar dele no mapa." : "Pegue um objeto e leve até o lugar dele no mapa."))+'</p></div>'
+      +'<div class="mesa-m">'+o.mapa+o.lugares.map(l=>'<button type="button" class="mesa-l'+(posto?(posto.l===l.k?' sim':' fora'):(erros[sel]||[]).includes(l.k)?' nao':'')+'" data-l="'+l.k+'" style="left:'+l.x/3.6+'%;top:'+l.y/2.2+'%"'+(posto?' disabled':'')+' aria-label="Pôr em: '+esc(l.n)+'"><i>'+(posto&&posto.l===l.k?f.svg:'')+'</i><span>'+esc(l.n)+'</span></button>').join("")+'</div>'
+      +(f ? '<div class="mesa-f"><p class="qtext">'+esc(f.ok)+'</p><div class="row"><button class="btn" id="mesaOk" data-focus>Começar</button></div></div>'
+        : '<div class="mesa-os">'+o.objs.map(q=>'<button type="button" class="mesa-o'+(q.k===sel?' on':'')+'" data-o="'+q.k+'" aria-pressed="'+(q.k===sel)+'"'+(q===o.objs[0]?' data-focus':'')+'>'+q.svg+'<span>'+esc(q.n)+'</span></button>').join("")+'</div>')
+      +'<p class="mesa-n">Mapa desenhado, fora de escala.</p></div>', false, true); panel.classList.add("mesa-p");
+    if(f){ document.getElementById("mesaOk").onclick = ()=>{ close(); fim(posto.o); }; return; }
+    const pega = k=>{ if(sel===k) return; sel = k; panel.querySelectorAll(".mesa-o").forEach(b=>{ const on = b.dataset.o===k; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); }); panel.querySelectorAll(".mesa-l").forEach(b=>b.classList.toggle("nao",(erros[k]||[]).includes(b.dataset.l))); panel.querySelector(".enc-p").textContent = "Leve até o lugar dele no mapa."; };
+    panel.querySelectorAll(".mesa-o").forEach(b=>{ b.addEventListener("pointerdown", ()=>pega(b.dataset.o)); b.onclick = ()=>{ SFX.vira(); pega(b.dataset.o); }; arrastaFig(b, ".mesa-l"); });
+    panel.querySelectorAll(".mesa-l").forEach(b=>b.onclick = ()=>{ if(!sel){ panel.querySelector(".enc-p").textContent = "Primeiro, escolha um objeto."; return; }
+      const q = Ob(sel), l = b.dataset.l; if(q.certo.includes(l)){ SFX.carimbo(); return tela("Isso! É daqui.", { o:sel, l }); }
+      SFX.erro(); (erros[sel] = erros[sel]||[]).push(l); b.classList.add("nao"); panel.querySelector(".enc-p").textContent = "Não é daqui. "+q.dica; }); };
+  tela();
 }
 /* ===== Álbum por capítulo (U1), linha do tempo com desafio do encaixe (U2) e árvore de municípios (E5) ===== */
 let ALB_CAP = 0;
@@ -2818,17 +2874,21 @@ function palpites(done){
 /* pergunta trocada depois que a partida começou fica null dos dois lados e não entra na conta */
 const comparaveis = ()=>QUIZ.map((_,i)=>i).filter(i=>S.post[i]!=null && (!S.pre.length || S.pre[i]!=null));
 function scoreOf(arr){ return comparaveis().reduce((a,i)=>a+(arr[i]===QUIZ[i].c?1:0),0); }
+const FX_IC = k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+{ livro:"M4 5q4-2 8 .5 4-2.500 8-.5v14q-4-2-8 .5Q8 17 4 19zM12 5.500V19", lei:"M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7", casa:"M3 10 12 4l9 6zM5 10v9M10 10v9M14 10v9M19 10v9M3 20h18", mapa:"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14", pin:"M12 21q-7-7-7-11.500a7 7 0 0 1 14 0Q19 14 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z" }[k]+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CARDS_SEG = ()=>Object.keys(SECRET_INFO).filter(k=>S.secrets && S.secrets[k]).length;
 function result(){
   S.done = true; save(); locked = true;
   const a = S.pre.length ? scoreOf(S.pre) : null, b = scoreOf(S.post), nq = comparaveis().length;
-  open('<div style="display:flex;gap:14px;align-items:center"><svg viewBox="0 0 96 96" width="84" height="84" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#1B7A3E"/><circle cx="48" cy="48" r="38" fill="none" stroke="#FFD700" stroke-width="3" stroke-dasharray="6 4"/>'+mascote("alegre","",0,true).replace('<svg ','<svg x="17" y="15" width="62" height="62" ')+'</svg><div><h2>'+(ROTA && !missoesFeitas() ? 'Guia Mirim de '+NOME : 'Exploração de '+NOME+' completa')+'</h2><p class="small" style="margin:4px 0 0">'+esc(S.apelido)+', turma '+esc(S.turma)+'</p></div></div>'
-   +'<h3 style="margin-top:16px">Indicador da turma</h3><p class="small" style="margin:4px 0 0">Quantas das '+nq+' perguntas você acertou '+(a==null ? 'depois' : 'antes e depois')+' de explorar. Não é nota: junto com os colegas, mostra o que a turma aprendeu.</p>'
-   +'<div class="score">'+(a==null ? '' : '<div><strong>'+a+'/'+nq+'</strong>antes</div>')+'<div><strong>'+b+'/'+nq+'</strong>depois</div></div>'
-   +(Number.isInteger(S.transf) ? '<div class="fb '+(S.transf===QUIZ_T.c?'ok':'er')+'" style="margin-top:0"><b>Pergunta nova: '+(S.transf===QUIZ_T.c?'você usou o que aprendeu.':'vale rever.')+'</b>'+esc(QUIZ_T.exp)+'</div>' : '')
-   +'<h3 style="margin-top:18px">Agora é ver ao vivo</h3><p style="margin:4px 0 0">'+FIM.visita+'</p>'
-   +'<div class="credits"><b>Fontes</b><br>'+FIM.fontes+'<br><br>Ícones: Twemoji, licença CC BY 4.0.<br><br>Desenvolvido por CircuitoBR.</div>'
-   +'<h3 style="margin-top:18px">Para continuar explorando</h3><div class="opts">'+FIM.links.map(l=>'<a class="opt" href="'+l[0]+'" target="_blank" rel="noopener" style="text-decoration:none"><b>'+l[1]+'</b><br><span class="small">'+l[2]+'</span></a>').join("")+'</div>'
-   +'<div class="row"><button class="btn sec" id="book2">Ver álbum</button><button class="btn sec" id="again">Jogar de novo</button><button class="btn" id="cexp" data-focus>Continuar explorando</button></div>');
+  const figs = VALEM.filter(c=>cardState(c.id)>=1).length, segs = CARDS_SEG(), sel = S.stamps.filter(Boolean).length, titulo = ROTA && !missoesFeitas(), barra = (n,t,c)=>'<div class="fx-b '+c+'"><span class="fx-bt">'+t+'</span><span class="fx-bb" role="img" aria-label="'+n+' de '+nq+'">'+Array.from({length:nq},(_,k)=>'<i class="'+(k<n?'on':'')+'"></i>').join("")+'</span><b>'+n+'<small>/'+nq+'</small></b></div>';
+  open('<div class="fx"><header class="fx-h"><div class="fx-sol" aria-hidden="true"></div><span class="fx-m">'+mascote("alegre","",0,true)+'</span><div class="fx-t"><p class="fx-s">'+(titulo ? 'Agora você é' : 'Você explorou')+'</p><h2>'+(titulo ? 'Guia Mirim <span class="serif">de '+NOME+'</span>' : NOME+' <span class="serif">completa</span>')+'</h2><p class="fx-n">'+esc(S.apelido)+', turma '+esc(S.turma)+'</p></div></header>'
+   +'<ul class="fx-k"><li><b>'+figs+'</b>'+(figs===1?'figurinha':'figurinhas')+'</li><li><b>'+sel+'</b>'+(sel===1?'carimbo':'carimbos')+'</li>'+(segs ? '<li><b>'+segs+'</b>'+(segs===1?'segredo':'segredos')+'</li>' : '')+'</ul>'
+   +'<section class="fx-c"><h3>O que a turma <span class="serif">aprendeu</span></h3>'+(a==null ? '' : barra(a,'Antes','an'))+barra(b,a==null?'No fim':'Depois','de')+'<p class="small">Perguntas certas'+(a==null?' no fim':' antes e depois')+' da exploração. Não é nota.</p>'
+   +(Number.isInteger(S.transf) ? '<div class="fb '+(S.transf===QUIZ_T.c?'ok':'er')+'"><b>Pergunta nova: '+(S.transf===QUIZ_T.c?'você usou o que aprendeu.':'vale rever.')+'</b>'+esc(QUIZ_T.exp)+'</div>' : '')+'</section>'
+   +'<section class="fx-v"><span aria-hidden="true">'+FX_IC("pin")+'</span><div><h3>Agora é ver <span class="serif">ao vivo</span></h3><p>'+FIM.visita+'</p></div></section>'
+   +'<div class="fx-l">'+FIM.links.map(l=>'<a href="'+l[0]+'" target="_blank" rel="noopener"><b>'+l[1]+'</b><span>'+l[2]+'</span><i aria-hidden="true">→</i></a>').join("")+'</div>'
+   +'<div class="row fx-r"><button class="btn sec" id="book2">Ver álbum</button><button class="btn sec" id="again">Jogar de novo</button><button class="btn" id="cexp" data-focus>Continuar explorando</button></div>'
+   +'<section class="fx-f"><h3>De onde <span class="serif">vem tudo isto</span></h3><p class="fx-fp">O jogo só conta o que tem fonte. Estas são as principais.</p><div class="fx-g">'+FIM.fontes.map(g=>'<div class="fx-gr"><h4>'+FX_IC(g.i)+esc(g.t)+'</h4><ul>'+g.f.map(q=>'<li><b>'+esc(q[0])+'</b>'+(q[1]?'<span>'+esc(q[1])+'</span>':'')+'</li>').join("")+'</ul></div>').join("")+'</div>'
+   +(FIM.arquivo ? '<p class="fx-fp">A fonte de cada figurinha está no Arquivo, na estante da base.</p>' : '')+'<p class="fx-cr">Ícones: Twemoji, licença CC BY 4.0. Desenvolvido por <b>CircuitoBR</b>.</p></section></div>', false, true); panel.classList.add("fx-p");
   document.getElementById("cexp").onclick = ()=>{ close(); locked=false; goBase(); };
   document.getElementById("again").onclick = ()=>{ if(outraPartida()) return recomeca(result); clearSave(); location.reload(); };
   document.getElementById("book2").onclick = ()=>{ locked=false; close(); openBook(); const nx=document.getElementById("nx"); if(nx) nx.onclick = ()=>{ close(); result(); }; };
@@ -3559,15 +3619,15 @@ const visHot = ()=>{ const [l,x] = visOnde(VIS.id); return l===L.place ? { x, vi
 function activeHot(){ const p=PLACES[L.place]; if(VIS) return VIS.fase==="anda" ? visHot() : null; if(!p || foco()) return null; const st=S.steps[p.mission]; return p.hot.find(h=>h.step===st && h.step!=null && !h.egg) || null; }
 /* ponto quieto é um escondido: sem marcador e sem brilho. Some depois de achado */
 function achado(h){ return h.ao ? !!(h.feito && h.feito()) : h.extra ? hasItem(h.extra) : !!(S.secrets && S.secrets[h.fala]); }
-function ocultoPerto(p, d){ return p.hot.find(h=>h.quieto && !achado(h) && Math.abs(h.x-L.x)<d) || null; }
+function ocultoPerto(p, d){ return p.hot.filter(h=>h.quieto && !achado(h) && h.x>-999 && Math.abs(h.x-L.x)<d).sort((a,b)=>Math.abs(a.x-L.x)-Math.abs(b.x-L.x))[0] || null; }
 function nearHot(){
   const p=PLACES[L.place]; if(!p || VIS) return null;
-  const a=activeHot(); if(a && Math.abs(L.x-a.x)<80) return a;
+  const a=activeHot(); if(a && (Math.abs(L.x-a.x)<Math.max(80,(a.folga||0)+36) || (a.para!=null && Math.abs(L.x-a.para)<80))) return a;
   const b=p.hot.find(h=>h.base && Math.abs(L.x-h.x)<90); if(b) return b;
-  const o=p.hot.filter(h=>h.ao && !achado(h) && Math.abs(L.x-h.x)<90).sort((m,n)=>Math.abs(m.x-L.x)-Math.abs(n.x-L.x))[0]; if(o) return o;
+  const o=p.hot.filter(h=>h.ao && !achado(h) && Math.abs(L.x-h.x)<Math.max(90,(h.folga||0)+36)).sort((m,n)=>Math.abs(m.x-L.x)-Math.abs(n.x-L.x))[0]; if(o) return o;
   const x=p.hot.find(h=>h.extra && !hasItem(h.extra) && Math.abs(L.x-h.x)<80); if(x) return x;
   const v=p.hot.find(h=>h.vai && Math.abs(L.x-h.x)<60); if(v) return v;
-  const f=p.hot.find(h=>h.fala && !(h.quieto && achado(h)) && Math.abs(L.x-h.x)<Math.max(80,(h.folga||0)+16)); if(f) return f;
+  const f=p.hot.find(h=>h.fala && !(h.quieto && achado(h)) && Math.abs(L.x-h.x)<Math.max(80,(h.folga||0)+36)); if(f) return f;
   const e=p.hot.find(h=>h.egg); if(e && Math.abs(L.x-e.x)<90) return e;
   return null;
 }
@@ -3741,7 +3801,7 @@ function renderL(now){
   if(LGF < GROUND_FRAC-0.004){ const sy = Math.floor(cv.height*LGF + (L.camY+(GROUND_BOTTOM[L.place]||80))*dpr*k); if(sy<cv.height){ let col="#8C9196"; try{ const d=ctx.getImageData(Math.floor(cv.width/2), Math.max(0,sy-4), 1, 1).data; col="rgb("+d[0]+","+d[1]+","+d[2]+")"; }catch(e){} ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle=col; ctx.fillRect(0,sy-1,cv.width,cv.height-sy+1); ctx.restore(); } }
   const g=p.ground;
   const vista = !!VIS || (PALCO.on && PALCO.limpo), cedo = performance.now()<CHEGA_ATE+450 || ov.classList.contains("open");
-  if(!vista) for(const a of (AMB_P[L.place]||[])) drawPerson(a.x,-g(a.x)+30,a.a,2.3,0);
+  if(!VIS){ const dt = Math.min(60, Math.max(0, now-(AMB_AL.t||now))); AMB_AL.t = now; (AMB_P[L.place]||[]).forEach((a,i)=>figurante(a,i,g,dt)); }
   p.hot.forEach(h=>{ if(h.npc && S.steps[p.mission]<=h.step) drawPerson(h.x,-g(h.x)+30,h.npc,2.3,0); });
   const na=activeHot(); p.hot.forEach(h=>{ if(vista || cedo || h.quieto || (h.vai && na && na.x===h.x) || !(h.base || h.vai || h.egg || (h.ao && !achado(h) && !PALCO.on) || (h.extra && !hasItem(h.extra)) || (h.fala && !(S.secrets && S.secrets[h.fala])))) return; const yy=-g(h.x)-(h.base||h.vai?190:h.egg?250:120); circ(h.x,yy,15,"#FFFFFF"); ctx.strokeStyle="#1B7A3E"; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(h.x,yy,15,0,Math.PI*2); ctx.stroke(); ctx.fillStyle="#1B7A3E"; ctx.font="700 20px 'Bricolage Grotesque',Arial"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(h.base||h.egg?"i":h.vai?"→":"+",h.x,yy+1); if(h.lb){ const fs=Math.max(16,13/k); ctx.font="700 "+fs+"px 'Bricolage Grotesque',Arial"; const w=ctx.measureText(h.lb).width+16; rect(h.x-w/2,yy-30-fs,w,fs+10,"#FFFFFF"); ctx.fillStyle="#17231C"; ctx.fillText(h.lb,h.x,yy-25-fs/2); } });
   if(!vista) cumprimenta(now); visitaGente(now);
@@ -3773,9 +3833,9 @@ cv.addEventListener("pointerdown", e=>{ if(VIEW!=="lateral" || locked || perform
   L.tx=Math.max(10,Math.min(p.W-10,wx));
   /* tocar perto de qualquer ponto interativo leva ate ele e interage ao chegar */
   const a=activeHot(), ty=((e.clientY-r.top)-vh*LGF)/k-(L.camY||0); let best=null, bd=1e9;
-  for(const h of p.hot){ const tol = (h===a || h.base || h.egg || (h.ao && !h.quieto && !achado(h))) ? 90 : h.quieto ? (achado(h) || Math.abs(ty-h.y)>45 ? 0 : 40) : h.vai ? 60 : (h.extra && !hasItem(h.extra)) ? 80 : 0; if(h===a && h.gente){ const gx = h.gente().sort((m,n)=>Math.abs(m-L.tx)-Math.abs(n-L.tx))[0]; if(Math.abs(gx-L.tx)<70){ L.tx = chegaAo(h,gx); L.autoAct = true; markAt(gx, -p.ground(gx)+30); return; } } if(!tol) continue; const d=Math.abs(L.tx-h.x); if(d<tol && d<bd){ best=h; bd=d; } }
+  for(const h of p.hot){ const tol = (h===a || h.base || h.egg || (h.ao && !h.quieto && !achado(h))) ? 90 : h.quieto ? (achado(h) || Math.abs(ty-h.y)>45 ? 0 : 40) : h.vai ? 60 : (h.extra && !hasItem(h.extra)) ? 80 : h.fala && !achado(h) ? 70 : 0; if(h===a && h.gente){ const gx = h.gente().sort((m,n)=>Math.abs(m-L.tx)-Math.abs(n-L.tx))[0]; if(Math.abs(gx-L.tx)<70){ L.tx = chegaAo(h,gx); L.autoAct = true; markAt(gx, -p.ground(gx)+30); return; } } if(!tol) continue; const d=Math.abs(L.tx-h.x); if(d<tol && d<bd){ best=h; bd=d; } }
   L.autoAct = !!best; if(best) L.tx=best.x;
-  markAt(L.tx, -p.ground(L.tx)+30); if(best) L.tx = chegaAo(best); });
+  if(!best) L.tx = semPisar(L.tx); markAt(L.tx, -p.ground(L.tx)+30); if(best) L.tx = chegaAo(best); });
 window.addEventListener("keydown", e=>{ if(VIEW!=="lateral") return; /* Enter num botão alcançado pelo Tab é do botão, mesmo perto de um ponto */ if(emCurso && e.key!=="e" && e.target.matches && e.target.matches("button:focus-visible") && e.target!==actBtn) return; if(["e","enter"," "].includes(e.key.toLowerCase()) && !locked && !actBtn.hidden){ e.preventDefault(); interact(); } });
 
 /* ===== viagem: a estrada (viagens/estrada.js) entrega o aluno dentro da cena de chegada, que já está carregada nesta página ===== */

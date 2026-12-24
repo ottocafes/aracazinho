@@ -488,7 +488,7 @@ const CARDS = [
     doc:"Lei estadual 3.198, de 23/12/1981, artigo 2º, inciso XVII.",
     nao:"Não diz desde quando o bairro de Polvilho existia.",
     src:"Lei estadual 3.198/1981, Assembleia Legislativa de São Paulo.",
-    pista:"Procure o Polvilho no mapa da cidade ou a estante da base.", ctx:"Na estante da base tem uma pasta com uma lei de 1981.",
+    pista:"Toque no Polvilho, no mapa da cidade.", ctx:"O Polvilho é um bairro e também um distrito. Uma lei de 1981 conta como ele virou distrito.",
     q:{ q:"O distrito de Polvilho foi criado em qual município?", o:["Cajamar","Santana de Parnaíba","Caieiras"], c:0, w:{ 1:"Cajamar já tinha saído de Santana de Parnaíba em 1958.", 2:"Caieiras é vizinha, mas a lei põe Polvilho em Cajamar." } } },
 { id:"agua1925", ti:"Bairro Água Fria", f:"Um registro de casamento de 1925 já fala no «bairro Agua Fria». É o mais antigo desse livro.", v:"Um registro de casamento da igreja de Parnaíba, de 1925.", n2:"Não diz quando o bairro começou.", cap:1, ano:"1925", dado:true, grau:"documento", t:"Bairro Água Fria",
     diz:"Num casamento de 21 de fevereiro de 1925, registrado na Matriz de Santa Ana de Parnaíba, aparece a expressão «Nesta, bairro Agua Fria». Nesse livro, é o registro mais antigo com esse nome.",
@@ -501,7 +501,7 @@ const CARDS = [
     doc:"Registro de casamento de 14/11/1931, livro de casamentos de Santa Ana de Parnaíba (1921 a 1933), imagem 83 no FamilySearch.",
     nao:"Não diz quando a capela foi construída nem quem a construiu.",
     src:"Livro de casamentos da paróquia de Santa Ana de Parnaíba, 1921 a 1933, FamilySearch.",
-    pista:"Ponha a foto antiga no lugar, na missão O trem da cal.", ctx:"A foto do trem é de 1982, mas este lugar tem história bem mais antiga. Antes de virar distrito, Água Fria já era bairro e já tinha capela.",
+    pista:"Vá até a igreja, no Centro.", ctx:"Antes de virar distrito, Água Fria já era bairro. E já tinha capela.",
     q:{ q:"O que o registro de 1931 mostra sobre a capela?", o:["Que já havia casamentos nela","O dia em que ela foi fundada","Quem construiu a capela"], c:0, w:{ 1:"O registro é de um casamento. Ele não conta quando a capela foi fundada.", 2:"O registro não diz quem construiu a capela." } } },
   { id:"ramal1910", ti:"Ramal das caieiras", f:"Um jornal anunciou um ramal de trem de 5 km até as caieiras, os fornos de cal.", v:"Uma notícia de jornal, de 1910. Jornal não é lei.", n2:"Não prova que o ramal ficou pronto em 1910.", cap:3, ano:"1910", dado:true, grau:"documento", t:"Ramal das caieiras",
     diz:"Em 20 de setembro de 1910, o jornal Correio Paulistano anunciou um ramal de trem de 5 km, saindo da linha da Perus-Pirapora até as caieiras, os fornos de cal, do Gato Preto e da Bocaina. A notícia conta que a companhia já tinha dois fornos ali e estava construindo mais cinco.",
@@ -516,9 +516,9 @@ const CARDS = [
     src:"Registro Civil de Santana de Parnaíba, casamentos de 1949, FamilySearch.",
     pista:"Termine a missão O trem da cal.", ctx:"Quando se casavam no cartório, as pessoas diziam a profissão. Olhe este registro de 1949.",
     q:{ q:"Que profissão aparece no registro de 1949?", o:["Forneiro","Maquinista","Professor"], c:0, w:{ 1:"Maquinista trabalha no trem. O registro diz forneiro.", 2:"O registro diz forneiro: quem trabalha com forno. Ele não diz de que tipo." } } },
-  { id:"trem1910", ti:"O trem da cal", f:"Em 1910, o Estado autorizou um trem de Perus a Pirapora. Ele serviu à cal e, depois, levou calcário à fábrica de cimento.", v:"Um decreto do Estado, de 1910, e um estudo de 2013. Um papel de 1912 já conta 25 casas de operários no Gato Preto.", n2:"O decreto não diz o que o trem ia levar. Isso quem conta é o estudo.", cap:3, ano:"1910", grau:"documento", t:"O trem da cal",
-    diz:"Em 26 de abril de 1910, um decreto do Estado deu a Clemente Neidhart, Mario W. Tebyriçá e Sylvio de Campos a concessão de uma estrada de ferro da estação de Perus, da São Paulo Railway, até a Villa de Pirapora. O contrato foi assinado em 30 de abril de 1910. Um estudo de 2013 conta que a linha serviu primeiro à cal e depois à fábrica de cimento de Perus, aberta em 1926.",
-    doc:"Decreto estadual n. 1.866, de 26/04/1910, e contrato de 30/04/1910. Estudo: Moraes & Oliveira (2013), Memória em Rede, v.3, n.8. Tombamento: CONDEPHAAT, Processo 21.273/1980.",
+  { id:"trem1910", ti:"O trem da cal", f:"Em 1910, o Estado autorizou um trem de Perus a Pirapora. Ele nunca chegou lá: parou em terras de Cajamar.", v:"Um decreto do Estado, de 1910, e um estudo de 2013. Um papel de 1912 já conta 25 casas de operários no Gato Preto.", n2:"O decreto não diz o que o trem ia levar. Isso quem conta é o estudo.", cap:3, ano:"1910", grau:"documento", t:"O trem da cal",
+    diz:"Em 26 de abril de 1910, um decreto do Estado deu a Clemente Neidhart, Mario W. Tebyriçá e Sylvio de Campos a concessão de uma estrada de ferro da estação de Perus, da São Paulo Railway, até a Villa de Pirapora. O contrato foi assinado em 30 de abril de 1910. Um estudo de 2013 conta que a linha serviu primeiro à cal e depois à fábrica de cimento de Perus, aberta em 1926. A linha nunca chegou a Pirapora: parou em terras que hoje são de Cajamar.",
+    doc:"Decreto estadual n. 1.866, de 26/04/1910, e contrato de 30/04/1910. Estudo: Moraes & Oliveira (2013), Memória em Rede, v.3, n.8. Que o trem não chegou a Pirapora está no texto do pesquisador Ralph Giesbrecht, de 2009. Tombamento: CONDEPHAAT, Processo 21.273/1980.",
     nao:"O decreto não prova quando o trem começou a andar nem diz o que ele ia levar: a concessão é a permissão para construir e operar a linha. Pelo estudo de 2013, o primeiro trecho abriu em 1914, de Perus ao km 16.",
     src:"Legislação do Estado de São Paulo (Decreto n. 1.866/1910); revista Memória em Rede, v.3, n.8, 2013; CONDEPHAAT, Processo 21.273/1980.",
     q:{ q:"O que o trem levava de Cajamar até Perus?", o:["Calcário","Café","Gado"], c:0, w:{ 1:"Café não. O trem levava pedra para a fábrica de cimento.", 2:"Gado não. O trem levava calcário para a fábrica de cimento." } } },
@@ -560,9 +560,9 @@ const CARDS = [
 const VISITA = {
   lados:[{ k:"h", n:"História" }, { k:"c", n:"Cultura" }, { k:"t", n:"Turismo" }],
   lado:{ municipio1958:"h", nome1944:"h", trem1910:"h", ponunduva1756:"h", jordanesia1963:"h", familias:"c", forneiro1949:"h", capela1931:"c", parque2007:"t", morro2025:"t" },
-  lugar:{ municipio1958:"centro", nome1944:"centro", trem1910:"centro", ponunduva1756:"parque", jordanesia1963:"boiodromo", familias:"parque", forneiro1949:"centro", capela1931:"centro", parque2007:"parque", morro2025:"morro" },
-  lugares:{ centro:"Centro", parque:"Parque Natural", morro:"Morro da Placa", boiodromo:"Boiódromo" },
-  onde:{ centro:["centro",1170], parque:["parque",820], morro:["morro",1820], boiodromo:["externa",1000] },
+  lugar:{ municipio1958:"centro", nome1944:"centro", trem1910:"centro", ponunduva1756:"parque", jordanesia1963:"boiodromo", familias:"parque", forneiro1949:"centro", capela1931:"igreja", parque2007:"parque", morro2025:"morro" },
+  lugares:{ centro:"Centro", igreja:"Igreja de São Sebastião, no Centro", parque:"Parque Natural", morro:"Morro da Placa", boiodromo:"Boiódromo" },
+  onde:{ centro:["centro",1170], igreja:["centro",2110], parque:["parque",820], morro:["morro",1820], boiodromo:["externa",1000] },
   perg:{ h:["O que aconteceu?","Quem faz parte desta história?","Com que cuidado contar?"], c:["O que vale a pena notar?","Quem criou ou mantém isto?","Como mostrar respeito?"], t:["O que atrai a visita?","Quem recebe quem chega?","Que cuidado o lugar pede?"] },
   ops:{
     municipio1958:[["Uma lei criou o município","A lei é de 1958, e a instalação, de 1960","Antes, Cajamar era distrito"],["Os moradores de Cajamar","Quem fez a lei","Quem já morava aqui antes"],["Mostrar a data da lei","Dizer que a lei não explica o nome","Não confundir lei com instalação"]],
@@ -805,9 +805,10 @@ function compara(done){
     sr:"Você ouviu "+n+" visitantes simulados: "+cap+" da capital. O observatório ouviu 565: um em cada quatro veio da capital." });
 }
 function noite(done){
-  const p = pesq(), dormem = (jogo.S.survey||[]).filter(x=>x.dorme).length, fila = (q,meio)=>'<div class="gt">'+Array.from({ length:10 },(_,i)=>'<span class="'+(i<q?'dorme':i===0&&meio?'meio':'')+'">'+gentinha(i)+'</span>').join("")+'</div>';
+  const p = pesq(), dormem = (jogo.S.survey||[]).filter(x=>x.dorme).length, fila = (q,meio)=>'<div class="gt gtm">'+Array.from({ length:10 },(_,i)=>'<span class="'+(i<q?'dorme':i===0&&meio?'meio':'')+'">'+gentinha(i)+'</span>').join("")+'</div>';
+  const v = p.palpite, dif = v==null ? "Quase todo mundo voltou para casa" : v===0 ? "Você acertou em cheio" : v===1 ? "Você chegou bem perto" : v<=4 ? "Dorme menos gente do que você achou" : "Dorme muito menos gente do que você achou";
   palcoNovo({ foco:{ x0:L.x-300, x1:L.x+300, alto:330 }, limpo:true,
-    faixa:'<p class="pal-t">Quase 95% voltaram para casa no mesmo dia. De cada 10, nem 1 ficou.</p>'+(p.palpite!=null ? '<div class="gt-r"><span>Seu palpite: '+p.palpite+'</span>'+fila(p.palpite)+'</div>' : '')+'<div class="gt-r"><span>Pesquisa real</span>'+fila(0,true)+'</div><div class="pal-l"><div class="pal-x"><p class="pal-n">Na sua pesquisa simulada, dormiam aqui: '+dormem+' de '+(jogo.S.survey||[]).length+'.</p><p class="pal-n" style="font-size:14px">'+SRC_RODEO+'</p></div><button type="button" class="pal-o vai" id="noiteOk">Continuar</button></div>',
+    faixa:'<p class="pal-t">'+dif+'!</p><div class="cmp nova ps">'+(v!=null ? '<div class="voce"><h3>Seu palpite</h3><b class="g">'+v+' de 10</b>'+fila(v)+'<p>'+(v===1?"dorme":"dormem")+' em Cajamar</p></div>' : '')+'<div class="obs"><h3>Pesquisa de verdade</h3><b class="g">Nem 1 de 10</b>'+fila(0,true)+'<p>Quase 95% voltaram para casa no mesmo dia</p></div></div><div class="pal-l"><div class="pal-x"><p class="pal-n">Quem você ouviu, na pesquisa simulada: '+dormem+' de '+(jogo.S.survey||[]).length+' iam dormir aqui.</p><p class="pal-n ps-f">'+SRC_RODEO+'</p></div><button type="button" class="pal-o vai" id="noiteOk">Continuar</button></div>',
     pronto:f=>{ f.querySelector("#noiteOk").onclick = ()=>{ SFX.act(); done(); }; } });
 }
 
@@ -861,7 +862,7 @@ function olharDoMorro(done){ olhares({ id:"ponunduva", foco:focoOl(), olhares:{
   cultura:{ t:"Em 1798, já havia famílias registradas no Ponunduva. Quem mora aqui mantém o nome vivo.", gente:ladoOl([FIG.moradora]) },
   turismo:{ t:"Antes de subir, a visita combina com quem cuida do lugar. Na volta, traz o lixo.", gente:ladoOl([FIG.fam1,FIG.fam2,FIG.fam3]) } } }, done); }
 function olharDoTrem(done){ olhares({ id:"centro", foco:focoOl(), olhares:{
-  historia:{ t:"Em 1910, um decreto permitiu a ferrovia de Perus a Pirapora. Em Cajamar, o trem não anda mais." },
+  historia:{ t:"Em 1910, um decreto permitiu a ferrovia até Pirapora. Ela parou em Cajamar, e hoje o trem não anda mais aqui." },
   cultura:{ t:"Quem conta a história do trem não deixa ela sumir.", gente:ladoOl([FIG.ferroviario,FIG.fam3]) },
   turismo:{ t:"O trem não anda mais aqui. Com a maquete, a visita vê como ele levava a pedra.", gente:ladoOl([FIG.fam1,FIG.fam2]) } } }, done); }
 /* ===== Parque Natural e Morro da Placa =====
@@ -926,6 +927,10 @@ function objDescanso(id, x, y, s){ ctx.save(); ctx.translate(x,y); ctx.scale(s||
 function mudinha(x, y, s){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); el(0,1,15,4,tom(M.trilha,.74)); ln(tom(M.grama,.6),3,0,0,0,-26); for(const [dx,dy,a,c] of [[-9,-12,-.5,M.grama],[9,-15,.5,M["grama-clara"]],[-7,-23,-.4,M["folha-viva"]],[7,-27,.4,M["folha-viva"]],[0,-31,0,M["grama-clara"]]]) el(dx,dy,8,3.6,c,a); ctx.restore(); }
 /* desenhado por cima do parque: o que muda com a missão e o que o aluno deixou lá */
 function parqueVivo(now){
+  /* dupla que observa os pássaros: um olha pelo binóculo, o outro aponta */
+  { const by = -196, pula = reduced ? 0 : Math.max(0,Math.sin(now/620))*3; ln(M.tronco,8,790,-150,712,by+14); ln(M.tronco,5,748,by+30,730,by-6); for(const [dx,dy,r] of [[770,-176,20],[790,-150,24],[728,-206,11]]) copa(dx,dy,r,M.mata,M["folha-viva"]);
+    ctx.save(); ctx.translate(716,by-pula); el(0,0,13,9,M.telha,-.35); el(10,-7,7,7,M.telha); pg(M.ouro,16,-9,25,-6,16,-4); el(12,-9,1.6,1.6,M.carvao); pg(tom(M.telha,.74),-8,2,-26,12,-20,2); el(1,2,8,5,M.creme,-.3); ln(M.carvao,2,0,8,0,13); ctx.restore();
+    ctx.save(); ctx.translate(622+17,30-93); ctx.rotate(-.5); rect(-3,-8,20,8,M.carvao); rect(-3,2,20,8,M.carvao); rect(14,-9,5,10,M.grafite); rect(14,1,5,10,M.grafite); ctx.restore(); ln(OLHA1.shirt,7,630,-28,640,-56); ln(OLHA2.shirt,7,680,-26,698,-46); el(701,-50,5,5,OLHA2.skin); }
   const S = jogo.S, Q = S.parq||{}, sp = S.steps.ponunduva, T = TRI;
   if(sp<=1 || T.p!=null){ const f = T.foge ? Math.min(1,(now-T.foge)/900) : 0, viu = T.p==null ? .15 : T.p/4, treme = !reduced && now-T.mexe<900 ? Math.sin(now/45)*4 : 0, bx = 1120+f*420, by = -186-f*300;
     ln(M["madeira-escura"],9,1052,-152,1210,-176); if(f<1){ ctx.save(); ctx.translate(bx,by); el(0,0,17,25,M.carvao,.2); rect(-4,18,8,15,M.carvao); el(8,-10,8,9,M.branco); el(8,-14,3,3,M.carvao); pg("#E67E22",12,-21,40,-25,58,-18,56,-9,36,-7,12,-9); el(54,-13,4,4,M.carvao); if(f>0) el(-8,-4+Math.sin(now/40)*6,20,7,M.carvao,-.5); ctx.restore(); }
@@ -944,11 +949,11 @@ const ALT0 = 776, ALT1 = 1083, altEm = x=>Math.round(ALT0+(ALT1-ALT0)*morroG(Mat
 function altimetro(){
   const foco = { x0:L.x-240, x1:L.x+240, alto:320 }; let v = 900;
   const pergunta = ()=>palcoNovo({ foco, baloes:[balaoAra("Este altímetro mede a altura. Aqui: "+altEm(L.x)+" metros. Quanto será que o topo tem?")], faixa:'<p class="pal-t">Seu palpite: <span id="alV">900</span> metros</p><div class="pal-l"><div class="regua pal-x"><input type="range" id="alR" min="800" max="1500" step="1" value="900" aria-label="Palpite de altura do topo, em metros"></div><button type="button" class="pal-o vai" id="alOk">Guardar palpite</button></div><div class="passos" role="group" aria-label="Ajuste fino">'+[-10,-1,1,10].map(d=>'<button type="button" class="pal-o" data-d="'+d+'" aria-label="'+(d<0?"Tirar ":"Pôr ")+Math.abs(d)+(Math.abs(d)>1?" metros":" metro")+'">'+(d<0?"−":"+")+Math.abs(d)+'</button>').join("")+'</div>',
-    pronto:f=>{ const r = f.querySelector("#alR"); f.querySelectorAll("[data-d]").forEach(b=>b.onclick = ()=>{ r.value = +r.value+(+b.dataset.d); r.oninput(); SFX.step(); }); r.oninput = ()=>{ v = +r.value; f.querySelector("#alV").textContent = milhar(v); r.setAttribute("aria-valuetext", milhar(v)+" metros"); }; f.querySelector("#alOk").onclick = ()=>{ jogo.S.palpAlt = v; save(); palcoFecha(); stamp(1, advance); }; } });
+    pronto:f=>{ const r = f.querySelector("#alR"); f.querySelectorAll("[data-d]").forEach(b=>b.onclick = ()=>{ r.value = +r.value+(+b.dataset.d); r.oninput(); SFX.step(); }); r.oninput = ()=>{ v = +r.value; f.querySelector("#alV").textContent = milhar(v); r.setAttribute("aria-valuetext", milhar(v)+" metros"); }; f.querySelector("#alOk").onclick = ()=>{ jogo.S.palpAlt = v; save(); palcoFecha(); advance(); }; } });
   pergunta();
 }
 function topo(){
-  const foco = { x0:L.x-240, x1:L.x+240, alto:380 }, p = jogo.S.palpAlt, vai = ()=>{ unlockCard("morro2025"); fundido(()=>beginPlace("mirante", 1000), vista, M.ceu); };
+  const foco = { x0:L.x-240, x1:L.x+240, alto:380 }, p = jogo.S.palpAlt, olha = ()=>{ unlockCard("morro2025"); fundido(()=>beginPlace("mirante", 1000), vista, M.ceu); }, vai = ()=>{ palcoFecha(); (jogo.S.stamps||[])[1] ? olha() : stamp(1, olha); };
   const t = "Chegamos ao ponto mais alto de Cajamar: 1.083 metros!"+(p ? " Seu palpite foi "+milhar(p)+"." : "");
   palcoNovo({ foco, baloes:[balaoAra(t, "Olhar a paisagem", vai)], toca:vai });
 }
@@ -988,7 +993,12 @@ function bussola(now){ const a = rumo(L.x), X = L.x+118, Y = -196, R = 56, nome 
 /* ===== tela final: visita, fontes e links ===== */
 const FIM = {
   visita:"Vá com a escola ou com a família. Antes, confirme horário e condições de visita com a Secretaria de Turismo e Cultura: <span style=\"white-space:nowrap\">(11) 4446-0129</span>. O Mirante Placa fica em área privada: confirme o acesso antes de ir. O trem não anda mais em Cajamar: ele fica na memória da cidade. Para os eventos do Boiódromo, confira a agenda da Prefeitura: <span style=\"white-space:nowrap\">(11) 4446-0038</span>.",
-  fontes:"Prefeitura de Cajamar, páginas de atrativos turísticos, História, símbolos municipais e Observatório de Turismo. Câmara Municipal de Cajamar, História. IBGE, histórico do município e malha municipal. Plano Diretor de Turismo de Cajamar. Plano de Manejo do Parque Natural Municipal de Cajamar. Lei federal 9.985/2000 (Sistema Nacional de Unidades de Conservação). Observatório de Turismo de Cajamar, Pesquisa de Perfil do Visitante, Rodeo Fest 2026. CIET/SETUR-SP, Guia Metodológico de Amostragem para Pesquisa de Demanda Turística, março de 2026, e documentação da RITS-SP. CIOESTE e IGR Negócios e Cultura, páginas na plataforma CircuitoBR. Mapa do Turismo Brasileiro. Agenda de eventos da plataforma CircuitoBR. Placa da Prefeitura na entrada do Parque. Lei federal 8.623/1993, Decreto 946/1993 e Portaria MTur 37/2021 (profissão de guia de turismo). Ministério do Turismo, serviço Cadastrar Guia de Turismo (gov.br).",
+  /* cada fonte: [nome, detalhe] */
+  fontes:[
+    { t:"Livros e estudos", i:"livro", f:[["Plano Diretor de Turismo de Cajamar",""],["Plano de Manejo do Parque","Parque Natural Municipal de Cajamar"],["Pesquisa de Perfil do Visitante","Observatório de Turismo de Cajamar, Rodeo Fest 2026"],["Guia Metodológico de Amostragem","CIET/SETUR-SP, março de 2026, e documentação da RITS-SP"]] },
+    { t:"Leis e decretos", i:"lei", f:[["Lei federal 9.985/2000","Sistema Nacional de Unidades de Conservação"],["Lei federal 8.623/1993","Profissão de guia de turismo"],["Decreto 946/1993","Profissão de guia de turismo"],["Portaria MTur 37/2021","Profissão de guia de turismo"]] },
+    { t:"Órgãos públicos", i:"casa", f:[["Prefeitura de Cajamar","Atrativos turísticos, História, símbolos municipais e Observatório de Turismo"],["Câmara Municipal de Cajamar","História"],["IBGE","Histórico do município e malha municipal"],["Ministério do Turismo","Mapa do Turismo Brasileiro e serviço Cadastrar Guia de Turismo (gov.br)"]] },
+    { t:"No lugar e na rede", i:"mapa", f:[["Placa da Prefeitura","Na entrada do Parque"],["Plataforma CircuitoBR","Agenda de eventos e páginas do CIOESTE e da IGR Negócios e Cultura"]] } ],
   links:[["https://circuitobr.com.br/sp/cajamar","Vitrine de Cajamar","Atrativos, eventos e roteiros da cidade"],
     ["https://cidades.circuito.tur.br/sp/cajamar","Observatório público de Cajamar","Indicadores do turismo, com fonte e data"]]
 };
@@ -1050,8 +1060,8 @@ Object.keys(ITEM_V8).forEach(k=>Object.assign(ITEMS[k], ITEM_V8[k]));
 const ESTANTE_ITENS = ["postal","folheto","altimetro","prancheta","trilha","placa","maquete","pedra"];
 const PAPEIS = ["brasao","trem","boletim","regiao"];
 const STAMP_ITEM = { 0:"trilha", 1:"altimetro", 4:"prancheta" };
-/* papéis que se ganham na própria base: ao fechar a mesa e ao fechar o mapa da região; e a figurinha que mora na estante */
-const ITEM_MESA = "boletim", ITEM_MAPA = "regiao", FIG_ESTANTE = "polvilho1981";
+/* papéis que se ganham na própria base: ao fechar a mesa e ao fechar o mapa da região. A lei do Polvilho vem do Polvilho, no mapa da cidade */
+const ITEM_MESA = "boletim", ITEM_MAPA = "regiao", FIG_ESTANTE = "";
 const PINS = [
   { id:"base", n:"Base de pesquisa", x:270, y:170, place:"base", lb:"Base", bairro:"Jordanésia", lx:6, ly:30 },
   { id:"centro", n:"Museu Municipal Casa da Memória", x:178, y:244, place:"centro", lb:"Museu Casa da Memória", bairro:"Centro", lx:0, ly:-18, m:"centro", steps:[0], extras:["brasao"] },
@@ -1068,7 +1078,7 @@ const SECRET_INFO = { touro:["🤠","Chapéu de rodeio","Montou no touro mecâni
 const MURAL = [
   { k:"ponunduva", t:"Ponunduva", art:"parque2007", pin:"morro", d:"Parque e Morro da Placa" },
   { k:"jordanesia", t:"Jordanésia", art:"jordanesia1963", pin:"boi", d:"Festas do Boiódromo" },
-  { k:"centro", t:"Centro", art:"capela1931", pin:"museu", d:"Museu Casa da Memória" },
+  { k:"centro", t:"Centro", art:"capela1931", pin:"museu", d:"Museu e Igreja de São Sebastião" },
   /* missão própria, fora dos lugares: diz quantos passos tem, em qual está, se abriu e como abrir */
   { k:"trem", t:"O trem da cal", art:"trem1910", pin:"divisa", d:"Siga os trilhos do calcário", cond:"Abre depois do Morro da Placa", tot:3, st:()=>jogo.S.trem||0, livre:tremAberto, abrir:openTrem },
   { k:"guia", t:"Guia Mirim", art:"morro2025", pin:"", d:"Monte e apresente uma rota", cond:"Abre com 3 figurinhas no álbum" }
@@ -1079,7 +1089,7 @@ function tremAberto(){ return (jogo.S.steps.ponunduva||0) >= SCENES.ponunduva.st
    O pátio de Cajamar (Água Fria) e a vila do Gato Preto são dois lugares, e o jogo não junta os dois.
    O trem só anda no passado, em sépia, e na maquete. Nenhuma tela diz onde estão os vestígios nem convida a procurar.
    S.trem continua de 0 a 3, como nas partidas antigas; S.tr guarda o passo da missão nova. ===== */
-const TREM = { foto:null, vag:null, ag:1, reg:null, patio:null, visita:null, maq:0, gav:null, t:0 };
+const TREM = { procura:0, foto:null, vag:null, ag:1, reg:null, patio:null, visita:null, maq:0, gav:null, t:0 };
 let FOTO_IM = null; function fotoIm(){ if(!FOTO_IM){ FOTO_IM = new Image(); FOTO_IM.src = TREM_FOTO; } return FOTO_IM; }
 function tr(){ const S = jogo.S; if(!S.tr) S.tr = { p:0, q:{}, c:[] }; return S.tr; }
 function trVai(n){ tr().p = n; save(); setGoal(); }
@@ -1088,9 +1098,15 @@ function openTrem(){
   const S = jogo.S; if(!S.trem) S.trem = 0;
   /* falta só a maquete: monta já, em vez de voltar para a base e esperar que o aluno ache a estante */
   if(S.trem===2 && !(S.tr && S.tr.p<5)) return montaJa();
-  if(tr().p>=5){ S.tr = { p:0, q:{}, c:S.tr.c||[], bis:1 }; }
+  /* missão pronta: volta direto para a vila, para passear e achar os segredos. Refazer é escolha */
+  if(tr().p>=5) return irTr("gatopreto", 340, voltaVila);
   save(); passoTrem();
 }
+const SEG_VILA = [["patio","um está no mato, bem na entrada"],["tropa","um está longe, no caminho do morro"]], segFalta = ()=>SEG_VILA.filter(q=>!(jogo.S.secrets && jogo.S.secrets[q[0]]));
+const segDica = ()=>{ const f = segFalta(); return f.length>1 ? "Tem dois segredos escondidos aqui: "+f.map(q=>q[1]).join(", e ")+"." : f.length ? "Falta um segredo: "+f[0][1].replace("um está ","está ")+"." : ""; };
+function voltaVila(){ const passeia = ()=>{ palcoFecha(); setGoal(); };
+  palcoNovo({ foco:{ x0:L.x-220, x1:L.x+420, alto:300 }, baloes:[balaoAra("De volta à vila do trem! "+(segDica()||"Você já achou todos os segredos daqui."))], faixa:'<div class="pal-ops pal-duo"><button type="button" class="pal-o vai" id="vvP" data-focus>Passear na vila</button><button type="button" class="pal-o" id="vvR">Refazer a missão</button></div>',
+    pronto:f=>{ f.querySelector("#vvP").onclick = ()=>{ SFX.act(); passeia(); }; f.querySelector("#vvR").onclick = ()=>{ SFX.act(); palcoFecha(); const S = jogo.S; S.tr = { p:0, q:{}, c:S.tr.c||[], bis:1 }; save(); passoTrem(); }; } }); }
 function montaJa(){ if(L.place!=="base") jogo.goBase(); MONTAGEM.monta(()=>setGoal()); }
 function passoTrem(){ [cadeTrem, agulha, vila, tempoPassa, oQueGuardar][Math.min(4,tr().p)](); }
 
@@ -1127,19 +1143,14 @@ function morros(base, cor, amp, passo){ hillBand(base*7%90, base, amp, cor, .3);
 /* ---- 1. hoje: cadê o trem? ---- */
 const FOTO_ALVO = [1290,-414];
 function cadeTrem(){
-  irTr("centro", 1190, ()=>{
-    const foco = { x0:915, x1:1700, alto:330, pe:130 }, viu = {}, onde = [["rua",1010,74,150,90,"Na rua"],["casa",1400,-150,150,120,"No casarão"],["jardim",1632,-150,120,150,"No jardim"]];
-    TREM.foto = null; fotoIm();
-    const tela = (msg)=>palcoNovo({ foco, baloes:[balaoAra(msg||"Esta foto é do pátio do trem, que ficava perto daqui. Ainda tem trem por aqui?")],
-      alvos:onde.map(([id,x,y,w,h,n])=>({ id, x, y, w, h, rot:"Procurar "+n.toLowerCase(), feito:viu[id], lb:viu[id]?"Aqui, não":"", ao:()=>{ viu[id] = 1; if(Object.keys(viu).length<3) return tela("Aqui, não. Procure mais um pouco."); SFX.erro();
-        palcoNovo({ foco, baloes:[balaoAra("Não achei. Hoje ele não anda mais em Cajamar. O que aconteceu?", "Usar a foto", encaixaFoto)], toca:encaixaFoto }); } })),
-      faixa:'<div class="pal-l foto-l"><img src="'+TREM_FOTO+'" alt="Locomotiva a vapor puxando vagões de pedra no pátio de Cajamar"><div class="pal-x"><p class="pal-t">Procure o trem na paisagem.</p><p class="pal-n">Pátio de Cajamar, 1982. Não é a Casa da Memória. Foto: Nilson Rodrigues.</p></div></div>' });
-    tela();
+  irTr("centro", 1190, ()=>{ TREM.foto = null; fotoIm(); const foco = { x0:950, x1:1580, alto:440 };
+    palcoNovo({ foco, baloes:[balaoAra("Olha esta foto de 1982! É o trem no pátio de Cajamar. Hoje ele não anda mais. O que aconteceu?", "Entrar na foto", encaixaFoto)], toca:encaixaFoto,
+      faixa:'<div class="pal-l foto-l"><img src="'+TREM_FOTO+'" alt="Locomotiva a vapor puxando vagões de pedra no pátio de Cajamar"><p class="pal-n pal-x">Pátio de Cajamar, 1982. O pátio não ficava aqui, na Casa da Memória. Foto: Nilson Rodrigues.</p></div>' });
   });
 }
 function encaixaFoto(){
   const F = TREM.foto = { x:1060, y:-30, k:0 }, foco = { x0:950, x1:1580, alto:560 }; let foi = false;
-  const vai = ()=>{ if(foi) return; foi = true; const de = [F.x,F.y]; palcoNovo({ foco }); SFX.carimbo(); anima(420, t=>{ const k = suave(t); F.x = de[0]+(FOTO_ALVO[0]-de[0])*k; F.y = de[1]+(FOTO_ALVO[1]-de[1])*k; F.k = k; }, ()=>setTimeout(()=>{ SFX.apito(); fundido(()=>{ TREM.foto = null; trVai(1); giveItem("trem"); unlockCard("capela1931"); beginPlace("agulha", 400); }, agulha); }, reduced?200:700)); };
+  const vai = ()=>{ if(foi) return; foi = true; const de = [F.x,F.y]; palcoNovo({ foco }); SFX.carimbo(); anima(420, t=>{ const k = suave(t); F.x = de[0]+(FOTO_ALVO[0]-de[0])*k; F.y = de[1]+(FOTO_ALVO[1]-de[1])*k; F.k = k; }, ()=>setTimeout(()=>{ SFX.apito(); fundido(()=>{ TREM.foto = null; trVai(1); giveItem("trem"); if(jogo.VIEW!=="lateral") unlockCard("capela1931"); beginPlace("agulha", 400); }, agulha); }, reduced?200:700)); };
   palcoNovo({ foco, alvos:[{ id:"foto", x:()=>F.x, y:()=>F.y, w:236, h:138, rot:"Foto do pátio. Encaixar na paisagem", ao:vai, arrasta:{ move:(x,y)=>{ F.x = x; F.y = y; }, solta:(x,y)=>{ if(Math.hypot(x-FOTO_ALVO[0],y-FOTO_ALVO[1])<150) vai(); else { SFX.erro(); anima(260, t=>{ F.x = x+(1060-x)*t; F.y = y+(-30-y)*t; }); } } } }],
     faixa:'<div class="pal-l"><p class="pal-t">Arraste a foto até a moldura.</p><button type="button" class="pal-o vai" id="ftOk">Encaixar</button></div>', pronto:f=>{ f.querySelector("#ftOk").onclick = vai; } });
 }
@@ -1158,14 +1169,15 @@ function agulha(){
   const foco = { x0:196, x1:1014, alto:250, pe:190 }; let i = 0; TREM.ag = 1; TREM.reg = null; TREM.vag = null;
   const vira = n=>{ TREM.ag = n; TREM.t = performance.now(); SFX.chave(); document.getElementById("cenaSr").textContent = "A agulha aponta para "+AG_NOME[AG_ORD[n]]+"."; const d = document.getElementById("agDir"); if(d) d.textContent = "Agulha: "+AG_NOME[AG_ORD[n]]; };
   const tela = (aviso)=>{ const v = VAGS[i]; if(!TREM.vag || TREM.vag.fase!=="espera") TREM.vag = { k:v.k, fase:"espera", t:0, r:"gato" };
-    palcoNovo({ foco, evita:()=>[[540,-60,660,260]], baloes:[balaoAra(aviso||(i ? ["","Agora vem a lenha.","Lá vem gente!","O último vagão."][i] : "1971! O trilho se divide aqui. Vire a agulha."))],
+    palcoNovo({ foco, evita:()=>[[540,-60,660,260]], baloes:[balaoAra(aviso||(i ? ["","Agora vem a lenha.","Lá vem gente!","O último vagão."][i] : "Em 1971, o trilho se dividia aqui. Vire a agulha."))],
       alvos:[{ id:"ag", x:494, y:40, w:76, h:120, rot:"Alavanca da agulha: virar", ao:()=>vira((TREM.ag+1)%3) }].concat(AG_ORD.map((r,n)=>({ id:r, x:RAMAL[r][4], y:-162, w:150, h:104, cls:"quieto", lb:AG_NOME[r], rot:"Virar a agulha para "+AG_NOME[r]+", onde "+AG_TEM[r], ao:()=>vira(n) }))),
       faixa:'<div class="pal-l"><div class="pal-x"><p class="pal-t">'+v.t+'</p><p class="pal-n"><span id="agDir" aria-live="polite">Agulha: '+AG_NOME[AG_ORD[TREM.ag]]+'</span>. Vagão '+(i+1)+' de 4.</p></div><button type="button" class="pal-o vai" id="agVai">Mandar</button></div>',
       pronto:f=>{ f.querySelector("#agVai").onclick = ()=>palAceitaTr(manda); } }); };
   const manda = ()=>{ const v = VAGS[i], r = AG_ORD[TREM.ag], w = TREM.vag, ok = v.ok.includes(r); w.r = r; w.fase = "anda"; palcoNovo({ foco }); SFX.vapor();
     anima(1500, t=>{ w.t = suave(t); }, ()=>{ if(ok){ SFX.item(); i++; TREM.vag = null; if(i<4) tela(i===3 && r==="gato" ? "O Gato Preto também tinha casas." : null); else medir(); }
       else { SFX.erro(); anima(900, t=>{ w.t = 1-suave(t); }, ()=>{ w.fase = "espera"; w.t = 0; tela("Lá "+AG_TEM[r]+". O vagão voltou."); }); } }); };
-  tela();
+  const f0 = { x0:196, x1:1100, alto:270, pe:190 }, parou = ()=>palcoNovo({ foco:f0, baloes:[balaoAra("Nunca chegou lá! Os trilhos pararam aqui, em terras que hoje são de Cajamar.", "Virar a agulha", ()=>tela())], toca:()=>tela() });
+  palcoNovo({ foco:f0, baloes:[balaoAra("Em 1910, o Estado autorizou um trem de Perus até Pirapora. Será que ele chegou?", "Ver no mapa", parou)], toca:parou });
 }
 const palAceitaTr = fn=>{ SFX.act(); fn(); };
 /* duas réguas de 30 cm entre os trilhos */
@@ -1200,6 +1212,9 @@ function desenhaAgulha(now){
   /* trilho que chega e os três caminhos; o que está ligado fica escuro e inteiro */
   for(let y=48;y<560;y+=22){ const s = agEsc(Math.min(y,330)); rect(600-46*s,y-3,92*s,8*s,M["madeira-escura"]); } for(const l of [-1,1]) ln(M.grafite,7,600+30*agEsc(40)*l,40,600+30*agEsc(330)*l,330,600+30*agEsc(330)*l,560);
   const lig = AG_ORD[TREM.ag]; AG_ORD.forEach(r=>{ if(r!==lig) trilhoVivo(r, tom(M.areia,.62), true); }); trilhoVivo(lig, M.grafite, true); trilhoVivo(lig, M.grafite);
+  /* o caminho até Pirapora ficou só no papel: linha pontilhada, sem trilho, e o nome */
+  ctx.save(); ctx.setLineDash([18,15]); ctx.lineWidth = 6; ctx.strokeStyle = M["madeira-escura"]; for(const d of [-13,13]){ ctx.beginPath(); ctx.moveTo(664,70+d*.8); ctx.bezierCurveTo(760,30+d*.7,900,22+d*.6,1240,14+d*.5); ctx.stroke(); } ctx.restore();
+  ln(M["madeira-escura"],7,960,64,960,-6); rect(882,-46,156,50,M.cal); rect(882,-46,156,5,M["madeira-escura"]); txt("PIRAPORA",960,-26,19,M.grafite,"center",800); txt("só no papel",960,-8,14,M.grafite,"center",700);
   if(TREM.vag){ const [x,y] = noRamal(TREM.vag.r, TREM.vag.t); vagaoTras(TREM.vag.k, x, y); }
   sepia(.86);
   /* o caminho ligado e a alavanca em cor: é onde o aluno mexe */
@@ -1226,11 +1241,14 @@ function vila(){
   const ok = ()=>palcoFecha(); palcoNovo({ foco:{ x0:L.x-200, x1:L.x+420, alto:300 }, baloes:[balaoAra("O trem parou no Gato Preto. Quem vivia aqui?", "Vamos ver", ok)], toca:ok });
 }
 function acheiVila(h){ const v = VILA.find(q=>q.x===h.x); aoLado(v.x, ()=>{ tr().q[v.id] = 1; save(); setGoal(); if(v.som==="banda") SFX.banda(); else (SFX[v.som]||SFX.vozes)();
-  const ok = ()=>{ palcoFecha(); if(vilaN()===4) vilaFim(); }; palcoNovo({ foco:{ x0:v.x-210, x1:v.x+210, alto:330 }, baloes:[{ quem:v.quem, t:v.t, x:v.x, y:v.y, w:v.w, alto:v.alto, bt:vilaN()===4?"Que vila!":"Ver mais", ao:ok }], toca:ok }); }, v.w/2+34); }
-function vilaFim(){ const foco = { x0:L.x-240, x1:L.x+240, alto:300 }, fim = ()=>{ trVai(3); fundido(()=>beginPlace("centro", 1240), tempoPassa); }, doc = ()=>palcoNovo({ foco, baloes:[balaoAra("Quem prova? Um documento de 1912 já conta 25 casas de operários aqui.", "E depois?", fim)], toca:fim });
+  const ok = ()=>{ palcoFecha(); if(vilaN()===4 && tr().p<5 && !TREM.procura) vilaFim(); }; palcoNovo({ foco:{ x0:v.x-210, x1:v.x+210, alto:330 }, baloes:[{ quem:v.quem, t:v.t, x:v.x, y:v.y, w:v.w, alto:v.alto, bt:vilaN()===4 && tr().p<5?"Que vila!":"Ver mais", ao:ok }], toca:ok }); }, v.w/2+34); }
+function vilaFim(){ TREM.procura = 0; const foco = { x0:L.x-240, x1:L.x+240, alto:300 }, fim = ()=>{ TREM.procura = 0; trVai(3); fundido(()=>beginPlace("centro", 1240), tempoPassa); };
+  const doc = ()=>{ const dica = segDica(); palcoNovo({ foco, baloes:[balaoAra("Quem prova? Um documento de 1912 já conta 25 casas de operários aqui."+(dica ? " Antes de ir: "+dica.charAt(0).toLowerCase()+dica.slice(1) : ""), dica ? "" : "E depois?", fim)], toca:dica ? null : fim,
+    faixa:dica ? '<div class="pal-ops pal-duo"><button type="button" class="pal-o" id="vfS">Procurar os segredos</button><button type="button" class="pal-o vai" id="vfV">E depois, o que houve?</button></div>' : "", pronto:f=>{ const p = f.querySelector("#vfS"); if(!p) return; p.onclick = ()=>{ SFX.act(); TREM.procura = 1; palcoFecha(); setGoal(); }; f.querySelector("#vfV").onclick = ()=>{ SFX.act(); fim(); }; } }); };
   palcoNovo({ foco, baloes:[balaoAra("O trem levava pedra. Mas em volta dele tinha uma vida inteira.", "Quem prova isso?", doc)], toca:doc }); }
 function acheiEscondido(h){ const t = h.x>1200; jogo.S.secrets = Object.assign({}, jogo.S.secrets||{}, t?{ tropa:true }:{ patio:true }); save(); SFX.carimbo();
-  palcoNovo({ foco:{ x0:h.x-220, x1:h.x+220, alto:t?430:300 }, baloes:[balaoAra(t ? "Uma tropa de mulas e uma carroça! Antes do trem, era assim que a cal ia embora." : "Uma placa meio escondida! Segredo guardado no quadro.", "Legal!", palcoFecha)], toca:palcoFecha }); }
+  const seg = ()=>{ palcoFecha(); setGoal(); if(TREM.procura && !segFalta().length) vilaFim(); };
+  palcoNovo({ foco:{ x0:h.x-220, x1:h.x+220, alto:t?430:300 }, baloes:[balaoAra(t ? "Uma tropa de mulas e uma carroça! Antes do trem, era assim que a cal ia embora." : "Uma placa meio escondida! Segredo guardado no quadro.", "Legal!", seg)], toca:seg }); }
 function mula(x, y, s, c){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); for(const lx of [-22,-12,14,24]) rect(lx,-26,6,28,tom(c,.8)); el(0,-38,34,17,c); pg(c,22,-46,44,-74,56,-66,36,-32); el(56,-68,14,8,c,.4); pg(c,44,-74,42,-92,50,-78); pg(c,50,-74,52,-91,57,-76); ln(tom(c,.7),4,-32,-42,-40,-20); rect(-18,-62,16,26,M.creme); rect(2,-62,16,26,M.creme); ctx.restore(); }
 function desenhaVila(now){
   nuvens([[200,-620,1.2],[900,-720,1],[1700,-640,1.3],[2300,-720,1]]); hillBand(30,-330,120,tom(M.grama,.92),.3);
@@ -1265,9 +1283,27 @@ function desenhaVila(now){
 
 /* ---- 4. o tempo passa: o pátio de Cajamar se desfaz até a paisagem de agora ---- */
 const some = (f,a,b)=>1-suave((f-a)/(b-a));
-/* o terreno de agora, sem prédio nenhum: o lugar exato do pátio não é a Casa da Memória, e o jogo não diz onde é */
-function desenhaPatioHoje(now){ nuvens([[700,-560,1.1],[1250,-640,1.3],[1800,-560,1]]); hillBand(20,-300,150,tom(M.mata,.9),.3); hillBand(70,-190,80,M.mata,.42); for(let x=-200;x<2600;x+=74){ const r=((x*31+900)%100)/100; eucaL(x+r*30,-150,120+r*70); }
-  rect(L.cam-3000,-150,6000,1500,M["grama-clara"]); rect(L.cam-3000,-150,6000,14,M.grama); for(let x=0;x<2500;x+=52){ const r=((x*71+900)%100)/100; capim(x,x+34,-96+r*300,24+r*20,[M.grama,M["folha-viva"],M.palha],6); } if(TREM.patio) desenhaPatio(TREM.patio.f, now); }
+/* o terreno de agora, desenhado a partir de imagem de satélite de 2025: brita, montes de pedra, restos de concreto, a mata do ribeirão, os galpões, o paredão e o lago da pedreira. Sem trilho: não dá para afirmar que sobrou algum */
+function monte(x, y, w, h, c){ pg(tom(c,.86),x-w/2,y,x-w*.2,y-h*.8,x+w*.04,y-h,x+w*.3,y-h*.6,x+w/2,y); pg(c,x-w/2,y,x-w*.2,y-h*.8,x+w*.04,y-h,x+w*.02,y); for(let i=0;i<7;i++) el(x-w*.34+i*w*.11,y-4-(i%3)*h*.16,3.4,2.4,tom(c,i%2?1.1:.76)); }
+function desenhaPatioHoje(now){
+  const br = M["cinza-claro"], pd = M.cinza; nuvens([[700,-560,1.1],[1250,-660,1.3],[1800,-560,1]]); hillBand(20,-340,120,tom(M.mata,1.12),.3); hillBand(70,-250,70,M.mata,.42);
+  for(let x=-200;x<2800;x+=46){ const r=((x*37+900)%100)/100; copa(x+r*20,-222-r*34,30+r*16,r>.5?M.mata:M["mata-escura"],M["folha-viva"]); }
+  /* casas na encosta e os galpões, do outro lado do ribeirão */
+  for(const [hx,hy,w] of [[700,-262,52],[762,-280,46],[826,-258,54],[600,-272,48]]){ rect(hx-w/2,hy-22,w,24,M.creme); pg(M.telha,hx-w/2-5,hy-21,hx+w/2+5,hy-21,hx+w/2-8,hy-40,hx-w/2+8,hy-40); rect(hx-5,hy-15,10,17,M["madeira-escura"]); }
+  for(const [gx,gw] of [[560,250],[846,210]]){ rect(gx,-214,gw,62,M.cal); pg(pd,gx-8,-212,gx+gw+8,-212,gx+gw-14,-240,gx+14,-240); for(let i=1;i<8;i++) ln(tom(pd,.84),2,gx+i*gw/8,-240,gx+i*gw/8,-212); rect(gx+gw/2-20,-192,40,40,tom(pd,.7)); }
+  /* paredão da pedreira em degraus e o lago verde-escuro */
+  for(const [y,x0,x1,k] of [[-330,1540,2140,.94],[-292,1500,2200,.84],[-252,1470,2260,.74]]){ rect(x0,y,x1-x0,42,tom(pd,k)); rect(x0,y,x1-x0,6,tom(pd,k*1.2)); for(let x=x0+14;x<x1;x+=38){ const r=((x*53)%100)/100; ln(tom(pd,k*.86),2,x+r*12,y+8,x+r*12-6,y+38); } for(let x=x0+20;x<x1;x+=116) copa(x,y+2,11,M.mata,M["folha-viva"]); }
+  pg("#1F5A4A",1440,-212,2320,-212,2380,-148,1400,-148); pg("#2B6E5B",1470,-212,2300,-212,2316,-194,1456,-194); for(let i=0;i<9;i++){ const v = reduced?0:Math.sin(now/900+i)*8; ln("#6FA898",2.4,1490+i*92+v,-184+(i%3)*12,1524+i*92+v,-184+(i%3)*12); }
+  /* mata que acompanha o ribeirão */
+  for(let x=-200;x<1430;x+=40){ const r=((x*29+900)%100)/100; copa(x+r*16,-150-r*16,26+r*16,r>.4?M["mata-escura"]:M.mata,M.mata); } for(let x=1420;x<2700;x+=52){ const r=((x*41)%100)/100; copa(x,-138,15+r*9,M.mata,M["folha-viva"]); }
+  /* chão de brita */
+  rect(L.cam-3000,-134,6000,1500,br); rect(L.cam-3000,-134,6000,8,tom(br,.86)); for(let x=0;x<2600;x+=33){ const r=((x*71+900)%100)/100; el(x,-112+r*330,16+r*26,3+r*3,tom(br,r>.5?1.05:.92)); el(x+14,-96+((x*13)%100)*2.9,3,2,pd); }
+  for(const [x,w,h] of [[1016,170,64],[1128,110,40],[1512,210,78]]) monte(x,-66,w,h,x===1128?M.cal:pd);
+  /* restos de concreto: anéis e muretas */
+  for(const [x,y,r] of [[1300,-62,58],[1398,-48,42]]){ el(x,y,r,r*.3,tom(M.concreto,.72)); rect(x-r,y-26,r*2,26,M.concreto); el(x,y-26,r,r*.3,tom(M.concreto,1.1)); el(x,y-26,r*.76,r*.21,tom(M.concreto,.58)); el(x,y-24,r*.6,r*.14,M.mata); } rect(1180,-84,66,22,tom(M.concreto,.9)); rect(1180,-84,66,5,M.concreto);
+  for(const [x,y,r] of [[930,-72,22],[1230,-80,18],[1262,-70,13],[1610,-64,24],[1650,-60,16],[1690,-20,20],[812,-20,24]]) copa(x,y,r,M.mata,M["folha-viva"]);
+  for(let x=700;x<1900;x+=94){ const r=((x*37)%100)/100; capim(x,x+30,70+r*150,24,[M.grama,M["folha-viva"],M.palha],6); }
+  if(TREM.patio) desenhaPatio(TREM.patio.f, now); }
 function desenhaPatio(f, now){
   const base = some(f,.72,1), cam = (a,fn)=>{ if(a<=.01) return; ctx.save(); ctx.globalAlpha = a; fn(); ctx.restore(); };
   if(base<=.01) return; const x0 = 1240;
@@ -1291,8 +1327,8 @@ function tempoPassa(){
     pronto:fx=>{ const r = fx.querySelector("#tpR"), poe = v=>{ if(foi) return; P.f = v/100; r.value = v; const q = quando(P.f); fx.querySelector("#tpQ").textContent = q; r.setAttribute("aria-valuetext", q); SONS.forEach(s=>{ const e = fx.querySelector('[data-s="'+s[0]+'"]'), c = P.f>=s[2]; if(c!==e.classList.contains("foi")){ e.classList.toggle("foi", c); if(c) document.getElementById("cenaSr").textContent = "Sumiu: "+s[1]+"."; } }); toca(P.f); ult = v; if(v>=100) silencio(); };
       r.oninput = ()=>poe(+r.value); let an = false; fx.querySelector("#tpB").onclick = ()=>{ if(an || foi) return; an = true; const de = ult, ate = Math.min(100,de+25); anima(900, t=>poe(de+(ate-de)*t), ()=>{ an = false; }); }; r.focus({ preventScroll:true }); toca(0); } });
   /* três segundos sem fala e sem som: é o momento da missão */
-  const silencio = ()=>{ foi = true; setTimeout(()=>{ P.f = 1; TREM.patio = null; palcoNovo({ foco, sr:"Silêncio. O pátio não está mais aqui." }); setTimeout(()=>{ if(L.place!=="patio") return; const fim = ()=>{ trVai(4); fundido(()=>beginPlace("casa", 520), oQueGuardar); };
-    palcoNovo({ foco:{ x0:1000, x1:1480, alto:300 }, baloes:[balaoAra("O trem parou nos anos 1980. Depois, boa parte das construções foi demolida.", "O que sobrou?", fim)], toca:fim }); }, 3000); }, reduced?0:260); };
+  const silencio = ()=>{ foi = true; setTimeout(()=>{ P.f = 1; TREM.patio = null; palcoNovo({ foco, sr:"Silêncio. Hoje: chão de pedra, mato, um lago verde e morros. O pátio não está mais aqui." }); setTimeout(()=>{ if(L.place!=="patio") return; const fim = ()=>{ trVai(4); fundido(()=>beginPlace("casa", 520), oQueGuardar); };
+    palcoNovo({ foco:{ x0:1000, x1:1480, alto:300 }, baloes:[balaoAra("O trem parou nos anos 1980, e quase tudo foi demolido. Hoje é assim: pedra, mato e um lago onde era a pedreira.", "O que sobrou?", fim)], toca:fim, faixa:'<p class="pal-n">Desenho feito a partir de imagem de satélite de 2025. A área é particular: não entre.</p>' }); }, 3000); }, reduced?0:260); };
 }
 
 /* ---- 5. o que guardar: três lugares para seis coisas ---- */
@@ -1426,7 +1462,7 @@ function flagCAJ(x, y, w, h){
 const GROUND_BOTTOM = { mirante:300, casa:140, agulha:200, gatopreto:120, base:140, centro:264, parque:320, morro:200, externa:90, arena:120 };
 function morroG(x){ if(x<400) return 0; if(x<1700) return 260*(1-Math.cos(Math.PI*(x-400)/1300))/2; if(x<2000) return 260; return Math.max(0,260*(1-(x-2000)/300)); }
 const PLACES = {
-  centro:{ name:"Centro", mission:"centro", W:1700, start:160, ground:x=> x<880?0 : x<980?(x-880)/100*80 : 80, hot:[{x:1170,step:0},{x:1170,lb:"Entrar no museu",ao:()=>beginPlace("casa",190),feito:()=>jogo.S.steps.centro<1},{x:795,extra:"brasao"},{get x(){ return famX("centro"); },fala:"familia",fora:true,folga:124}] },
+  centro:{ name:"Centro", mission:"centro", W:2420, start:160, ground:x=> x<880?0 : x<980?(x-880)/100*80 : 80, hot:[{x:1170,step:0},{x:1170,lb:"Entrar no museu",ao:()=>beginPlace("casa",190),feito:()=>jogo.S.steps.centro<1},{x:795,extra:"brasao"},{x:2110,lb:"Igreja de São Sebastião",ao:naIgreja,feito:()=>!!cardState("capela1931") && !!(jogo.S.secrets||{}).igreja},{get x(){ return famX("centro"); },fala:"familia",fora:true,folga:124}] },
   parque:{ name:"Parque Natural Municipal", mission:"ponunduva", W:2000, start:120, right:"morro", rightLabel:"Morro da Placa", ground:()=>0, hot:[{x:330,step:0},{x:820,step:1},{x:1262,step:2},{x:1660,step:3},{x:490,extra:"placa"},{x:1745,fala:"moradora"},{get x(){ return famX("parque"); },fala:"familia",fora:true,folga:124}] },
   morro:{ name:"Morro da Placa", mission:"ponunduva", bike:true, W:2300, start:80, left:"parque", leftLabel:"Parque Natural", ground:morroG, hot:[{x:430,step:4},{x:1100,step:5},{x:1820,step:6},{get x(){ return famX("morro"); },fala:"familia",fora:true,folga:124}] },
   externa:{ name:"Boiódromo, área externa", mission:"jordanesia", aPe:true, W:2000, start:1000, leftSecret:"arena", ground:()=>0,
@@ -1438,22 +1474,42 @@ const PLACES = {
   casa:{ name:"Casa da Memória, por dentro", mission:"centro", solto:true, W:1240, start:190, ground:()=>0, meta:()=>"Museu da cidade", prox:()=>70, hot:[{x:70,vai:"centro",vx:1170}] },
   patio:{ name:"O pátio do trem, 1971", mission:"centro", solto:true, W:2400, start:1240, ground:()=>0, meta:()=>"Passe o tempo", prox:()=>null, hot:[] },
   agulha:{ name:"A linha do trem, 1971", mission:"centro", solto:true, W:1200, start:400, ground:()=>0, meta:()=>"Vire a agulha do trilho", prox:()=>null, hot:[] },
-  gatopreto:{ name:"Gato Preto", chega:"1971", mission:"centro", solto:true, W:2460, start:130, left:"centro", leftLabel:"Voltar para hoje", ground:()=>0, meta:()=>"Quem vivia aqui? "+vilaN()+" de 4", prox:()=>{ const v = VILA.find(q=>!tr().q[q.id]); return v ? v.x : null; },
-    hot:VILA.map(v=>({ x:v.x, pessoa:true, ao:acheiVila, feito:()=>!!tr().q[v.id] })).concat([[30,"patio"],[1310,"tropa"]].map(([x,k])=>({ x, quieto:true, y:k==="tropa"?-160:-80, ao:acheiEscondido, feito:()=>!!(jogo.S.secrets && jogo.S.secrets[k]) }))) }
+  gatopreto:{ name:"Gato Preto", chega:"1971", mission:"centro", solto:true, W:2460, start:130, left:"centro", leftLabel:"Voltar para hoje", ground:()=>0, meta:()=>{ const n = segFalta().length; return tr().p>=5 || TREM.procura ? (n ? "Ache "+(n>1?"os 2 segredos":"o segredo")+": "+segFalta().map(q=>q[0]==="patio"?"no mato da entrada":"no caminho do morro").join(" e ") : "Passeie pela vila") : "Quem vivia aqui? "+vilaN()+" de 4"; }, /* "Ir até lá": primeiro quem vivia aqui; depois, até perto do que está escondido, sem abrir; por fim, o trem */
+    prox:()=>{ const v = VILA.find(q=>!tr().q[q.id]); if(v && tr().p<5) return v.x; const f = segFalta().map(q=>q[0]==="patio" ? 135 : 1400).filter(x=>Math.abs(x-L.x)>60).sort((a,b)=>Math.abs(a-L.x)-Math.abs(b-L.x)); return f.length ? f[0] : segFalta().length ? null : TREM.procura ? 2390 : null; },
+    hot:VILA.map(v=>({ x:v.x, pessoa:true, folga:v.w/2+34, ao:acheiVila, feito:()=>!!tr().q[v.id] && tr().p<5 })).concat([{ get x(){ return TREM.procura ? 2390 : -9999; }, lb:"Seguir com o trem", ao:()=>vilaFim() }]).concat([[30,"patio"],[1310,"tropa"]].map(([x,k])=>({ x, quieto:true, y:k==="tropa"?-160:-80, ao:acheiEscondido, feito:()=>!!(jogo.S.secrets && jogo.S.secrets[k]) }))) }
 };
 
 
 /* figurantes por papel (A7): ninguém real, sem nome; só a moradora fala, e só relato */
 const S1 = ()=>jogo.S.steps||{};
-const AMB_P = { externa:GENTE.map(p=>({ x:p.x, a:p.a })).concat({ x:1808, a:FIG.boi4, get oi(){ return S1().jordanesia>2 ? "{n}, a pesquisa ajudou!" : ""; } }, familia("externa")), centro:[{ x:1560, a:FIG.ferroviario, get oi(){ return jogo.S.trem===3 ? "Oi, {n}! Vi a sua maquete." : "Oi, {n}!"; } }].concat(familia("centro")), parque:[{ x:215, a:FIG.guarda }, { x:1745, a:FIG.moradora, get oi(){ return S1().ponunduva>6 ? "{n}, o morro agradece!" : "Oi, {n}!"; } }].concat(familia("parque")), morro:familia("morro"), base:familia("base"), casa:[{ a:FIG.fam2, get x(){ return TREM.visita ? TREM.visita.x : -9999; } }] };
+const OLHA1 = { pack:false, skin:"#C68B59", shirt:M["roupa-azul"], pants:M.grafite, hat:M.grafite, hair:M.carvao }, OLHA2 = { pack:false, skin:"#F1C7A1", shirt:M.ouro, pants:M.jeans, hair:M.castanho, long:true };
+const AMB_P = { externa:GENTE.map(p=>({ x:p.x, a:p.a })).concat({ x:1808, a:FIG.boi4, get oi(){ return S1().jordanesia>2 ? "{n}, a pesquisa ajudou!" : ""; } }, familia("externa")), centro:[{ x:1790, a:FIG.ferroviario, get oi(){ return jogo.S.trem===3 ? "Oi, {n}! Vi a sua maquete." : "Oi, {n}!"; } }].concat(familia("centro")), parque:[{ x:215, a:FIG.guarda }, { x:622, a:OLHA1, oi:"Psiu, {n}! Tem passarinho no galho." }, { x:672, a:OLHA2 }, { x:1745, a:FIG.moradora, get oi(){ return S1().ponunduva>6 ? "{n}, o morro agradece!" : "Oi, {n}!"; } }].concat(familia("parque")), morro:familia("morro"), base:familia("base"), casa:[{ a:FIG.fam2, get x(){ return TREM.visita ? TREM.visita.x : -9999; } }] };
 const FIRST_PLACE = { centro:"centro", ponunduva:"parque", jordanesia:"externa" };
+/* Igreja de São Sebastião, como é hoje: amarela com frisos brancos, pórtico de arcos em ponta, torre em andares e flecha. Desenho do jogo, a partir de foto da Diocese de Jundiaí */
+function ogiva(cx, y, w, h, c){ ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx-w/2,y); ctx.lineTo(cx-w/2,y-h*.58); ctx.quadraticCurveTo(cx-w/2,y-h*.84,cx,y-h); ctx.quadraticCurveTo(cx+w/2,y-h*.84,cx+w/2,y-h*.58); ctx.lineTo(cx+w/2,y); ctx.closePath(); ctx.fill(); }
+function igrejaSS(x, y, k){ const A = "#EDB31C", S = tom(A,.82), B = M.branco, V = "#D98A1E"; ctx.save(); ctx.translate(x,y); ctx.scale(k,k);
+  rect(-236,-10,472,10,M.concreto); rect(-226,-5,452,5,tom(M.concreto,.84));
+  /* nave: empena baixa, cunhais brancos, janelas em ponta */
+  pg(A,-190,-10,-190,-232,-150,-238,-60,-262,60,-262,150,-238,190,-232,190,-10); pg(S,150,-10,150,-238,190,-232,190,-10);
+  for(const l of [-1,1]){ pg(B,l*190,-226,l*150,-232,l*60,-256,l*60,-246,l*150,-222,l*190,-216); rect(l<0?-190:176,-226,14,216,B); rect(l<0?-190:60,-196,130,8,B); el(l*182,-240,5,5,B); pg(B,l*182-6,-228,l*182+6,-228,l*182+4,-242,l*182-4,-242); el(l*182,-247,4,4,B);
+    ogiva(l*122,-62,46,112,B); ogiva(l*122,-68,34,98,M.chumbo); ogiva(l*122,-68,28,92,V); for(let i=0;i<6;i++) rect(l*122-14,-80-i*11,28,2.4,M["cinza-claro"]); rect(l*122-1,-152,2,30,M["cinza-claro"]); rect(l*122-27,-64,54,6,B); }
+  rect(-190,-46,380,10,B); rect(-190,-14,380,4,S);
+  /* torre: pórtico, nichos, sino, tambor e flecha */
+  rect(-66,-186,132,176,A); rect(48,-186,18,176,S); ogiva(0,-10,74,142,B); ogiva(0,-10,62,132,"#7A5A12"); rect(-25,-104,50,94,M.madeira); rect(-1,-104,2,94,M["madeira-escura"]); for(const dx of [-20,5]) for(const dy of [-96,-54]) rect(dx,dy,15,34,tom(M.madeira,.8)); el(-4,-56,2,2,M.ouro); el(4,-56,2,2,M.ouro); ogiva(0,-108,44,30,B); rect(-72,-46,30,8,B); rect(42,-46,30,8,B);
+  rect(-74,-194,148,10,B); rect(-60,-282,120,88,A); rect(44,-282,16,88,S); for(const l of [-1,1]){ ogiva(l*24,-200,28,64,B); ogiva(l*24,-203,20,52,M.creme); rect(l*24-4,-234,8,26,M.madeira); el(l*24,-238,4,4,M.madeira); rect(l<0?-60:52,-282,8,88,B); }
+  rect(-68,-292,136,10,B); rect(-52,-376,104,84,A); rect(38,-376,14,84,S); ogiva(0,-300,36,66,B); ogiva(0,-300,26,58,M.ceu); el(0,-332,9,10,M["madeira-escura"]); rect(-11,-326,22,5,M["madeira-escura"]); for(const l of [-52,45]) rect(l,-376,7,84,B);
+  rect(-60,-386,120,10,B); pg(A,-40,-386,-36,-428,36,-428,40,-386); pg(S,20,-386,18,-428,36,-428,40,-386); for(const dx of [-23,0,23]) ogiva(dx,-392,11,30,B); rect(-42,-436,84,8,B); pg(A,-34,-436,0,-540,34,-436); pg(S,8,-436,0,-540,34,-436);
+  ln(M.grafite,4,0,-576,0,-538); ln(M.grafite,4,-12,-564,12,-564); ctx.restore(); }
+/* o papel de 1931 fala de uma capela; ninguém provou que é a mesma construção, e o jogo diz isso */
+function naIgreja(h){ aoLado(h.x, ()=>{ const foco = { x0:h.x-250, x1:h.x+250, alto:540 }, fim = ()=>{ palcoFecha(); jogo.S.secrets = Object.assign({}, jogo.S.secrets||{}, { igreja:true }); save(); unlockCard("capela1931", setGoal); }, sabe = ()=>palcoNovo({ foco, baloes:[balaoAra("Ainda não sabemos. O papel não conta quem construiu a capela, nem quando.", "Guardar esta pista", fim)], toca:fim });
+  palcoNovo({ foco, baloes:[balaoAra("Esta é a Igreja de São Sebastião. Em 1931, um papel já falava de casamentos na capela dele, em Água Fria.", "É a mesma construção?", sabe)], toca:sabe }); }, 90); }
 function drawPlace(id, now){
   const p=PLACES[id], g=p.ground;
   if(id==="mirante") return desenhaMirante(now); if(id==="agulha") return desenhaAgulha(now); if(id==="patio") return desenhaPatioHoje(now); if(id==="gatopreto") return desenhaVila(now); if(id==="casa") return desenhaCasa(now);
   if(id==="centro"){
     nuvens([[180,-640,1.4],[820,-780,1],[1320,-560,1.2],[1640,-940,1.1],[-120,-1000,1],[560,-1160,1.2]]);
     hillBand(10,-260,70,M["grama-clara"],0.3); hillBand(60,-190,50,M.grama,0.5);
-    arvore(-130,-80,240); arvore(1760,-80,250); arvore(1890,-80,210);
+    arvore(-130,-80,240); arvore(1760,-80,250); arvore(1860,-80,200); arvore(2390,-80,250); arvore(2560,-80,220);
     palmeira(642,-80,250);
     /* prédio administrativo de dois pavimentos, no plano de cima */
     const PX=30, PW=590, PT=-300;
@@ -1472,7 +1528,7 @@ function drawPlace(id, now){
     ln(M.cinza,4,868,-44,976,-126); ln(M.cinza,4,868,-44,868,-4); for(let k=0;k<9;k++){ const xx=872+k*12; ln(M.cinza,2,xx,-46-k*9.4,xx,-6-k*9.4); }
     poste(864,0,190); poste(996,-80,190);
     /* plano de cima: pátio e muro com o segundo brasão */
-    rect(980,-80,860,40,M.concreto); for(let xx=990;xx<1840;xx+=48) rect(xx,-80,2,40,tom(M.concreto,.9)); rect(980,-44,860,44,M.creme); rect(980,-48,860,6,M.cal); rect(980,-8,860,8,tom(M.creme,.9));
+    rect(980,-80,1820,40,M.concreto); for(let xx=990;xx<2800;xx+=48) rect(xx,-80,2,40,tom(M.concreto,.9)); rect(980,-44,1820,44,M.creme); rect(980,-48,1820,6,M.cal); rect(980,-8,1820,8,tom(M.creme,.9));
     rect(1036,-46,96,44,M.cal); rect(1126,-46,6,44,tom(M.cal,.84)); if(IMOK("brasao")) ctx.drawImage(IM.brasao,1066,-44,34,31); txt("DE CAJAMAR",1084,-8,7,M.grafite,"center",800);
     /* Casa da Memória: casa térrea, telhado de quatro águas, varanda com pilares quadrados e mãos-francesas */
     rect(1008,-232,528,152,tom(M.creme,.92)); rect(1008,-232,528,26,tom(M.creme,.8));
@@ -1491,11 +1547,12 @@ function drawPlace(id, now){
     arvore(1666,-80,240,[tom(M.ouro,.84),M.ouro,"#FFD700"]); for(const [fx,fy] of [[1620,-74],[1700,-70],[1648,-66],[1724,-76]]) el(fx,fy,4,2,M.ouro);
     rect(1584,-150,8,70,M.tronco); rect(1588,-150,4,70,tom(M.tronco,.8)); rect(1666,-150,8,70,M.tronco); rect(1670,-150,4,70,tom(M.tronco,.8));
     rect(1560,-208,140,60,M["madeira-escura"]); rect(1560,-208,140,4,M.madeira); rect(1696,-208,4,60,tom(M["madeira-escura"],.78)); txt("Museu Municipal",1629,-192,12,M.palha); txt("Casa da Memória",1629,-170,15,M.creme,"center",800);
+    igrejaSS(2110,-80,.92);
     /* calçada, rua e canteiro */
-    rect(-200,0,2200,46,M.concreto); rect(-200,0,2200,3,tom(M.concreto,.84)); for(let xx=-180;xx<2000;xx+=64) rect(xx,3,2,43,tom(M.concreto,.9));
+    rect(-200,0,3000,46,M.concreto); rect(-200,0,3000,3,tom(M.concreto,.84)); for(let xx=-180;xx<2800;xx+=64) rect(xx,3,2,43,tom(M.concreto,.9));
     rect(170,-31,92,8,M.madeira); rect(170,-23,92,4,tom(M.madeira,.78)); rect(174,-62,84,7,M.madeira); rect(174,-50,84,7,M.madeira); rect(174,-43,84,2,tom(M.madeira,.78)); rect(178,-62,5,62,M.tronco); rect(250,-62,5,62,M.tronco); rect(253,-62,2,62,tom(M.tronco,.8));
-    rect(-200,46,2200,8,M.cal); rect(-200,54,2200,4,tom(M.concreto,.8)); rect(-200,58,2200,92,M.chumbo); for(let xx=300;xx<520;xx+=36) rect(xx,64,22,80,M.cal);
-    rect(-200,146,2200,6,M.cal); rect(-200,152,2200,200,M.grama); for(let xx=-190;xx<2010;xx+=44) copa(xx,170,26,M["folha-viva"],M.grama);
+    rect(-200,46,3000,8,M.cal); rect(-200,54,3000,4,tom(M.concreto,.8)); rect(-200,58,3000,92,M.chumbo); for(let xx=300;xx<520;xx+=36) rect(xx,64,22,80,M.cal);
+    rect(-200,146,3000,6,M.cal); rect(-200,152,3000,200,M.grama); for(let xx=-190;xx<2810;xx+=44) copa(xx,170,26,M["folha-viva"],M.grama);
   } else if(id==="parque"){
     nuvens([[300,-900,1.2],[1100,-1080,1],[1700,-860,1.3]]);
     hillBand(0,-470,50,M["mata-escura"],0.3);
@@ -1513,10 +1570,6 @@ function drawPlace(id, now){
     rect(410,-198,160,28,M.sinal); rect(418,-192,128,3,M.branco); rect(418,-186,142,3,M.branco); rect(418,-180,104,3,M.branco);
     for(let i=0;i<5;i++){ const cx2=428+i*25; ctx.strokeStyle=M.sinal; ctx.lineWidth=2.4; ctx.beginPath(); ctx.arc(cx2,-154,8,0,Math.PI*2); ctx.stroke(); ln(M.sinal,2.4,cx2-5.5,-159.5,cx2+5.5,-148.5); el(cx2,-154,2.4,2.4,M.grafite); }
     txt("SUJEITO A MULTA",490,-137,7,M.sinal,"center",800); rect(410,-132,160,8,M.pinho);
-    const sp=jogo.S.steps.ponunduva;
-    const seen=jogo.S.sitSeen||{};
-    if(sp<=3 && !seen.fogo){ for(const [gx,a] of [[1836,{ pack:false, skin:"#C68B59", shirt:"#2980B9", pants:"#3C3F42", hat:"#3C3F42", hair:"#1E1E1E" }],[1890,{ pack:false, skin:"#F1C7A1", shirt:"#E67E22", pants:"#2C4A7A", hat:"#16A085", hair:"#7A4A1E", long:true }]]){ drawPerson(gx,30,a,2.3,0); ctx.save(); ctx.translate(gx,30); ctx.strokeStyle="#6B4A2B"; ctx.lineWidth=6; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(-18,-50); ctx.lineTo(22,-42); ctx.moveTo(-16,-42); ctx.lineTo(24,-50); ctx.stroke(); ctx.restore(); }
-      ctx.strokeStyle="#6B4A2B"; ctx.lineWidth=7; ctx.lineCap="round"; for(const [x0,x1,y] of [[1930,1980,-6],[1935,1975,-14],[1940,1982,-2]]){ ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y-4); ctx.stroke(); } }
   } else if(id==="morro"){
     const sunset = entardecer();
     if(sunset){ el(2140,-700,70,70,"#FFD700"); } else nuvens([[300,-820,1.2],[1100,-1000,1],[1900,-900,1.4],[2400,-760,1]]);
@@ -1539,7 +1592,6 @@ function drawPlace(id, now){
     const PWd=150,PHt=124,px0=sx-PWd/2,py0=sy-170-PHt;
     for(let i=0;i<3;i++) for(let j=0;j<3;j++){ const c=(i+j)%2?M.cal:M.telha; rect(px0+i*PWd/3,py0+j*PHt/3,PWd/3+0.5,PHt/3+0.5,i===2?tom(c,.9):c); }
     rect(px0+PWd,py0,6,PHt,M.cinza); rect(px0,py0+PHt,PWd+6,3,M.cinza);
-    for(let xx=1680;xx<=1780;xx+=25){ rect(xx-3,-g(1720)-36,6,36,M.madeira); rect(xx,-g(1720)-36,3,36,tom(M.madeira,.78)); } rect(1676,-g(1720)-40,108,6,M.madeira); rect(1676,-g(1720)-34,108,2,tom(M.madeira,.78));
   } else if(id==="externa"){
     nuvens([[200,-1000,1.2],[900,-1180,1],[1500,-960,1.3]]);
     hillBand(20,-600,40,M["grama-clara"],0.22);
@@ -1610,7 +1662,7 @@ function drawTouroL(x,y){
   el(66,-36,26,21,C1); el(86,-26,14,12,tom(C1,1.25)); el(90,-28,3,3,M.carvao); ctx.strokeStyle=M.ouro; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(92,-17,6,0,Math.PI); ctx.stroke();
   el(52,-52,10,6,C2,-.6); circ(72,-42,4,M.branco); circ(73,-42,2.2,M.carvao);
   ctx.strokeStyle=M.creme; ctx.lineWidth=7; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(70,-54); ctx.quadraticCurveTo(84,-82,102,-74); ctx.moveTo(58,-52); ctx.quadraticCurveTo(44,-80,30,-74); ctx.stroke();
-  if(riding){ drawPerson(-6,-50,playerFig({sit:true}),2.3,0); }
+  if(riding){ drawPerson(-14,-10,playerFig({ sit:true, semChao:true }),2.3,0); ln(M.palha,4,20,-52,54,-46); }
   ctx.restore();
 }
 

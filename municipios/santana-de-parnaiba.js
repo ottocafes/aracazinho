@@ -539,7 +539,12 @@ const FICHA = {
 };
 const FIM = {
   visita:"Vá com a escola ou com a família. Antes de ir, confirme horários e condições com a Secretaria de Cultura e Turismo: <span style=\"white-space:nowrap\">(11) 4622-8700</span>. A barragem se vê só de fora. Há casas com moradores: peça licença.",
-  fontes:"Polyanthéa do Tricentenário de Parnahyba, 1925. Alida Metcalf, 1992. Schunk, 2018, Revista BBM. Revista Temporalidades (UFMG), v. 9, n. 2, 2017. Mota, C., USP, 2007. Processo de tombamento 21946/82. Iphan, 2024, Samba de Bumbo Paulista. IBGE, malha municipal. Prefeitura de Santana de Parnaíba, página da Secretaria de Cultura e Turismo. Locais na plataforma CircuitoBR. Lei federal 8.623/1993, Decreto 946/1993 e Portaria MTur 37/2021 (profissão de guia de turismo). Ministério do Turismo, serviço Cadastrar Guia de Turismo (gov.br). A fonte completa de cada figurinha está no Arquivo, na estante da base.",
+  /* cada fonte: [nome, detalhe] */
+  fontes:[
+    { t:"Livros e estudos", i:"livro", f:[["Polyanthéa do Tricentenário de Parnahyba","1925"],["Alida Metcalf","1992"],["Schunk","Revista BBM, 2018"],["Revista Temporalidades","UFMG, v. 9, n. 2, 2017"],["Mota, C.","USP, 2007"]] },
+    { t:"Leis e decretos", i:"lei", f:[["Processo de tombamento 21946/82",""],["Lei federal 8.623/1993","Profissão de guia de turismo"],["Decreto 946/1993","Profissão de guia de turismo"],["Portaria MTur 37/2021","Profissão de guia de turismo"]] },
+    { t:"Órgãos públicos", i:"casa", f:[["Prefeitura de Santana de Parnaíba","Página da Secretaria de Cultura e Turismo"],["Iphan","Samba de Bumbo Paulista, 2024"],["IBGE","Malha municipal"],["Ministério do Turismo","Serviço Cadastrar Guia de Turismo (gov.br)"]] },
+    { t:"No lugar e na rede", i:"mapa", f:[["Plataforma CircuitoBR","Locais da cidade"]] } ], arquivo:true,
   links:[["https://circuitobr.com.br/sp/santana-de-parnaiba","Vitrine de Santana de Parnaíba","Atrativos, eventos e roteiros da cidade"],
     ["https://cidades.circuito.tur.br/sp/santana-de-parnaiba","Observatório público de Santana de Parnaíba","Indicadores do turismo, com fonte e data"]]
 };
@@ -642,12 +647,26 @@ const visita = (x,l)=>l.map((a,i)=>({ x:x+i*46, a }));
 function desenhaGente(){ CENA_G.forEach(p=>jogo.drawPerson(p.x,30-(p.y||0),p.a,2.3,0)); }
 
 /* --- base: a arquivista entrega a caixa; os palpites vêm logo depois --- */
-function caixaDaArquivista(){
-  const cs = ORDEM.filter(m=>falta1(m) && livre(m)), foco = { x0:Math.min(905,L.x)-190, x1:Math.max(905,L.x)+190, alto:320 };
-  if(cs.length<2) return abreCaixa("largo", foco);
-  palcoNovo({ foco, baloes:[balaoP(905,"Tenho "+(cs.length>2?"três":"duas")+" caixas. Qual você quer abrir primeiro?")], faixa:opcoes(cs.map(m=>"A caixa "+daCaixa(m))), pronto:f=>liga(f,i=>abreCaixa(cs[i],foco)) });
+const OB = h=>'<svg viewBox="0 0 64 64" aria-hidden="true">'+h+'</svg>';
+const OBJ_MESA = {
+  mirante:{ n:"Pena", certo:["mirante"], dica:"Pássaro gosta de lugar alto.", svg:OB('<g transform="rotate(32 32 32)">'+D("M32 4 Q48 20 41 44 L32 54 L23 44 Q16 20 32 4z",M.fuligem)+D("M32 4 Q48 20 41 44 L32 54z",M.grafite)+T("M32 12 V62",M["cinza-claro"],2.4)+T("M32 26 l8 -5 M32 36 l8 -5 M32 26 l-8 -5 M32 36 l-8 -5",M.chumbo,1.6)+'</g>') },
+  parede:{ n:"Torrão de terra", certo:["parede"], dica:"Procure uma parede antiga, numa rua.", svg:OB(D("M8 50 L12 26 L28 12 L48 17 L58 36 L54 50z",M.trilha)+D("M12 26 L28 12 L48 17 L34 30z",luz("trilha"))+D("M34 30 L48 17 L58 36 L54 50 H36z",sombra("trilha"))+E(20,38,3,2,M.cal)+E(28,44,2,1.500,M.cal)) },
+  largo:{ n:"Chave", certo:["largo"], dica:"Toda chave é de uma porta. Procure uma casa.", svg:OB('<g transform="translate(-2 14) rotate(-24 32 18) scale(.66)">'+chave(M["madeira-escura"],M.fuligem)+'</g>') },
+  barragem:{ n:"Lâmpada", certo:["barragem"], dica:"Pense em água que vira luz.", svg:OB(E(32,24,19,19,M["fachada-amarela"])+E(26,18,6,6,M.creme)+T("M26 26 l4 8 h4 l4 -8",M["madeira-escura"],2)+R(24,42,16,6,M.cinza)+R(25,49,14,5,M.chumbo)+R(28,55,8,4,M.cinza)) },
+  praca:{ n:"Chapéu", certo:["praca"], dica:"Muita gente chegava para a festa. Procure a praça.", svg:OB(E(32,44,28,9,M.palha)+D("M16 44 Q16 16 32 16 Q48 16 48 44z",M.palha)+D("M34 16 Q48 17 48 44 H40 Q42 26 34 16z",sombra("palha"))+R(16,36,32,6,M["madeira-escura"])) } };
+const LUG_MESA = [{ k:"mirante", n:"Morro do Major", x:64, y:52 }, { k:"parede", n:"Rua do Meio", x:172, y:62 }, { k:"largo", n:"Casa do Largo", x:290, y:56 }, { k:"praca", n:"Praça 14 de Novembro", x:98, y:144 }, { k:"barragem", n:"Barragem", x:292, y:158 }];
+const casaM = (x,y,c,k)=>'<g transform="translate('+x+' '+y+') scale('+(k||1)+')">'+R(0,-14,24,14,M[c])+D("M-3 -14 L5 -22 H19 L27 -14z",M.telha)+R(4,-10,5,6,M["esquadria-azul"])+R(14,-10,6,10,M["madeira-escura"])+'</g>', copaM = (x,y,r)=>R(x-1,y,3,r,M.madeira)+E(x,y,r,r,M.mata)+E(x-r*.3,y-r*.3,r*.55,r*.55,M["folha-viva"]);
+const mapaMesa = ()=>'<svg viewBox="0 0 360 220" aria-hidden="true">'+R(0,0,360,220,M["grama-clara"])+D("M0 96 Q30 18 78 22 Q124 30 142 92 L120 104 H0z","#8FBF6C")+D("M78 22 Q124 30 142 92 L120 104 Q112 50 78 22z",M.grama)+[[24,58],[40,40],[108,56],[92,34]].map(([x,y])=>D("M"+x+" "+y+" l5 -9 7 2 3 7z",M.rocha)).join("")
+  +T("M118 108 Q160 96 206 100 T344 92",M.areia,13)+T("M150 110 Q150 134 140 160",M.areia,11)+T("M246 98 Q262 124 270 146",M.areia,9)
+  +D("M0 196 Q80 176 170 190 T360 176 V220 H0z",M.rio)+T("M24 204 q12 -5 24 0 t24 0 M130 206 q12 -5 24 0 t24 0 M318 200 q10 -5 20 0",luz("ceu"),2.4)+R(240,170,86,15,M["cinza-claro"])+[246,262,278,294,310].map(x=>R(x,174,8,20,M.cinza)).join("")
+  +casaM(206,92,"fachada-azul",.9)+casaM(134,94,"fachada-amarela",.8)+casaM(226,42,"cal",.9)+'<g transform="translate(322 96)">'+R(0,-30,26,30,M["fachada-amarela"])+R(8,-50,10,22,M["fachada-amarela"])+D("M6 -50 L13 -60 L20 -50z",M["cinza-claro"])+R(10,-14,7,14,M["madeira-escura"])+'</g>'+casaM(34,180,"fachada-rosa",.8)+casaM(152,176,"fachada-verde",.8)
+  +[[14,126,8],[54,116,7],[196,140,9],[214,150,7],[342,130,9],[346,24,10],[126,20,7],[198,22,8]].map(q=>copaM(...q)).join("")+'</svg>';
+/* a mesa: o objeto que o aluno leva ao lugar certo abre a missão daquele lugar */
+function mesaDeObjetos(){
+  const cs = ORDEM.filter(m=>falta1(m) && livre(m)); if(!cs.length) return MESA(true);
+  jogo.mesaMapa({ mapa:mapaMesa(), lugares:LUG_MESA, objs:cs.map(m=>Object.assign({ k:m, ok:CAIXAS[m].pergunta }, OBJ_MESA[m])) }, m=>{ const ir = ()=>comeca(m); if(!jogo.S.pre.length && ORDEM.every(q=>q==="largo" || !passoDe(q))) jogo.palpites(ir); else ir(); });
 }
-function abreCaixa(m, foco){ const c = CAIXAS[m], vai = ()=>{ palcoFecha(); const ir = ()=>comeca(m); if(!jogo.S.pre.length && ORDEM.every(q=>q==="largo" || !passoDe(q))) jogo.palpites(ir); else ir(); }; fala(foco, c.diz+" "+c.pergunta, "Vamos", vai, 905); }
+function caixaDaArquivista(){ fala({ x0:Math.min(905,L.x)-190, x1:Math.max(905,L.x)+190, alto:320 }, "Cada coisa desta mesa veio de um lugar da cidade. De onde?", "Ver a mesa", ()=>{ palcoFecha(); mesaDeObjetos(); }, 905); }
 function entrar(){ jogo.advance(); jogo.goBase(); }
 
 /* --- Largo: a placa, as três caixas na sala e as cinco luzes --- */
@@ -911,23 +930,25 @@ function parado(){
   if(livre("barragem") && !PLACES.mirante.hot.includes(TRILHA)) PLACES.mirante.hot.push(TRILHA);
 }
 /* sem dizer onde: só quantas faltam, e que a pista é o olhar do Taperá. A revoada não tem lugar: a pista é a do álbum */
-const OCULTO_META = n=>L.place==="mirante" && jogo.hasItem("binoculo") ? "Falta 1 segredo: espere a tarde chegar" : L.place==="barragem" ? "Falta 1 segredo: fique em silêncio" : L.place==="praca" && sumiu("pena") && sumiu("banda") ? "Falta 1 coisa escondida na Rua de Baixo" : "Ache "+n+(n>1 ? " coisas escondidas" : " coisa escondida")+": siga o olhar do Taperá", OCULTO_FALA = ()=>L.place==="barragem" ? "O rio ainda guarda um segredo. Fique em silêncio." : "Há coisas escondidas aqui. Veja para onde eu olho.";
+const ONDE_ESTA = { torrao:"olhe o pé dos muros", chave:"olhe uma porta de perto", livro:"olhe um banco", barro:"olhe o jardim", espia:"pare perto de uma janela", pena:"olhe o beiral do telhado", banda:"visite o coreto", entrada:"olhe a calçada do cinema", binoculo:"olhe entre as pedras" },
+  /* a pista vem do que falta no lugar onde o aluno está */
+  dicaAqui = ()=>{ const h = (PLACES[L.place]||{ hot:[] }).hot.find(q=>q.quieto && ONDE_ESTA[q.extra||q.fala] && !sumiu(q.extra||q.fala)); return h ? ONDE_ESTA[h.extra||h.fala] : ""; }, OCULTO_META = n=>L.place==="mirante" && jogo.hasItem("binoculo") ? "Falta 1 segredo: espere a tarde chegar" : L.place==="barragem" ? "Falta 1 segredo: fique em silêncio" : L.place==="praca" && sumiu("pena") && sumiu("banda") ? "Falta 1 coisa escondida na Rua de Baixo" : "Escondido: "+(dicaAqui()||"siga o olhar do Taperá"), OCULTO_FALA = ()=>L.place==="barragem" ? "O rio ainda guarda um segredo. Fique em silêncio." : "Ainda há coisa escondida."+(dicaAqui() ? " Uma dica: "+dicaAqui()+"." : " Veja para onde eu olho.");
 const ESCONDE = { mirante:["binoculo","revoada"], largo:["torrao","chave","livro"], parede:["barro","espia"], barragem:["cachoeira"], praca:["pena","banda","entrada"] };
 function pendenteNaBase(){
   const c = emCurso(), n = m=>ESCONDE[m].filter(k=>!sumiu(k)).length, volte = (m,onde)=>({ k:m, g:"Volte "+onde+": "+(n(m)>1 ? "faltam "+n(m)+" coisas escondidas" : "falta 1 coisa escondida") });
   if(c) return { k:"board", g:CAIXAS[c].passos[passoDe(c)].g };
   if(etapa()<2) return { k:"board", g:PASSOS[etapa()].g };
-  if(falta1("mirante")) return { k:"desk", g:"Abra a caixa da pena, na mesa" };
-  if(falta1("parede")) return { k:"desk", g:"Abra a caixa do torrão, na mesa" };
-  if(falta1("barragem")) return { k:"desk", g:"Abra a caixa da lâmpada, na mesa" };
-  if(falta1("praca")) return { k:"desk", g:"Abra a caixa do chapéu, na mesa" };
+  if(falta1("mirante")) return { k:"desk", g:"Escolha um objeto, na mesa" };
+  if(falta1("parede")) return { k:"desk", g:"Escolha um objeto, na mesa" };
+  if(falta1("barragem")) return { k:"desk", g:"Escolha um objeto, na mesa" };
+  if(falta1("praca")) return { k:"desk", g:"Escolha um objeto, na mesa" };
   if(!(jogo.S.guia && jogo.S.guia.feito)) return { k:"board", g:"Monte a sua rota no quadro" };
   return n("mirante") ? volte("mirante","ao Morro do Major") : n("largo") ? volte("largo","ao Largo") : n("parede") ? { ...volte("parede","à Rua do Meio"), k:"meio" } : n("barragem") ? volte("barragem","à barragem") : n("praca") ? (sumiu("pena") && sumiu("banda") ? { k:"baixo", g:"Vá à Rua de Baixo: falta 1 coisa escondida" } : volte("praca","à praça"))
     : !sumiu("camara") ? { k:"largo", g:"Volte ao Largo e visite a antiga Câmara" } : !sumiu("agostinho") ? { k:"meio", g:"Volte à Rua do Meio e visite a estátua" } : !sumiu("samba") ? { k:"praca", g:"Volte à praça e visite o coreto" } : { k:"board", g:"Missões feitas. Escolha um lugar no quadro" };
 }
 /* a mesa da base guarda as caixas: abre a da missão em andamento, ou a próxima, e deixa trocar */
-function MESA(){
-  SFX.act(); const tit = de=>'<h2 class="bc">A CAIXA '+de.toUpperCase()+' <span class="serif">';
+function MESA(ver){
+  SFX.act(); if(ver!==true && conheceu() && !emCurso() && ORDEM.some(m=>falta1(m) && livre(m))){ mesaDeObjetos(); jogo.DISMISS = true; return; } const tit = de=>'<h2 class="bc">A CAIXA '+de.toUpperCase()+' <span class="serif">';
   if(!conheceu()){ jogo.open(tit("da")+'arquivista</span></h2><p style="margin-top:8px">A caixa está fechada. Fale com a arquivista.</p>'+CONT("Fechar")); return botao(); }
   const mostra = m=>{
     const c = CAIXAS[m], os = ORDEM.filter(o=>o!==m && livre(o)); if(falta1(m)) comeca(m);
